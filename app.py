@@ -48,9 +48,12 @@ with st.sidebar:
     search = st.text_input("Search works or composers")
     periods = st.multiselect("Period", sorted(works.get_column("period").unique()))
     genres = st.multiselect("Genre", sorted(works.get_column("genre").unique()))
+    linked_only = st.checkbox("Only show records with direct Spotify links")
     sort_order = st.radio("Order", ["Timeline", "Composer", "Title"], horizontal=True)
     st.divider()
-    st.caption("Each work gets one deterministic default listening target. Exact Spotify Codes appear automatically when a track ID is added.")
+    st.caption("This catalog is Spotify-only so its exact track codes can be scanned by the music app.")
+    direct_track_count = works.filter(pl.col("spotify_track_id").fill_null("") != "").height
+    st.metric("Direct Spotify tracks", f"{direct_track_count} / {works.height}")
     st.metric("Removed", len(st.session_state["removed_ids"]))
     st.metric("Recordings to replace", len(st.session_state["replacement_ids"]))
     if st.button("Reset review", use_container_width=True):
@@ -72,6 +75,8 @@ if periods:
     filtered = filtered.filter(pl.col("period").is_in(periods))
 if genres:
     filtered = filtered.filter(pl.col("genre").is_in(genres))
+if linked_only:
+    filtered = filtered.filter(pl.col("spotify_track_id").fill_null("") != "")
 if st.session_state["removed_ids"]:
     filtered = filtered.filter(~pl.col("id").is_in(list(st.session_state["removed_ids"])))
 if sort_order == "Composer":
@@ -87,16 +92,15 @@ review_rows = []
 
 for row in filtered.iter_rows(named=True):
     spotify_query = quote_plus(f"{row['composer']} {row['title']}")
-    qobuz_query = quote_plus(f"{row['composer']} {row['title']}")
     spotify_url = f"https://open.spotify.com/search/{spotify_query}"
-    qobuz_url = f"https://www.qobuz.com/us-en/search?q={qobuz_query}"
-    default_recording = f"Top matching result for {row['composer']} - {row['title']}"
+    default_recording = row.get("spotify_recording") or f"Top matching result for {row['composer']} - {row['title']}"
     track_id = row.get("spotify_track_id")
     spotify_code_url = (
         f"https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:track:{track_id}"
         if track_id
         else None
     )
+    spotify_track_url = f"https://open.spotify.com/track/{track_id}" if track_id else None
     review_rows.append(
         {
             "id": row["id"],
@@ -112,9 +116,8 @@ for row in filtered.iter_rows(named=True):
             f'''<div class="work-card"><div class="work-year">#{row['source_rank']} · {year_label} · {row['period']}</div><h3>{row['title']}</h3><div class="work-composer">{row['composer']}</div><span class="pill">{row['genre']}</span><div class="work-fact">{row['fact']}</div><div class="work-fact"><strong>Default recording:</strong> {default_recording}</div></div>''',
             unsafe_allow_html=True,
         )
-        left, middle, replace, remove, right = st.columns([1, 1, 1, 1, 2])
-        left.link_button("Spotify", spotify_url, use_container_width=True)
-        middle.link_button("Qobuz", qobuz_url, use_container_width=True)
+        left, replace, remove, right = st.columns([1, 1, 1, 2])
+        left.link_button("Direct Spotify track" if spotify_track_url else "Spotify search", spotify_track_url or spotify_url, use_container_width=True)
         if replace.button("Replace recording", key=f"replace-{row['id']}", use_container_width=True):
             st.session_state["replacement_ids"].add(row["id"])
             st.rerun()
@@ -124,17 +127,17 @@ for row in filtered.iter_rows(named=True):
             st.rerun()
         with right.expander("Card link preview"):
             st.markdown(f"**{default_recording}**")
-            st.code(f"Spotify: {spotify_url}\nQobuz:   {qobuz_url}", language="text")
-            if spotify_code_url:
-                st.image(spotify_code_url, caption="Spotify Code", width=150)
+            if spotify_track_url:
+                st.code(f"Direct track: {spotify_track_url}", language="text")
+                normal_qr = BytesIO()
+                qrcode.make(spotify_track_url).save(normal_qr, format="PNG")
+                qr_column, code_column = st.columns(2)
+                qr_column.image(normal_qr.getvalue(), caption="Normal QR for the game", width=150)
+                code_column.image(spotify_code_url, caption="Spotify Code", width=150)
             else:
-                spotify_qr = BytesIO()
-                qrcode.make(spotify_url).save(spotify_qr, format="PNG")
-                st.image(spotify_qr.getvalue(), caption="Spotify QR fallback", width=150)
-            qobuz_qr = BytesIO()
-            qrcode.make(qobuz_url).save(qobuz_qr, format="PNG")
-            st.image(qobuz_qr.getvalue(), caption="Qobuz QR preview", width=150)
-            st.caption("Spotify Codes require a specific track URI. The current fallback QR opens the default Spotify target search.")
+                st.code(f"Spotify search: {spotify_url}", language="text")
+                st.warning("Both codes pending exact track selection")
+            st.caption("The normal QR opens the direct track URL for the music app; the Spotify Code is for Spotify's scanner.")
         st.divider()
 
 st.subheader("Review handoff")
