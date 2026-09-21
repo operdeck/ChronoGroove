@@ -1,6 +1,6 @@
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote_plus
-from io import BytesIO
 
 import polars as pl
 import qrcode
@@ -35,8 +35,11 @@ st.markdown(
 
 works = pl.read_csv(DATA_PATH)
 
+st.session_state.setdefault("removed_ids", set())
+st.session_state.setdefault("replacement_ids", set())
+
 st.markdown(
-    '<div class="hero"><div class="eyebrow">A classical timeline deck</div><h1>Chrono<br>Groove</h1><p>Browse the first 100 works in the canon, test the metadata, and keep recording choices honest before they become cards.</p></div>',
+    '<div class="hero"><div class="eyebrow">A classical timeline deck</div><h1>Chrono<br>Groove</h1><p>Browse the canon, listen to one default target per work, and flag only the titles or recordings that need another pass.</p></div>',
     unsafe_allow_html=True,
 )
 
@@ -47,7 +50,13 @@ with st.sidebar:
     genres = st.multiselect("Genre", sorted(works.get_column("genre").unique()))
     sort_order = st.radio("Order", ["Timeline", "Composer", "Title"], horizontal=True)
     st.divider()
-    st.caption("Spotify Codes need an exact track URI. For now, every row gets a stable search link so we can choose the right recording first.")
+    st.caption("Each work gets one deterministic default listening target. Exact Spotify Codes appear automatically when a track ID is added.")
+    st.metric("Removed", len(st.session_state["removed_ids"]))
+    st.metric("Recordings to replace", len(st.session_state["replacement_ids"]))
+    if st.button("Reset review", use_container_width=True):
+        st.session_state["removed_ids"] = set()
+        st.session_state["replacement_ids"] = set()
+        st.rerun()
 
 filtered = works
 if search:
@@ -63,6 +72,8 @@ if periods:
     filtered = filtered.filter(pl.col("period").is_in(periods))
 if genres:
     filtered = filtered.filter(pl.col("genre").is_in(genres))
+if st.session_state["removed_ids"]:
+    filtered = filtered.filter(~pl.col("id").is_in(list(st.session_state["removed_ids"])))
 if sort_order == "Composer":
     filtered = filtered.sort(["composer", "year", "title"])
 elif sort_order == "Title":
@@ -70,25 +81,76 @@ elif sort_order == "Title":
 else:
     filtered = filtered.sort(["year", "composer", "title"])
 
-st.caption(f"Showing {filtered.height} of {works.height} works")
+st.caption(f"Showing {filtered.height} of {works.height - len(st.session_state['removed_ids'])} active works")
+
+review_rows = []
 
 for row in filtered.iter_rows(named=True):
     spotify_query = quote_plus(f"{row['composer']} {row['title']}")
     qobuz_query = quote_plus(f"{row['composer']} {row['title']}")
     spotify_url = f"https://open.spotify.com/search/{spotify_query}"
     qobuz_url = f"https://www.qobuz.com/us-en/search?q={qobuz_query}"
+    default_recording = f"Top matching result for {row['composer']} - {row['title']}"
+    track_id = row.get("spotify_track_id")
+    spotify_code_url = (
+        f"https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:track:{track_id}"
+        if track_id
+        else None
+    )
+    review_rows.append(
+        {
+            "id": row["id"],
+            "title": row["title"],
+            "composer": row["composer"],
+            "action": "replace recording" if row["id"] in st.session_state["replacement_ids"] else "keep default",
+            "default_recording": default_recording,
+        }
+    )
+    year_label = f"ca. {row['year']}" if row.get("year_status") == "estimated" else str(row["year"])
     with st.container(border=False):
         st.markdown(
-            f'''<div class="work-card"><div class="work-year">{row['year']} · {row['period']}</div><h3>{row['title']}</h3><div class="work-composer">{row['composer']}</div><span class="pill">{row['genre']}</span><div class="work-fact">{row['fact']}</div></div>''',
+            f'''<div class="work-card"><div class="work-year">#{row['source_rank']} · {year_label} · {row['period']}</div><h3>{row['title']}</h3><div class="work-composer">{row['composer']}</div><span class="pill">{row['genre']}</span><div class="work-fact">{row['fact']}</div><div class="work-fact"><strong>Default recording:</strong> {default_recording}</div></div>''',
             unsafe_allow_html=True,
         )
-        left, middle, right = st.columns([1, 1, 2])
-        left.link_button("Spotify search", spotify_url, use_container_width=True)
-        middle.link_button("Qobuz search", qobuz_url, use_container_width=True)
+        left, middle, replace, remove, right = st.columns([1, 1, 1, 1, 2])
+        left.link_button("Spotify", spotify_url, use_container_width=True)
+        middle.link_button("Qobuz", qobuz_url, use_container_width=True)
+        if replace.button("Replace recording", key=f"replace-{row['id']}", use_container_width=True):
+            st.session_state["replacement_ids"].add(row["id"])
+            st.rerun()
+        if remove.button("Remove work", key=f"remove-{row['id']}", use_container_width=True):
+            st.session_state["removed_ids"].add(row["id"])
+            st.session_state["replacement_ids"].discard(row["id"])
+            st.rerun()
         with right.expander("Card link preview"):
+            st.markdown(f"**{default_recording}**")
             st.code(f"Spotify: {spotify_url}\nQobuz:   {qobuz_url}", language="text")
+            if spotify_code_url:
+                st.image(spotify_code_url, caption="Spotify Code", width=150)
+            else:
+                spotify_qr = BytesIO()
+                qrcode.make(spotify_url).save(spotify_qr, format="PNG")
+                st.image(spotify_qr.getvalue(), caption="Spotify QR fallback", width=150)
             qobuz_qr = BytesIO()
             qrcode.make(qobuz_url).save(qobuz_qr, format="PNG")
             st.image(qobuz_qr.getvalue(), caption="Qobuz QR preview", width=150)
-            st.caption("Exact recording selection comes next; then this row can receive a Spotify Code and a recording-specific Qobuz URL.")
+            st.caption("Spotify Codes require a specific track URI. The current fallback QR opens the default Spotify target search.")
         st.divider()
+
+st.subheader("Review handoff")
+st.caption("Download this small review file and send it back with any notes. Removed works are omitted; flagged recordings are marked for replacement.")
+review_schema = {
+    "id": pl.String,
+    "title": pl.String,
+    "composer": pl.String,
+    "action": pl.String,
+    "default_recording": pl.String,
+}
+review_csv = pl.DataFrame(review_rows, schema=review_schema).write_csv().encode("utf-8")
+st.download_button(
+    "Download review decisions",
+    review_csv,
+    file_name="classical_review_decisions.csv",
+    mime="text/csv",
+    use_container_width=True,
+)

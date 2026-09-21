@@ -8,11 +8,13 @@ DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
 
 def test_catalog_has_unique_ids_and_required_fields():
     works = pl.read_csv(DATA_PATH)
-    assert works.height >= 100
+    assert works.height == 400
     assert works.get_column("id").n_unique() == works.height
+    assert works.get_column("source_rank").n_unique() == works.height
+    assert works.get_column("source_rank").is_between(1, 400).all()
     assert works.get_column("year").null_count() == 0
     assert works.get_column("year").is_between(1400, 2100).all()
-    for field in ("composer", "title", "period", "genre", "fact"):
+    for field in ("composer", "title", "period", "genre", "fact", "year_status"):
         assert works.get_column(field).null_count() == 0
         assert (works.get_column(field).str.len_chars() > 0).all()
 

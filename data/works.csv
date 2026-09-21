@@ -1,101 +1,401 @@
-id,composer,year,title,period,genre,fact
-001,Claudio Monteverdi,1607,L'Orfeo,Renaissance/Baroque,Opera,Often described as one of the first great operas; its opening toccata announces the courtly spectacle.
-002,Claudio Monteverdi,1640,Il ritorno d'Ulisse in patria,Baroque,Opera,Monteverdi's late opera turns an ancient homecoming into intimate human drama.
-003,Henry Purcell,1689,Dido and Aeneas,Baroque,Opera,Dido's lament is one of the most recognizable descending-bass laments in opera.
-004,Arcangelo Corelli,1700,Concerti grossi Op. 6,Baroque,Orchestral,Corelli helped establish the concerto grosso as a major instrumental form.
-005,Antonio Vivaldi,1711,L'estro armonico Op. 3,Baroque,Orchestral,This influential collection helped spread the Italian concerto style across Europe.
-006,Antonio Vivaldi,1725,The Four Seasons,Baroque,Orchestral,Each concerto turns sonnets about weather and rural life into vivid instrumental scenes.
-007,Johann Sebastian Bach,1708,Toccata and Fugue in D minor BWV 565,Baroque,Organ,"Its authorship is debated, but its opening remains an iconic organ gesture."
-008,Johann Sebastian Bach,1722,The Well-Tempered Clavier Book I,Baroque,Keyboard,The preludes and fugues travel through every major and minor key.
-009,Johann Sebastian Bach,1727,St Matthew Passion,Baroque,Sacred,Two choirs and two orchestras create an unusually expansive Passion setting.
-010,Johann Sebastian Bach,1729,St John Passion,Baroque,Sacred,The work moves quickly between dramatic crowd scenes and meditative chorales.
-011,Johann Sebastian Bach,1733,Mass in B minor,Baroque,Sacred,Bach assembled movements from across his career into a monumental Latin mass.
-012,Johann Sebastian Bach,1742,Goldberg Variations,Baroque,Keyboard,Thirty variations unfold over the bass line of an aria.
-013,Johann Sebastian Bach,1747,The Musical Offering,Baroque,Chamber,Much of the collection grows from a musical theme supplied by Frederick the Great.
-014,Georg Philipp Telemann,1733,Tafelmusik,Baroque,Chamber,"Its title means table music, but the writing is sophisticated enough for the concert hall."
-015,George Frideric Handel,1711,Rinaldo,Baroque,Opera,Handel's first London opera made an immediate impact with spectacle and memorable arias.
-016,George Frideric Handel,1718,Water Music,Baroque,Orchestral,The suites were associated with a royal barge journey on the Thames.
-017,George Frideric Handel,1741,Messiah,Baroque,Sacred,The famous Hallelujah chorus is only one part of a large-scale English oratorio.
-018,Domenico Scarlatti,1738,Keyboard Sonatas,Baroque,Keyboard,His single-movement sonatas exploit the harpsichord with hand crossings and Iberian rhythms.
-019,Jean-Philippe Rameau,1735,Les Indes galantes,Baroque,Opera,This opéra-ballet mixes exoticized stage worlds with dazzling French dance writing.
-020,Christoph Willibald Gluck,1762,Orfeo ed Euridice,Classical,Opera,Gluck aimed to make musical expression serve the drama rather than display vocal ornament.
-021,Joseph Haydn,1761,Symphony No. 6 Le matin,Classical,Orchestral,The sunrise nickname is matched by a soloistic dawn-like opening.
-022,Joseph Haydn,1772,String Quartet Op. 20 No. 4,Classical,Chamber,These quartets helped define the conversational style of the mature string quartet.
-023,Joseph Haydn,1781,String Quartet Op. 33 No. 2 The Joke,Classical,Chamber,The finale plays with pauses and false endings before delivering its joke.
-024,Joseph Haydn,1788,Symphony No. 92 Oxford,Classical,Orchestral,The nickname came from the degree Haydn received at Oxford during his 1791 visit.
-025,Joseph Haydn,1791,Symphony No. 94 Surprise,Classical,Orchestral,A sudden fortissimo chord interrupts the gentle second movement theme.
-026,Joseph Haydn,1798,The Creation,Classical,Sacred,The oratorio paints the emergence of light with an audacious opening.
-027,Wolfgang Amadeus Mozart,1770,Symphony No. 1 in E-flat major,Classical,Orchestral,"Mozart wrote it in London at age eight, while absorbing the galant style."
-028,Wolfgang Amadeus Mozart,1775,Violin Concerto No. 5 Turkish,Classical,Concerto,The finale uses stylized Janissary percussion and minor-mode color.
-029,Wolfgang Amadeus Mozart,1782,The Abduction from the Seraglio,Classical,Opera,Its energetic overture helped make the Turkish style fashionable in Vienna.
-030,Wolfgang Amadeus Mozart,1786,The Marriage of Figaro,Classical,Opera,Its single day of mistaken identities balances social satire with extraordinary ensembles.
-031,Wolfgang Amadeus Mozart,1787,Eine kleine Nachtmusik,Classical,Chamber,The title means a little night music; the familiar serenade survives in only four movements.
-032,Wolfgang Amadeus Mozart,1787,Don Giovanni,Classical,Opera,"Mozart called it an opera buffa, but its supernatural finale reaches tragic intensity."
-033,Wolfgang Amadeus Mozart,1788,Symphony No. 40 in G minor,Classical,Orchestral,Its restless opening theme is one of the best-known minor-key symphonic subjects.
-034,Wolfgang Amadeus Mozart,1788,Symphony No. 41 Jupiter,Classical,Orchestral,The finale combines several themes in a remarkable contrapuntal synthesis.
-035,Wolfgang Amadeus Mozart,1791,Clarinet Concerto,Classical,Concerto,"Written for the newly developed basset clarinet, it explores the instrument's warm lower register."
-036,Wolfgang Amadeus Mozart,1791,The Magic Flute,Classical,Opera,The singspiel moves between comic popular theater and Masonic symbolism.
-037,Wolfgang Amadeus Mozart,1791,Requiem in D minor,Classical,Sacred,Its unfinished state invited generations of completion and speculation after Mozart's death.
-038,Ludwig van Beethoven,1795,Piano Sonata No. 8 Pathetique,Classical,Keyboard,The slow movement's singing melody contrasts with the sonata's stormy outer movements.
-039,Ludwig van Beethoven,1801,Sonata quasi una fantasia Moonlight,Classical,Keyboard,The popular nickname was added after Beethoven's death and was not his own title.
-040,Ludwig van Beethoven,1803,Symphony No. 3 Eroica,Classical,Orchestral,Its scale and ambition helped announce the Romantic symphonic era.
-041,Ludwig van Beethoven,1804,Violin Concerto,Romantic,Concerto,The soloist enters after an unusually long orchestral opening.
-042,Ludwig van Beethoven,1808,Symphony No. 5,Classical,Orchestral,Its four-note opening is among the most recognizable motifs in Western music.
-043,Ludwig van Beethoven,1808,Symphony No. 6 Pastoral,Classical,Orchestral,Beethoven described it as more an expression of feeling than a literal landscape painting.
-044,Ludwig van Beethoven,1808,Piano Concerto No. 5 Emperor,Classical,Concerto,The imperial nickname was not Beethoven's and may reflect the work's grandeur.
-045,Ludwig van Beethoven,1810,Fur Elise,Classical,Keyboard,The identity of Elise remains uncertain because the dedication was read from a damaged manuscript.
-046,Ludwig van Beethoven,1815,Cello Sonata No. 3,Classical,Chamber,Its expansive first movement treats cello and piano as equal partners.
-047,Ludwig van Beethoven,1824,Symphony No. 9 Choral,Romantic,Orchestral,It brought voices into the symphonic finale with Schiller's Ode to Joy.
-048,Ludwig van Beethoven,1825,String Quartet Op. 132,Romantic,Chamber,"The slow movement includes Beethoven's famous Heiliger Dankgesang, a hymn of thanks."
-049,Gioachino Rossini,1813,The Barber of Seville,Romantic,Opera,Its overture was reused from earlier Rossini operas before finding its famous home.
-050,Franz Schubert,1815,Erlkonig,Romantic,Art song,One pianist depicts the galloping horse and three characters beneath the narrative voice.
-051,Franz Schubert,1816,Symphony No. 5,Classical,Orchestral,Its light scoring reflects Schubert's admiration for Mozart.
-052,Franz Schubert,1822,Symphony No. 8 Unfinished,Romantic,Orchestral,"Only two movements were completed, yet the fragment feels structurally whole."
-053,Franz Schubert,1823,Die schone Mullerin,Romantic,Art song,The cycle follows a wandering miller's joy and heartbreak through twenty songs.
-054,Franz Schubert,1827,Winterreise,Romantic,Art song,The twenty-four-song cycle follows a solitary walk through a stark winter landscape.
-055,Franz Schubert,1828,String Quintet in C major,Romantic,Chamber,Two cellos give the ensemble unusual depth and warmth.
-056,Felix Mendelssohn,1829,Hebrides Overture Fingals Cave,Romantic,Orchestral,Its repeating rocking figure evokes the sea around the Scottish islands.
-057,Felix Mendelssohn,1843,A Midsummer Nights Dream,Romantic,Orchestral,The famous wedding march belongs to music written for Shakespeare's play.
-058,Robert Schumann,1838,Kinderszenen,Romantic,Keyboard,"These are scenes from an adult's memory of childhood, not music intended for children to play."
-059,Robert Schumann,1840,Dichterliebe,Romantic,Art song,The sixteen-song cycle sets poems by Heinrich Heine and turns irony into intimacy.
-060,Robert Schumann,1850,Symphony No. 3 Rhenish,Romantic,Orchestral,The cathedral-inspired fourth movement was originally marked in the character of a solemn ceremony.
-061,Hector Berlioz,1830,Symphonie fantastique,Romantic,Orchestral,An idee fixe represents the beloved across five wildly dramatic movements.
-062,Hector Berlioz,1846,The Damnation of Faust,Romantic,Orchestral,"This work sits between opera, oratorio, and concert drama and was staged only after Berlioz's death."
-063,Frederic Chopin,1839,Preludes Op. 28,Romantic,Keyboard,The twenty-four preludes move through all major and minor keys.
-064,Frederic Chopin,1842,Ballade No. 1,Romantic,Keyboard,Its narrative sweep helped make the ballade a defining Romantic piano genre.
-065,Frederic Chopin,1849,Piano Sonata No. 2 Funeral March,Romantic,Keyboard,The famous funeral march is only one movement of a highly experimental sonata.
-066,Franz Liszt,1849,Années de pèlerinage,Romantic,Keyboard,The collection turns travel impressions into poetic piano miniatures.
-067,Franz Liszt,1854,Symphonic Poems,Romantic,Orchestral,Liszt coined the term symphonic poem for a one-movement orchestral work with an extra-musical idea.
-068,Johannes Brahms,1868,A German Requiem,Romantic,Sacred,Brahms chose German biblical texts rather than the traditional Latin requiem sequence.
-069,Johannes Brahms,1876,Symphony No. 1,Romantic,Orchestral,Its shadow of Beethoven led conductor Hans von Bulow to call it Beethoven's Tenth.
-070,Johannes Brahms,1881,Piano Concerto No. 2,Romantic,Concerto,It is unusually expansive for a concerto and includes a prominent cello solo.
-071,Anton Bruckner,1874,Symphony No. 4 Romantic,Romantic,Orchestral,"Bruckner's nature imagery inspired the nickname, although he revised the score repeatedly."
-072,Anton Bruckner,1884,Symphony No. 7,Romantic,Orchestral,Its slow movement was written during the final illness of Richard Wagner.
-073,Camille Saint-Saens,1886,The Carnival of the Animals,Romantic,Chamber,The composer withheld the full work during his lifetime except for The Swan.
-074,Camille Saint-Saens,1877,Samson and Delilah,Romantic,Opera,The Bacchanale became famous for its sensuous orchestral color.
-075,Pyotr Ilyich Tchaikovsky,1876,Francesca da Rimini,Romantic,Orchestral,The Dante-inspired fantasy frames the lovers' story with a turbulent storm.
-076,Pyotr Ilyich Tchaikovsky,1877,Swan Lake,Romantic,Ballet,"Its first production was not a success, but later revisions made it a ballet staple."
-077,Pyotr Ilyich Tchaikovsky,1880,1812 Overture,Romantic,Orchestral,"The finale famously calls for cannon fire, church bells, and the Russian anthem."
-078,Pyotr Ilyich Tchaikovsky,1888,Symphony No. 5,Romantic,Orchestral,A recurring fate motif binds all four movements together.
-079,Pyotr Ilyich Tchaikovsky,1892,The Nutcracker,Romantic,Ballet,The second act moves through a sequence of dances associated with sweets and spices.
-080,Antonin Dvorak,1890,Symphony No. 8,Romantic,Orchestral,Its open-air character draws on Czech dance rhythms and birdsong-like gestures.
-081,Antonin Dvorak,1893,Symphony No. 9 New World,Romantic,Orchestral,"Dvorak wrote it during his time in New York and drew on, rather than quoted, American influences."
-082,Antonin Dvorak,1895,Cello Concerto,Romantic,Concerto,The expansive finale recalls themes from the composer's own songs.
-083,Edvard Grieg,1875,Peer Gynt,Romantic,Orchestral,The incidental music includes atmospheric miniatures such as Morning Mood and In the Hall of the Mountain King.
-084,Edvard Grieg,1868,Piano Concerto in A minor,Romantic,Concerto,Its opening timpani roll and descending piano flourish are instantly recognizable.
-085,Nikolai Rimsky-Korsakov,1887,Capriccio espagnol,Romantic,Orchestral,"Originally conceived as a virtuoso violin work, it became an orchestral showpiece."
-086,Nikolai Rimsky-Korsakov,1888,Scheherazade,Romantic,Orchestral,The solo violin represents Scheherazade across the symphonic suite.
-087,Modest Mussorgsky,1874,Pictures at an Exhibition,Romantic,Keyboard,The recurring Promenade changes as the visitor moves through the imagined gallery.
-088,Modest Mussorgsky,1869,Boris Godunov,Romantic,Opera,The opera's crowd scenes and stark choruses helped redefine Russian historical drama.
-089,Alexander Borodin,1887,In the Steppes of Central Asia,Romantic,Orchestral,Borodin depicts a caravan journey through layered orchestral textures.
-090,Giuseppe Verdi,1871,Aida,Romantic,Opera,"Its triumphal scene is grand theater, but the opera's final moments become intimate and inward."
-091,Giuseppe Verdi,1874,Messa da Requiem,Romantic,Sacred,The Dies irae uses theatrical force while remaining grounded in liturgical text.
-092,Richard Wagner,1850,Lohengrin,Romantic,Opera,The prelude begins with a luminous high-string vision of the Grail.
-093,Richard Wagner,1865,Tristan und Isolde,Romantic,Opera,Its unresolved opening harmony became a landmark in the breakdown of tonal expectation.
-094,Richard Wagner,1876,Der Ring des Nibelungen,Romantic,Opera,The four-part cycle takes roughly fifteen hours to perform.
-095,Richard Strauss,1896,Also sprach Zarathustra,Romantic,Orchestral,The opening fanfare became famous through later use in film and popular culture.
-096,Gustav Mahler,1888,Symphony No. 1 Titan,Romantic,Orchestral,The opening begins with a sustained atmosphere and distant nature sounds.
-097,Gustav Mahler,1894,Symphony No. 2 Resurrection,Romantic,Orchestral,The symphony grows from a funeral march into a choral vision of resurrection.
-098,Claude Debussy,1894,Prelude to the Afternoon of a Faun,Modernism,Orchestral,Its opening flute line helped announce a new approach to harmony and orchestral color.
-099,Claude Debussy,1905,La mer,Modernism,Orchestral,Three symphonic sketches portray the sea without following a literal narrative.
-100,Maurice Ravel,1922,Sonata for Violin and Cello,Modernism,Chamber,Ravel dedicated it to Debussy and pares the texture down to a strikingly lean dialogue.
+id,source_rank,composer,year,year_status,title,period,genre,fact
+001,1,Johann Sebastian Bach,1730,estimated,Matthäus-Passion - Erbarme dich (instr.),Baroque,Vocal/Orchestral,Ranked #1 in the Dutch NPO Klassiek Top 400 (2025).
+002,2,Wolfgang Amadeus Mozart,1785,estimated,Requiem: Requiem,Classical,Sacred,Ranked #2 in the Dutch NPO Klassiek Top 400 (2025).
+003,3,Edvard Grieg,1900,estimated,Peer Gynt Suites (o.a. ’In de hal van de bergkoning’ en ‘Morgenstimmung’),Modern/Contemporary,Orchestral,Ranked #3 in the Dutch NPO Klassiek Top 400 (2025).
+004,4,Arvo Pärt,1980,estimated,Spiegel im Spiegel,Modern/Contemporary,Vocal/Orchestral,Ranked #4 in the Dutch NPO Klassiek Top 400 (2025).
+005,5,Gabriel Fauré,1900,estimated,Requiem (o.a. ’Pie Jesu’ en ’In Paradisum’),Modern/Contemporary,Sacred,Ranked #5 in the Dutch NPO Klassiek Top 400 (2025).
+006,6,Antonín Dvořák,1890,estimated,Symfonie nr. 9 ‘Uit de Nieuwe Wereld’,Modern/Contemporary,Orchestral,Ranked #6 in the Dutch NPO Klassiek Top 400 (2025).
+007,7,John Williams,1900,estimated,"Schindler’s List, film score: Main Theme",Modern/Contemporary,Film music,Ranked #7 in the Dutch NPO Klassiek Top 400 (2025).
+008,8,Simeon ten Holt,1900,estimated,Canto Ostinato: Coda,Modern/Contemporary,Vocal/Orchestral,Ranked #8 in the Dutch NPO Klassiek Top 400 (2025).
+009,9,Antonio Vivaldi,1715,estimated,"Vier jaargetijden ""Herfst"": Allegro",Baroque,Vocal/Orchestral,Ranked #9 in the Dutch NPO Klassiek Top 400 (2025).
+010,10,Giovanni Battista Pergolesi,1900,estimated,Stabat Mater,Modern/Contemporary,Sacred,Ranked #10 in the Dutch NPO Klassiek Top 400 (2025).
+011,11,Maurice Ravel,1915,estimated,Boléro,Modern/Contemporary,Vocal/Orchestral,Ranked #11 in the Dutch NPO Klassiek Top 400 (2025).
+012,12,Ralph Vaughan Williams,1900,estimated,The Lark Ascending,Modern/Contemporary,Vocal/Orchestral,Ranked #12 in the Dutch NPO Klassiek Top 400 (2025).
+013,13,Hildegard von Bingen,1900,estimated,Hymnes,Modern/Contemporary,Vocal/Orchestral,Ranked #13 in the Dutch NPO Klassiek Top 400 (2025).
+014,14,Henry Purcell,1685,estimated,"Dido and Aeneas: ""When I Am Laid in Earth""",Baroque,Vocal/Orchestral,Ranked #14 in the Dutch NPO Klassiek Top 400 (2025).
+015,15,Caroline Shaw,1900,estimated,And the Swallow,Modern/Contemporary,Vocal/Orchestral,Ranked #15 in the Dutch NPO Klassiek Top 400 (2025).
+016,16,Johann Sebastian Bach,1730,estimated,Hohe Messe,Baroque,Vocal/Orchestral,Ranked #16 in the Dutch NPO Klassiek Top 400 (2025).
+017,17,Edward Elgar,1900,estimated,Enigma Variaties (o.a. Nimrod),Modern/Contemporary,Vocal/Orchestral,Ranked #17 in the Dutch NPO Klassiek Top 400 (2025).
+018,18,Karl Jenkins,1900,estimated,Benedictus (From the Armed Man: A Mass for Peace),Modern/Contemporary,Vocal/Orchestral,Ranked #18 in the Dutch NPO Klassiek Top 400 (2025).
+019,19,Ludwig van Beethoven,1810,estimated,Symfonie nr. 9 ’Alle Menschen werden Brüder’ (Ode to Joy),Classical/Romantic,Orchestral,Ranked #19 in the Dutch NPO Klassiek Top 400 (2025).
+020,20,Gabriel Fauré,1900,estimated,Cantique de Jean Racine,Modern/Contemporary,Vocal/Orchestral,Ranked #20 in the Dutch NPO Klassiek Top 400 (2025).
+021,21,Erik Satie,1900,estimated,Gymnopedies,Modern/Contemporary,Vocal/Orchestral,Ranked #21 in the Dutch NPO Klassiek Top 400 (2025).
+022,22,Georg Friedrich Händel,1735,estimated,"Messiah, ""Hallelujah!""",Baroque,Vocal/Orchestral,Ranked #22 in the Dutch NPO Klassiek Top 400 (2025).
+023,23,Johann Sebastian Bach,1730,estimated,Brandenburgse Concerten,Baroque,Concerto,Ranked #23 in the Dutch NPO Klassiek Top 400 (2025).
+024,24,Erik Satie,1900,estimated,Gnossiennes No.5,Modern/Contemporary,Vocal/Orchestral,Ranked #24 in the Dutch NPO Klassiek Top 400 (2025).
+025,25,Samuel Barber,1900,estimated,Adagio for Strings,Modern/Contemporary,Vocal/Orchestral,Ranked #25 in the Dutch NPO Klassiek Top 400 (2025).
+026,26,Wolfgang Amadeus Mozart,1785,estimated,Klarinetconcert,Classical,Concerto,Ranked #26 in the Dutch NPO Klassiek Top 400 (2025).
+027,27,Johannes Brahms,1875,estimated,Ein Deutsches Requiem Op. 45,Modern/Contemporary,Sacred,Ranked #27 in the Dutch NPO Klassiek Top 400 (2025).
+028,28,Sergej Rachmaninov,1900,estimated,Pianoconcert nr. 2,Modern/Contemporary,Concerto,Ranked #28 in the Dutch NPO Klassiek Top 400 (2025).
+029,29,Ludwig van Beethoven,1810,estimated,Allegretto uit Symfonie nr. 7,Classical/Romantic,Orchestral,Ranked #29 in the Dutch NPO Klassiek Top 400 (2025).
+030,30,Frédéric Chopin,1840,estimated,Nocturnes,Modern/Contemporary,Vocal/Orchestral,Ranked #30 in the Dutch NPO Klassiek Top 400 (2025).
+031,31,Camille Saint‐Saëns,1900,estimated,Danse Macabre,Modern/Contemporary,Vocal/Orchestral,Ranked #31 in the Dutch NPO Klassiek Top 400 (2025).
+032,32,Johann Sebastian Bach,1730,estimated,Johannes-Passion (o.a. ’Herr unser Herrscher’ en ’Es ist vollbracht’),Baroque,Vocal/Orchestral,Ranked #32 in the Dutch NPO Klassiek Top 400 (2025).
+033,33,George Gershwin,1900,estimated,Rhapsody in Blue,Modern/Contemporary,Vocal/Orchestral,Ranked #33 in the Dutch NPO Klassiek Top 400 (2025).
+034,34,Johann Sebastian Bach,1730,estimated,Cellosuites,Baroque,Orchestral,Ranked #34 in the Dutch NPO Klassiek Top 400 (2025).
+035,35,Carl Orff,1900,estimated,Carmina Burana: O Fortuna,Modern/Contemporary,Vocal/Orchestral,Ranked #35 in the Dutch NPO Klassiek Top 400 (2025).
+036,36,Gustav Mahler,1900,estimated,Sinfonie Nr. 5 - Adagietto,Modern/Contemporary,Vocal/Orchestral,Ranked #36 in the Dutch NPO Klassiek Top 400 (2025).
+037,37,Johann Sebastian Bach,1730,estimated,Goldbergvariaties,Baroque,Vocal/Orchestral,Ranked #37 in the Dutch NPO Klassiek Top 400 (2025).
+038,38,Ennio Morricone,1900,estimated,Once Upon a Time in the West,Modern/Contemporary,Vocal/Orchestral,Ranked #38 in the Dutch NPO Klassiek Top 400 (2025).
+039,39,Igor Stravinsky,1915,estimated,Le Sacre du printemps (trait d'orchestre),Modern/Contemporary,Vocal/Orchestral,Ranked #39 in the Dutch NPO Klassiek Top 400 (2025).
+040,40,Richard Strauss,1900,estimated,Vier letzte Lieder: IV. Im Abendrot,Modern/Contemporary,Vocal/Orchestral,Ranked #40 in the Dutch NPO Klassiek Top 400 (2025).
+041,41,Ludwig van Beethoven,1810,estimated,Pianoconcert nr. 5 ´Emperor´,Classical/Romantic,Concerto,Ranked #41 in the Dutch NPO Klassiek Top 400 (2025).
+042,42,Bedřich Smetana,1900,estimated,De Moldau,Modern/Contemporary,Vocal/Orchestral,Ranked #42 in the Dutch NPO Klassiek Top 400 (2025).
+043,43,Franz Schubert,1825,estimated,Winterreise (o.a. ’der Leiermann’),Modern/Contemporary,Vocal/Orchestral,Ranked #43 in the Dutch NPO Klassiek Top 400 (2025).
+044,44,Ludwig van Beethoven,1810,estimated,Symfonie nr. 6 ´Pastorale´,Classical/Romantic,Orchestral,Ranked #44 in the Dutch NPO Klassiek Top 400 (2025).
+045,45,Johann Sebastian Bach,1730,estimated,Weihnachtsoratorium: Sinfonia: Hirtenmusik,Baroque,Vocal/Orchestral,Ranked #45 in the Dutch NPO Klassiek Top 400 (2025).
+046,46,Gregorio Allegri,1900,estimated,Miserere,Modern/Contemporary,Vocal/Orchestral,Ranked #46 in the Dutch NPO Klassiek Top 400 (2025).
+047,47,Wolfgang Amadeus Mozart,1785,estimated,Die Zauberflöte (o.a. de ’Koningin van de Nacht’),Classical,Vocal/Orchestral,Ranked #47 in the Dutch NPO Klassiek Top 400 (2025).
+048,48,Astor Piazzolla,1900,estimated,Libertango,Modern/Contemporary,Vocal/Orchestral,Ranked #48 in the Dutch NPO Klassiek Top 400 (2025).
+049,49,Claudio Monteverdi,1615,estimated,Mariavespers,Baroque,Vocal/Orchestral,Ranked #49 in the Dutch NPO Klassiek Top 400 (2025).
+050,50,Rachmaninov,1900,estimated,Vocalise,Modern/Contemporary,Vocal/Orchestral,Ranked #50 in the Dutch NPO Klassiek Top 400 (2025).
+051,51,Pjotr Iljitsj Tsjaikovski,1885,estimated,Het Zwanenmeer,Modern/Contemporary,Vocal/Orchestral,Ranked #51 in the Dutch NPO Klassiek Top 400 (2025).
+052,52,Wolfgang Amadeus Mozart,1785,estimated,Ave Verum Corpus,Classical,Vocal/Orchestral,Ranked #52 in the Dutch NPO Klassiek Top 400 (2025).
+053,53,Leonard Bernstein,1900,estimated,West Side Story,Modern/Contemporary,Vocal/Orchestral,Ranked #53 in the Dutch NPO Klassiek Top 400 (2025).
+054,54,Max Bruch,1900,estimated,"Kol Nidrei, Op. 47",Modern/Contemporary,Vocal/Orchestral,Ranked #54 in the Dutch NPO Klassiek Top 400 (2025).
+055,55,Ariel Ramírez,1900,estimated,Misa Criolla,Modern/Contemporary,Vocal/Orchestral,Ranked #55 in the Dutch NPO Klassiek Top 400 (2025).
+056,56,Camille Saint‐Saëns,1900,estimated,Le Carnaval Des Animaux (Aquarium),Modern/Contemporary,Vocal/Orchestral,Ranked #56 in the Dutch NPO Klassiek Top 400 (2025).
+057,57,Gustav Holst,1900,estimated,The Planets: Jupiter,Modern/Contemporary,Vocal/Orchestral,Ranked #57 in the Dutch NPO Klassiek Top 400 (2025).
+058,58,Ludovico Einaudi,1900,estimated,"Intouchables (o.a. Una Mattina, Fly) (soundtrack)",Modern/Contemporary,Film music,Ranked #58 in the Dutch NPO Klassiek Top 400 (2025).
+059,59,Modest Moessorgski,1900,estimated,Schilderijen van een tentoonstelling (o.a. ’Het oude kasteel’ en ’De grote poort van Kiev’),Modern/Contemporary,Vocal/Orchestral,Ranked #59 in the Dutch NPO Klassiek Top 400 (2025).
+060,60,Max Bruch,1900,estimated,Violinkonzert Nr. 1: Adagio,Modern/Contemporary,Vocal/Orchestral,Ranked #60 in the Dutch NPO Klassiek Top 400 (2025).
+061,61,Sergej Prokofjew,1900,estimated,Romeo und Julia: Romeo und Julia,Modern/Contemporary,Vocal/Orchestral,Ranked #61 in the Dutch NPO Klassiek Top 400 (2025).
+062,62,Johann Sebastian Bach,1730,estimated,Bist Du Bei Mir,Baroque,Vocal/Orchestral,Ranked #62 in the Dutch NPO Klassiek Top 400 (2025).
+063,63,Sergej Rachmaninov,1900,estimated,Pianoconcert nr. 3,Modern/Contemporary,Concerto,Ranked #63 in the Dutch NPO Klassiek Top 400 (2025).
+064,64,Pjotr Iljitsj Tsjaikovski,1885,estimated,De Notenkraker,Modern/Contemporary,Vocal/Orchestral,Ranked #64 in the Dutch NPO Klassiek Top 400 (2025).
+065,65,Gustav Mahler,1900,estimated,Symfonie nr. 2 ’Auferstehung’,Modern/Contemporary,Orchestral,Ranked #65 in the Dutch NPO Klassiek Top 400 (2025).
+066,66,Johann Sebastian Bach,1730,estimated,"Sonatina (Kantate BWV 106 ""Gottes Zeit ist die allerbeste Zeit"") (Actus tragicus)",Baroque,Chamber,Ranked #66 in the Dutch NPO Klassiek Top 400 (2025).
+067,67,Jean Sibelius,1900,estimated,Finlandia,Modern/Contemporary,Vocal/Orchestral,Ranked #67 in the Dutch NPO Klassiek Top 400 (2025).
+068,68,Ludwig van Beethoven,1810,estimated,Pianosonate nr. 14 ´Mondschein´,Classical/Romantic,Keyboard,Ranked #68 in the Dutch NPO Klassiek Top 400 (2025).
+069,69,Gabriel Fauré,1900,estimated,Pavane,Modern/Contemporary,Vocal/Orchestral,Ranked #69 in the Dutch NPO Klassiek Top 400 (2025).
+070,70,Joaquín Rodrigo,1900,estimated,Concierto de Aranjuez,Modern/Contemporary,Vocal/Orchestral,Ranked #70 in the Dutch NPO Klassiek Top 400 (2025).
+071,71,Johann Pachelbel,1900,estimated,Canon and Gigue in D,Modern/Contemporary,Vocal/Orchestral,Ranked #71 in the Dutch NPO Klassiek Top 400 (2025).
+072,72,Philip Glass,1900,estimated,The hours (soundtrack),Modern/Contemporary,Film music,Ranked #72 in the Dutch NPO Klassiek Top 400 (2025).
+073,73,Camille Saint-Saëns,1900,estimated,Symfonie nr. 3 ‘Orgelsymfonie’,Modern/Contemporary,Orchestral,Ranked #73 in the Dutch NPO Klassiek Top 400 (2025).
+074,74,Douwe Eisenga,1900,estimated,For Mattia,Modern/Contemporary,Vocal/Orchestral,Ranked #74 in the Dutch NPO Klassiek Top 400 (2025).
+075,75,Arvo Pärt,1980,estimated,My heart’s in the Highlands,Modern/Contemporary,Vocal/Orchestral,Ranked #75 in the Dutch NPO Klassiek Top 400 (2025).
+076,76,Henriette Bosmans,1900,estimated,Cellosonate,Modern/Contemporary,Chamber,Ranked #76 in the Dutch NPO Klassiek Top 400 (2025).
+077,77,Giuseppe Verdi,1900,estimated,Requiem,Modern/Contemporary,Sacred,Ranked #77 in the Dutch NPO Klassiek Top 400 (2025).
+078,78,Philip Glass,1900,estimated,Glassworks,Modern/Contemporary,Vocal/Orchestral,Ranked #78 in the Dutch NPO Klassiek Top 400 (2025).
+079,79,Gioacchino Rossini,1900,estimated,Petite messe solennelle,Modern/Contemporary,Vocal/Orchestral,Ranked #79 in the Dutch NPO Klassiek Top 400 (2025).
+080,80,Georges Bizet,1900,estimated,De Parelvissers,Modern/Contemporary,Vocal/Orchestral,Ranked #80 in the Dutch NPO Klassiek Top 400 (2025).
+081,81,Antonio Vivaldi,1715,estimated,Gloria,Baroque,Vocal/Orchestral,Ranked #81 in the Dutch NPO Klassiek Top 400 (2025).
+082,82,Philip Glass,1900,estimated,Metamorphosis,Modern/Contemporary,Vocal/Orchestral,Ranked #82 in the Dutch NPO Klassiek Top 400 (2025).
+083,83,Giuseppe Verdi,1900,estimated,Nabucco (o.a. het Slavenkoor),Modern/Contemporary,Vocal/Orchestral,Ranked #83 in the Dutch NPO Klassiek Top 400 (2025).
+084,84,Johann Sebastian Bach,1730,estimated,"Toccata en Fuga in d, BWV 565",Baroque,Vocal/Orchestral,Ranked #84 in the Dutch NPO Klassiek Top 400 (2025).
+085,85,George Gershwin,1900,estimated,Porgy and Bess: It Ain't Necessarily So,Modern/Contemporary,Vocal/Orchestral,Ranked #85 in the Dutch NPO Klassiek Top 400 (2025).
+086,86,Tomaso Albinoni,1900,estimated,Adagio,Modern/Contemporary,Vocal/Orchestral,Ranked #86 in the Dutch NPO Klassiek Top 400 (2025).
+087,87,Johann Sebastian Bach,1730,estimated,Magnificat,Baroque,Vocal/Orchestral,Ranked #87 in the Dutch NPO Klassiek Top 400 (2025).
+088,88,Franz Schubert,1825,estimated,"Lieder (Canções): Der Tod und das Mädchen, D.531",Modern/Contemporary,Vocal/Orchestral,Ranked #88 in the Dutch NPO Klassiek Top 400 (2025).
+089,89,Johann Sebastian Bach,1730,estimated,"Wachet Auf, Ruft Uns Die Stimme (BWV 140)",Baroque,Vocal/Orchestral,Ranked #89 in the Dutch NPO Klassiek Top 400 (2025).
+090,90,Ludwig van Beethoven,1810,estimated,Vioolconcert,Classical/Romantic,Concerto,Ranked #90 in the Dutch NPO Klassiek Top 400 (2025).
+091,91,Arvo Pärt,1980,estimated,Da Pacem Domine,Modern/Contemporary,Vocal/Orchestral,Ranked #91 in the Dutch NPO Klassiek Top 400 (2025).
+092,92,Ludwig van Beethoven,1810,estimated,Für Elise,Classical/Romantic,Vocal/Orchestral,Ranked #92 in the Dutch NPO Klassiek Top 400 (2025).
+093,93,Antonio Vivaldi,1715,estimated,Nisi Dominus (o.a. Cum dederit),Baroque,Vocal/Orchestral,Ranked #93 in the Dutch NPO Klassiek Top 400 (2025).
+094,94,Howard Shore,1900,estimated,The Lord of the Rings,Modern/Contemporary,Vocal/Orchestral,Ranked #94 in the Dutch NPO Klassiek Top 400 (2025).
+095,95,Felix Mendelssohn Bartholdy,1900,estimated,Psalm 42 ‘Wie der Hirsch schreit’,Modern/Contemporary,Vocal/Orchestral,Ranked #95 in the Dutch NPO Klassiek Top 400 (2025).
+096,96,Johann Sebastian Bach,1730,estimated,Orkestsuites (o.a. Air en Badinerie),Baroque,Orchestral,Ranked #96 in the Dutch NPO Klassiek Top 400 (2025).
+097,97,Edward Elgar,1900,estimated,Celloconcert,Modern/Contemporary,Concerto,Ranked #97 in the Dutch NPO Klassiek Top 400 (2025).
+098,98,Ola Gjeilo,1900,estimated,Ubi Caritas,Modern/Contemporary,Vocal/Orchestral,Ranked #98 in the Dutch NPO Klassiek Top 400 (2025).
+099,99,Ludwig van Beethoven,1810,estimated,Symfonie nr. 5,Classical/Romantic,Orchestral,Ranked #99 in the Dutch NPO Klassiek Top 400 (2025).
+100,100,Ennio Morricone,1900,estimated,The Mission (soundtrack),Modern/Contemporary,Film music,Ranked #100 in the Dutch NPO Klassiek Top 400 (2025).
+101,101,Johann Sebastian Bach,1730,estimated,Concert voor twee violen in d ’Dubbelconcert’,Baroque,Concerto,Ranked #101 in the Dutch NPO Klassiek Top 400 (2025).
+102,102,John Rutter,1900,estimated,The Lord Bless You and Keep You,Modern/Contemporary,Vocal/Orchestral,Ranked #102 in the Dutch NPO Klassiek Top 400 (2025).
+103,103,Cor Bakker,1900,estimated,Dijkwacht,Modern/Contemporary,Vocal/Orchestral,Ranked #103 in the Dutch NPO Klassiek Top 400 (2025).
+104,104,Maurice Ravel,1915,estimated,Pavane pour une infante défunte,Modern/Contemporary,Vocal/Orchestral,Ranked #104 in the Dutch NPO Klassiek Top 400 (2025).
+105,105,Georges Bizet,1900,estimated,Carmen (o.a. ’Habanera’),Modern/Contemporary,Vocal/Orchestral,Ranked #105 in the Dutch NPO Klassiek Top 400 (2025).
+106,106,Astor Piazzolla,1900,estimated,Oblivion,Modern/Contemporary,Vocal/Orchestral,Ranked #106 in the Dutch NPO Klassiek Top 400 (2025).
+107,107,Franz Schubert,1825,estimated,Ave Maria,Modern/Contemporary,Vocal/Orchestral,Ranked #107 in the Dutch NPO Klassiek Top 400 (2025).
+108,108,Karl Jenkins,1900,estimated,The Peacemakers: Intermezzo,Modern/Contemporary,Vocal/Orchestral,Ranked #108 in the Dutch NPO Klassiek Top 400 (2025).
+109,109,Yann Tiersen,1900,estimated,À quai (B.O.F. Le Fabuleux Destin d'Amélie Poulain),Modern/Contemporary,Vocal/Orchestral,Ranked #109 in the Dutch NPO Klassiek Top 400 (2025).
+110,110,Johann Sebastian Bach,1730,estimated,Cantate no. 82 ''Ich habe genug'',Baroque,Sacred,Ranked #110 in the Dutch NPO Klassiek Top 400 (2025).
+111,111,Maurice Ravel,1915,estimated,Piano Concerto in G-major,Modern/Contemporary,Concerto,Ranked #111 in the Dutch NPO Klassiek Top 400 (2025).
+112,112,Gustav Mahler,1900,estimated,Symfonie nr. 1 ’Titan’,Modern/Contemporary,Orchestral,Ranked #112 in the Dutch NPO Klassiek Top 400 (2025).
+113,113,Eliza Gilkyson,1900,estimated,Requiem,Modern/Contemporary,Sacred,Ranked #113 in the Dutch NPO Klassiek Top 400 (2025).
+114,114,Jean‐Philippe Rameau,1900,estimated,Les Indes galantes : Air pour les sauvages,Modern/Contemporary,Vocal/Orchestral,Ranked #114 in the Dutch NPO Klassiek Top 400 (2025).
+115,115,Philip Glass,1900,estimated,Koyaanisqatsi,Modern/Contemporary,Vocal/Orchestral,Ranked #115 in the Dutch NPO Klassiek Top 400 (2025).
+116,116,Edvard Grieg,1900,estimated,Pianoconcert,Modern/Contemporary,Concerto,Ranked #116 in the Dutch NPO Klassiek Top 400 (2025).
+117,117,Giacomo Aragall,1900,estimated,Turandot: Nessun dorma,Modern/Contemporary,Vocal/Orchestral,Ranked #117 in the Dutch NPO Klassiek Top 400 (2025).
+118,118,Sergej Rachmaninov,1900,estimated,Vespers,Modern/Contemporary,Vocal/Orchestral,Ranked #118 in the Dutch NPO Klassiek Top 400 (2025).
+119,119,Franz Schubert,1825,estimated,"""Erlkönig""",Modern/Contemporary,Vocal/Orchestral,Ranked #119 in the Dutch NPO Klassiek Top 400 (2025).
+120,120,Arvo Pärt,1980,estimated,Fratres,Modern/Contemporary,Vocal/Orchestral,Ranked #120 in the Dutch NPO Klassiek Top 400 (2025).
+121,121,Johann Sebastian Bach,1730,estimated,Cantate ’Herz und Mund und Tat und Leben’ BWV 147 (o.a. ’Jesus bleibet meine Freude’),Baroque,Sacred,Ranked #121 in the Dutch NPO Klassiek Top 400 (2025).
+122,122,Clara Schumann,1900,estimated,Pianoconcert,Modern/Contemporary,Concerto,Ranked #122 in the Dutch NPO Klassiek Top 400 (2025).
+123,123,Charles Gounod,1900,estimated,Ave Maria,Modern/Contemporary,Vocal/Orchestral,Ranked #123 in the Dutch NPO Klassiek Top 400 (2025).
+124,124,John Williams,1900,estimated,Harry Potter,Modern/Contemporary,Vocal/Orchestral,Ranked #124 in the Dutch NPO Klassiek Top 400 (2025).
+125,125,Frédéric Chopin,1840,estimated,Pianoconcert nr. 1,Modern/Contemporary,Concerto,Ranked #125 in the Dutch NPO Klassiek Top 400 (2025).
+126,126,Samuel Barber,1900,estimated,Agnus Dei,Modern/Contemporary,Vocal/Orchestral,Ranked #126 in the Dutch NPO Klassiek Top 400 (2025).
+127,127,Clara Schumann,1900,estimated,Pianotrio,Modern/Contemporary,Keyboard,Ranked #127 in the Dutch NPO Klassiek Top 400 (2025).
+128,128,Lavinia Meijer,1900,estimated,Are You Still Somewhere?,Modern/Contemporary,Vocal/Orchestral,Ranked #128 in the Dutch NPO Klassiek Top 400 (2025).
+129,129,Léo Delibes,1900,estimated,Lakmé (o.a. het ’Bloemenduet’),Modern/Contemporary,Vocal/Orchestral,Ranked #129 in the Dutch NPO Klassiek Top 400 (2025).
+130,130,Georg Friedrich Händel,1735,estimated,Water Music,Baroque,Vocal/Orchestral,Ranked #130 in the Dutch NPO Klassiek Top 400 (2025).
+131,131,Jacob Shea,1900,estimated,Arctic Suite (o.a. ’Sea Ice Melting’),Modern/Contemporary,Orchestral,Ranked #131 in the Dutch NPO Klassiek Top 400 (2025).
+132,132,Herman Finkers,1900,estimated,Missa Sancti Georgii (Sint Joris Mis),Modern/Contemporary,Sacred,Ranked #132 in the Dutch NPO Klassiek Top 400 (2025).
+133,133,Claude Debussy,1900,estimated,Suite Bergamasque: Clair de lune,Modern/Contemporary,Orchestral,Ranked #133 in the Dutch NPO Klassiek Top 400 (2025).
+134,134,Antonín Dvořák,1890,estimated,Celloconcert,Modern/Contemporary,Concerto,Ranked #134 in the Dutch NPO Klassiek Top 400 (2025).
+135,135,Lili Boulanger,1900,estimated,Nocturne voor viool en piano,Modern/Contemporary,Keyboard,Ranked #135 in the Dutch NPO Klassiek Top 400 (2025).
+136,136,Karl Jenkins,1900,estimated,Requiem,Modern/Contemporary,Sacred,Ranked #136 in the Dutch NPO Klassiek Top 400 (2025).
+137,137,Claude Debussy,1900,estimated,Prélude à l'après-midi d'un faune,Modern/Contemporary,Vocal/Orchestral,Ranked #137 in the Dutch NPO Klassiek Top 400 (2025).
+138,138,Jean Sibelius,1900,estimated,Vioolconcert,Modern/Contemporary,Concerto,Ranked #138 in the Dutch NPO Klassiek Top 400 (2025).
+139,139,Wolfgang Amadeus Mozart,1787,exact,Eine kleine Nachtmusik,Classical,Chamber,The title means a little night music; the familiar serenade survives in only four movements.
+140,140,Christoph Willibald von Gluck,1760,estimated,Orfeo ed Euridice (o.a. Dans van de zalige geesten),Classical,Vocal/Orchestral,Ranked #140 in the Dutch NPO Klassiek Top 400 (2025).
+141,141,Henriette Bosmans,1900,estimated,Strijkkwartet,Modern/Contemporary,Chamber,Ranked #141 in the Dutch NPO Klassiek Top 400 (2025).
+142,142,Karl Jenkins,1900,estimated,Stabat Mater,Modern/Contemporary,Sacred,Ranked #142 in the Dutch NPO Klassiek Top 400 (2025).
+143,143,Henriette Bosmans,1900,estimated,Trois Impressions voor cello en piano (o.a. Nuit Calme),Modern/Contemporary,Keyboard,Ranked #143 in the Dutch NPO Klassiek Top 400 (2025).
+144,144,Arvo Pärt,1980,estimated,Vater unser,Modern/Contemporary,Vocal/Orchestral,Ranked #144 in the Dutch NPO Klassiek Top 400 (2025).
+145,145,Nikolaj Rimski-Korsakov,1900,estimated,Shéhérazade,Modern/Contemporary,Vocal/Orchestral,Ranked #145 in the Dutch NPO Klassiek Top 400 (2025).
+146,146,Igor Stravinsky,1915,estimated,De Vuurvogel,Modern/Contemporary,Vocal/Orchestral,Ranked #146 in the Dutch NPO Klassiek Top 400 (2025).
+147,147,Rogier van Otterloo,1900,estimated,Soldaat van Oranje,Modern/Contemporary,Vocal/Orchestral,Ranked #147 in the Dutch NPO Klassiek Top 400 (2025).
+148,148,Frédéric Chopin,1840,estimated,Pianoconcert nr. 2,Modern/Contemporary,Concerto,Ranked #148 in the Dutch NPO Klassiek Top 400 (2025).
+149,149,Mikis Theodorakis,1900,estimated,Mauthausen Trilogie,Modern/Contemporary,Vocal/Orchestral,Ranked #149 in the Dutch NPO Klassiek Top 400 (2025).
+150,150,Johann Sebastian Bach,1730,estimated,"Toccata en Fuga in d, BWV 565",Baroque,Vocal/Orchestral,Ranked #150 in the Dutch NPO Klassiek Top 400 (2025).
+151,151,Ennio Morricone,1900,estimated,"The Good, Bad and the Ugly",Modern/Contemporary,Vocal/Orchestral,Ranked #151 in the Dutch NPO Klassiek Top 400 (2025).
+152,152,Richard Wagner,1900,estimated,Die Walküre,Modern/Contemporary,Vocal/Orchestral,Ranked #152 in the Dutch NPO Klassiek Top 400 (2025).
+153,153,Franz Schubert,1825,estimated,Strijkkwintet,Modern/Contemporary,Vocal/Orchestral,Ranked #153 in the Dutch NPO Klassiek Top 400 (2025).
+154,154,Pjotr Iljitsj Tsjaikovski,1885,estimated,Pianoconcert nr. 1,Modern/Contemporary,Concerto,Ranked #154 in the Dutch NPO Klassiek Top 400 (2025).
+155,155,Florence Beatrice Price,1900,estimated,Adoration,Modern/Contemporary,Vocal/Orchestral,Ranked #155 in the Dutch NPO Klassiek Top 400 (2025).
+156,156,Franz Schubert,1825,estimated,Impromptus As Dur,Modern/Contemporary,Vocal/Orchestral,Ranked #156 in the Dutch NPO Klassiek Top 400 (2025).
+157,157,Henriette Bosmans,1900,estimated,Poème voor cello en orkest,Modern/Contemporary,Vocal/Orchestral,Ranked #157 in the Dutch NPO Klassiek Top 400 (2025).
+158,158,Sergej Prokofjev,1900,estimated,Peter en de wolf,Modern/Contemporary,Vocal/Orchestral,Ranked #158 in the Dutch NPO Klassiek Top 400 (2025).
+159,159,Arvo Pärt,1980,estimated,Cantus in Memoriam Benjamin Britten,Modern/Contemporary,Vocal/Orchestral,Ranked #159 in the Dutch NPO Klassiek Top 400 (2025).
+160,160,Claudio Monteverdi,1615,estimated,"L’Incoronazione di Poppea (o.a. ’Pur ti miro, pur ti godo’)",Baroque,Vocal/Orchestral,Ranked #160 in the Dutch NPO Klassiek Top 400 (2025).
+161,161,Pjotr Iljitsj Tsjaikovski,1885,estimated,Symfonie nr. 6 ‘Pathétique’,Modern/Contemporary,Orchestral,Ranked #161 in the Dutch NPO Klassiek Top 400 (2025).
+162,162,Lili Boulanger,1900,estimated,Hymne au soleil,Modern/Contemporary,Vocal/Orchestral,Ranked #162 in the Dutch NPO Klassiek Top 400 (2025).
+163,163,Felix Mendelssohn,1900,estimated,Vioolconcert in e klein: Andante,Modern/Contemporary,Concerto,Ranked #163 in the Dutch NPO Klassiek Top 400 (2025).
+164,164,Ola Gjeilo,1900,estimated,Northern Lights,Modern/Contemporary,Vocal/Orchestral,Ranked #164 in the Dutch NPO Klassiek Top 400 (2025).
+165,165,Johannes Brahms,1875,estimated,Hongaarse dansen,Modern/Contemporary,Vocal/Orchestral,Ranked #165 in the Dutch NPO Klassiek Top 400 (2025).
+166,166,Henry Purcell,1685,estimated,Music for the Funeral of Queen Mary,Baroque,Vocal/Orchestral,Ranked #166 in the Dutch NPO Klassiek Top 400 (2025).
+167,167,Henryk Górecki,1900,estimated,Symfonie nr. 3 ‘Symfonie der klaagliederen’,Modern/Contemporary,Orchestral,Ranked #167 in the Dutch NPO Klassiek Top 400 (2025).
+168,168,Max Richter,1900,estimated,Four Seasons - recomposed,Modern/Contemporary,Vocal/Orchestral,Ranked #168 in the Dutch NPO Klassiek Top 400 (2025).
+169,169,Johann Sebastian Bach,1730,estimated,Das Wohltemperierte Klavier,Baroque,Vocal/Orchestral,Ranked #169 in the Dutch NPO Klassiek Top 400 (2025).
+170,170,Kurt Weill,1900,estimated,Die Dreigroschenoper: Schlusschoral,Modern/Contemporary,Vocal/Orchestral,Ranked #170 in the Dutch NPO Klassiek Top 400 (2025).
+171,171,Pjotr Iljitsj Tsjaikovski,1885,estimated,Vioolconcert,Modern/Contemporary,Concerto,Ranked #171 in the Dutch NPO Klassiek Top 400 (2025).
+172,172,Hans Zimmer,1900,estimated,Interstellar (soundtrack),Modern/Contemporary,Film music,Ranked #172 in the Dutch NPO Klassiek Top 400 (2025).
+173,173,Steve Reich,1900,estimated,Music for 18 Musicians,Modern/Contemporary,Vocal/Orchestral,Ranked #173 in the Dutch NPO Klassiek Top 400 (2025).
+174,174,Arvo Pärt,1980,estimated,Für Alina,Modern/Contemporary,Vocal/Orchestral,Ranked #174 in the Dutch NPO Klassiek Top 400 (2025).
+175,175,Gustav Mahler,1900,estimated,Symfonie nr. 3,Modern/Contemporary,Orchestral,Ranked #175 in the Dutch NPO Klassiek Top 400 (2025).
+176,176,Nynke Laverman,1900,estimated,Tree tree,Modern/Contemporary,Vocal/Orchestral,Ranked #176 in the Dutch NPO Klassiek Top 400 (2025).
+177,177,John Williams,1900,estimated,Star Wars (soundtrack),Modern/Contemporary,Film music,Ranked #177 in the Dutch NPO Klassiek Top 400 (2025).
+178,178,Wolfgang Amadeus Mozart,1785,estimated,Pianoconcert nr. 23 KV 488,Classical,Concerto,Ranked #178 in the Dutch NPO Klassiek Top 400 (2025).
+179,179,Wolfgang Amadeus Mozart,1785,estimated,Le nozze di Figaro: Overture,Classical,Vocal/Orchestral,Ranked #179 in the Dutch NPO Klassiek Top 400 (2025).
+180,180,Claude Debussy,1900,estimated,La Mer,Modern/Contemporary,Vocal/Orchestral,Ranked #180 in the Dutch NPO Klassiek Top 400 (2025).
+181,181,Wolfgang Amadeus Mozart,1785,estimated,Krönungsmesse - Gloria,Classical,Vocal/Orchestral,Ranked #181 in the Dutch NPO Klassiek Top 400 (2025).
+182,182,Antonio Vivaldi,1715,estimated,Blokfluitconcerten,Baroque,Concerto,Ranked #182 in the Dutch NPO Klassiek Top 400 (2025).
+183,183,Gustav Mahler,1900,estimated,Rückert-Lieder: IV. Ich bin der Welt abhanden gekommen,Modern/Contemporary,Vocal/Orchestral,Ranked #183 in the Dutch NPO Klassiek Top 400 (2025).
+184,184,Dmitri Sjostakovitsj,1900,estimated,Jazz-suites (o.a. Second Waltz),Modern/Contemporary,Orchestral,Ranked #184 in the Dutch NPO Klassiek Top 400 (2025).
+185,185,Henry Purcell,1685,estimated,King Arthur (o.a. The cold song),Baroque,Vocal/Orchestral,Ranked #185 in the Dutch NPO Klassiek Top 400 (2025).
+186,186,Johann Sebastian Bach,1730,estimated,Vioolconcerten,Baroque,Concerto,Ranked #186 in the Dutch NPO Klassiek Top 400 (2025).
+187,187,Giuseppe Verdi,1900,estimated,La Traviata (o.a. het drinklied ’Libiamo’ en ’Sempre libera’),Modern/Contemporary,Vocal/Orchestral,Ranked #187 in the Dutch NPO Klassiek Top 400 (2025).
+188,188,Arvo Pärt,1980,estimated,Kuus Kuus Kallike,Modern/Contemporary,Vocal/Orchestral,Ranked #188 in the Dutch NPO Klassiek Top 400 (2025).
+189,189,Richard Wagner,1900,estimated,Tristan und Isolde (o.a. ’Vorspiel’ en ’Isoldes Liebestod’),Modern/Contemporary,Vocal/Orchestral,Ranked #189 in the Dutch NPO Klassiek Top 400 (2025).
+190,190,Arvo Pärt,1980,estimated,Stabat Mater,Modern/Contemporary,Sacred,Ranked #190 in the Dutch NPO Klassiek Top 400 (2025).
+191,191,Florence Beatrice Price,1900,estimated,Symfonie nr. 4,Modern/Contemporary,Orchestral,Ranked #191 in the Dutch NPO Klassiek Top 400 (2025).
+192,192,Henry Purcell,1685,estimated,Music For A While,Baroque,Vocal/Orchestral,Ranked #192 in the Dutch NPO Klassiek Top 400 (2025).
+193,193,Felix Mendelssohn,1900,estimated,Verleih Uns Frieden Gnädiglich,Modern/Contemporary,Vocal/Orchestral,Ranked #193 in the Dutch NPO Klassiek Top 400 (2025).
+194,194,Johann Strauss,1900,estimated,An der schönen blauen Donau,Modern/Contemporary,Vocal/Orchestral,Ranked #194 in the Dutch NPO Klassiek Top 400 (2025).
+195,195,Antonín Dvořák,1890,estimated,Rusalka: Lied Aan De Maan,Modern/Contemporary,Vocal/Orchestral,Ranked #195 in the Dutch NPO Klassiek Top 400 (2025).
+196,196,Aram Katsjatoerjan,1900,estimated,Spartacus (o.a. het ‘Adagio’),Modern/Contemporary,Vocal/Orchestral,Ranked #196 in the Dutch NPO Klassiek Top 400 (2025).
+197,197,Nordin Maouli,1900,estimated,Unbound,Modern/Contemporary,Vocal/Orchestral,Ranked #197 in the Dutch NPO Klassiek Top 400 (2025).
+198,198,Franz Schubert,1825,estimated,Symfonie nr. 8 ‘Onvoltooide’,Modern/Contemporary,Orchestral,Ranked #198 in the Dutch NPO Klassiek Top 400 (2025).
+199,199,Georg Friedrich Händel,1735,estimated,Arrival of the Queen of Sheba from Solomon,Baroque,Vocal/Orchestral,Ranked #199 in the Dutch NPO Klassiek Top 400 (2025).
+200,200,John Rutter,1900,estimated,Requiem,Modern/Contemporary,Sacred,Ranked #200 in the Dutch NPO Klassiek Top 400 (2025).
+201,201,Mathilde Wantenaar,1900,estimated,Nachtmuziek,Modern/Contemporary,Vocal/Orchestral,Ranked #201 in the Dutch NPO Klassiek Top 400 (2025).
+202,202,Giacomo Puccini,1900,estimated,Tosca (o.a. ’Vissi d’arte’),Modern/Contemporary,Vocal/Orchestral,Ranked #202 in the Dutch NPO Klassiek Top 400 (2025).
+203,203,Arvo Pärt,1980,estimated,Magnificat,Modern/Contemporary,Vocal/Orchestral,Ranked #203 in the Dutch NPO Klassiek Top 400 (2025).
+204,204,Franz Schubert,1825,estimated,Forellenkwintet,Modern/Contemporary,Vocal/Orchestral,Ranked #204 in the Dutch NPO Klassiek Top 400 (2025).
+205,205,Wolfgang Amadeus Mozart,1787,exact,Don Giovanni,Classical,Opera,"Mozart called it an opera buffa, but its supernatural finale reaches tragic intensity."
+206,206,César Franck,1900,estimated,Panis Angelicus,Modern/Contemporary,Vocal/Orchestral,Ranked #206 in the Dutch NPO Klassiek Top 400 (2025).
+207,207,Philip Glass,1900,estimated,Einstein on the Beach,Modern/Contemporary,Vocal/Orchestral,Ranked #207 in the Dutch NPO Klassiek Top 400 (2025).
+208,208,Astor Piazzolla,1900,estimated,Adiós Nonino,Modern/Contemporary,Vocal/Orchestral,Ranked #208 in the Dutch NPO Klassiek Top 400 (2025).
+209,209,Fanny Mendelssohn,1900,estimated,Strijkkwartet in Es,Modern/Contemporary,Chamber,Ranked #209 in the Dutch NPO Klassiek Top 400 (2025).
+210,210,Arvo Pärt,1980,estimated,De Profundis,Modern/Contemporary,Vocal/Orchestral,Ranked #210 in the Dutch NPO Klassiek Top 400 (2025).
+211,211,Antonio Vivaldi,1715,estimated,Stabat Mater,Baroque,Sacred,Ranked #211 in the Dutch NPO Klassiek Top 400 (2025).
+212,212,Gustav Mahler,1900,estimated,Symfonie nr. 4,Modern/Contemporary,Orchestral,Ranked #212 in the Dutch NPO Klassiek Top 400 (2025).
+213,213,Arvo Pärt,1980,estimated,Tabula Rasa,Modern/Contemporary,Vocal/Orchestral,Ranked #213 in the Dutch NPO Klassiek Top 400 (2025).
+214,214,Edward Elgar,1900,estimated,Lux aeterna,Modern/Contemporary,Vocal/Orchestral,Ranked #214 in the Dutch NPO Klassiek Top 400 (2025).
+215,215,Dmitri Sjostakovitsj,1900,estimated,Symfonie nr. 7 ‘Leningrad’,Modern/Contemporary,Orchestral,Ranked #215 in the Dutch NPO Klassiek Top 400 (2025).
+216,216,Vincenzo Bellini,1900,estimated,Norma (o.a. ’Casta Diva’),Modern/Contemporary,Vocal/Orchestral,Ranked #216 in the Dutch NPO Klassiek Top 400 (2025).
+217,217,Johann Sebastian Bach,1730,estimated,Sonates en Partitas voor viool solo (o.a. Chaconne),Baroque,Chamber,Ranked #217 in the Dutch NPO Klassiek Top 400 (2025).
+218,218,Ludwig van Beethoven,1810,estimated,Pianoconcert nr. 4,Classical/Romantic,Concerto,Ranked #218 in the Dutch NPO Klassiek Top 400 (2025).
+219,219,Gustav Mahler,1900,estimated,Das Lied von der Erde: Der Abschied,Modern/Contemporary,Vocal/Orchestral,Ranked #219 in the Dutch NPO Klassiek Top 400 (2025).
+220,220,Ludwig van Beethoven,1810,estimated,"Adagio cantabile uit Pianosonate nr. 8 ""Pathétique""",Classical/Romantic,Keyboard,Ranked #220 in the Dutch NPO Klassiek Top 400 (2025).
+221,221,Georg Friedrich Händel,1735,estimated,Dixit Dominus,Baroque,Vocal/Orchestral,Ranked #221 in the Dutch NPO Klassiek Top 400 (2025).
+222,222,Pjotr Iljitsj Tsjaikovski,1885,estimated,Ouverture 1812,Modern/Contemporary,Vocal/Orchestral,Ranked #222 in the Dutch NPO Klassiek Top 400 (2025).
+223,223,Ralph Vaughan Williams,1900,estimated,Fantasia on a theme by Thomas Tallis,Modern/Contemporary,Vocal/Orchestral,Ranked #223 in the Dutch NPO Klassiek Top 400 (2025).
+224,224,Claudio Monteverdi,1615,estimated,L’Orfeo,Baroque,Vocal/Orchestral,Ranked #224 in the Dutch NPO Klassiek Top 400 (2025).
+225,225,Hector Berlioz,1900,estimated,"Symphonie fantastique, V, “Dream of a Witches’ Sabbath” 1",Modern/Contemporary,Orchestral,Ranked #225 in the Dutch NPO Klassiek Top 400 (2025).
+226,226,Johann Sebastian Bach,1730,estimated,Die Kunst der Fuge,Baroque,Vocal/Orchestral,Ranked #226 in the Dutch NPO Klassiek Top 400 (2025).
+227,227,Franz Schubert,1825,estimated,"Rondo in A voor piano vierhandig, D 951, op. 107",Modern/Contemporary,Keyboard,Ranked #227 in the Dutch NPO Klassiek Top 400 (2025).
+228,228,Wolfgang Amadeus Mozart,1785,estimated,Serenade in Bes ‘Gran Partita’,Classical,Vocal/Orchestral,Ranked #228 in the Dutch NPO Klassiek Top 400 (2025).
+229,229,Amy Beach,1900,estimated,Berceuse,Modern/Contemporary,Vocal/Orchestral,Ranked #229 in the Dutch NPO Klassiek Top 400 (2025).
+230,230,Richard Strauss,1900,estimated,Morgen!,Modern/Contemporary,Vocal/Orchestral,Ranked #230 in the Dutch NPO Klassiek Top 400 (2025).
+231,231,Fanny Mendelssohn,1900,estimated,Das Jahr - 12 Charakterstücke,Modern/Contemporary,Vocal/Orchestral,Ranked #231 in the Dutch NPO Klassiek Top 400 (2025).
+232,232,Andrew Lloyd Webber,1900,estimated,Requiem: Hosanna,Modern/Contemporary,Sacred,Ranked #232 in the Dutch NPO Klassiek Top 400 (2025).
+233,233,Gustav Mahler,1900,estimated,Symfonie nr. 9,Modern/Contemporary,Orchestral,Ranked #233 in the Dutch NPO Klassiek Top 400 (2025).
+234,234,Arvo Pärt,1980,estimated,The deer’s cry,Modern/Contemporary,Vocal/Orchestral,Ranked #234 in the Dutch NPO Klassiek Top 400 (2025).
+235,235,Frédéric Chopin,1840,estimated,Ballades,Modern/Contemporary,Vocal/Orchestral,Ranked #235 in the Dutch NPO Klassiek Top 400 (2025).
+236,236,Georg Friedrich Händel,1735,estimated,Serse (o.a. Largo ’Ombra mai fu’),Baroque,Vocal/Orchestral,Ranked #236 in the Dutch NPO Klassiek Top 400 (2025).
+237,237,George Gershwin,1900,estimated,An American in Paris,Modern/Contemporary,Vocal/Orchestral,Ranked #237 in the Dutch NPO Klassiek Top 400 (2025).
+238,238,Johann Sebastian Bach,1730,estimated,Orgelconcerten,Baroque,Concerto,Ranked #238 in the Dutch NPO Klassiek Top 400 (2025).
+239,239,Peteris Vasks,1900,estimated,Pater Noster,Modern/Contemporary,Vocal/Orchestral,Ranked #239 in the Dutch NPO Klassiek Top 400 (2025).
+240,240,Kate Moore,1900,estimated,Dances and Canons (album),Modern/Contemporary,Vocal/Orchestral,Ranked #240 in the Dutch NPO Klassiek Top 400 (2025).
+241,241,Georg Friedrich Händel,1735,estimated,Zadok the Priest,Baroque,Vocal/Orchestral,Ranked #241 in the Dutch NPO Klassiek Top 400 (2025).
+242,242,Maurice Duruflé,1900,estimated,Requiem,Modern/Contemporary,Sacred,Ranked #242 in the Dutch NPO Klassiek Top 400 (2025).
+243,243,Franz Schubert,1825,estimated,Schwanengesang: IV. Ständchen,Modern/Contemporary,Vocal/Orchestral,Ranked #243 in the Dutch NPO Klassiek Top 400 (2025).
+244,244,Ludwig van Beethoven,1810,estimated,Symphonie Nr. 3,Classical/Romantic,Orchestral,Ranked #244 in the Dutch NPO Klassiek Top 400 (2025).
+245,245,Jan Pieterszoon Sweelinck,1900,estimated,Psalmen,Modern/Contemporary,Vocal/Orchestral,Ranked #245 in the Dutch NPO Klassiek Top 400 (2025).
+246,246,Dmitri Sjostakovitsj,1900,estimated,Strijkkwartet nr. 8,Modern/Contemporary,Chamber,Ranked #246 in the Dutch NPO Klassiek Top 400 (2025).
+247,247,Zbigniew Preisner,1900,estimated,Requiem for my Friend,Modern/Contemporary,Sacred,Ranked #247 in the Dutch NPO Klassiek Top 400 (2025).
+248,248,Franz Schubert,1825,estimated,Die Forelle,Modern/Contemporary,Vocal/Orchestral,Ranked #248 in the Dutch NPO Klassiek Top 400 (2025).
+249,249,Morten Lauridsen,1900,estimated,O magnum mysterium,Modern/Contemporary,Vocal/Orchestral,Ranked #249 in the Dutch NPO Klassiek Top 400 (2025).
+250,250,Henry Purcell,1685,estimated,Sound the Trumpet,Baroque,Vocal/Orchestral,Ranked #250 in the Dutch NPO Klassiek Top 400 (2025).
+251,251,Franz Liszt,1900,estimated,Liebesträume,Modern/Contemporary,Vocal/Orchestral,Ranked #251 in the Dutch NPO Klassiek Top 400 (2025).
+252,252,Edvard Grieg,1900,estimated,Holberg Suite,Modern/Contemporary,Orchestral,Ranked #252 in the Dutch NPO Klassiek Top 400 (2025).
+253,253,Johann Sebastian Bach,1730,estimated,"Aus der Tiefe rufe ich, Herr, zu dir BWV 131: 1. Coro. Aus der Tiefe rufe ich, Herr, zu dir",Baroque,Vocal/Orchestral,Ranked #253 in the Dutch NPO Klassiek Top 400 (2025).
+254,254,Pablo Casals,1900,estimated,Catalan Melody (Song Of The Birds),Modern/Contemporary,Vocal/Orchestral,Ranked #254 in the Dutch NPO Klassiek Top 400 (2025).
+255,255,Wolfgang Amadeus Mozart,1785,estimated,Pianoconcert nr. 20 KV 466,Classical,Concerto,Ranked #255 in the Dutch NPO Klassiek Top 400 (2025).
+256,256,Arvo Pärt,1980,estimated,Kanon Pokajanen,Modern/Contemporary,Vocal/Orchestral,Ranked #256 in the Dutch NPO Klassiek Top 400 (2025).
+257,257,Johann Sebastian Bach,1730,estimated,"Ich ruf zu dir Herr Jesu Christ, BWV 639",Baroque,Vocal/Orchestral,Ranked #257 in the Dutch NPO Klassiek Top 400 (2025).
+258,258,Wolfgang Amadeus Mozart,1785,estimated,Vesperae solennes de confessore K339: IV. Laudate pueri,Classical,Vocal/Orchestral,Ranked #258 in the Dutch NPO Klassiek Top 400 (2025).
+259,259,Richard Strauss,1900,estimated,Also Sprach Zarathustra,Modern/Contemporary,Vocal/Orchestral,Ranked #259 in the Dutch NPO Klassiek Top 400 (2025).
+260,260,Johann Sebastian Bach,1730,estimated,Motetten (o.a. ’Singet dem Herrn ein neues Lied’),Baroque,Vocal/Orchestral,Ranked #260 in the Dutch NPO Klassiek Top 400 (2025).
+261,261,Johannes Brahms,1875,estimated,Vioolconcert,Modern/Contemporary,Concerto,Ranked #261 in the Dutch NPO Klassiek Top 400 (2025).
+262,262,Giuseppe Verdi,1900,estimated,Aida (o.a. de Triomfmars),Modern/Contemporary,Vocal/Orchestral,Ranked #262 in the Dutch NPO Klassiek Top 400 (2025).
+263,263,Gustav Mahler,1900,estimated,Kindertotenlieder: Wenn dein Mütterlein,Modern/Contemporary,Vocal/Orchestral,Ranked #263 in the Dutch NPO Klassiek Top 400 (2025).
+264,264,Ludwig van Beethoven,1810,estimated,Strijkkwartetten (o.a. Cavatina),Classical/Romantic,Chamber,Ranked #264 in the Dutch NPO Klassiek Top 400 (2025).
+265,265,Hans Zimmer,1900,estimated,Gladiator,Modern/Contemporary,Vocal/Orchestral,Ranked #265 in the Dutch NPO Klassiek Top 400 (2025).
+266,266,Jules Massenet,1900,estimated,Méditation uit Thaïs,Modern/Contemporary,Vocal/Orchestral,Ranked #266 in the Dutch NPO Klassiek Top 400 (2025).
+267,267,Antonín Dvořák,1890,estimated,"Dvorák, Symfonie nr.9 - Largo",Modern/Contemporary,Orchestral,Ranked #267 in the Dutch NPO Klassiek Top 400 (2025).
+268,268,Max Richter,1900,estimated,On the Nature of Daylight,Modern/Contemporary,Vocal/Orchestral,Ranked #268 in the Dutch NPO Klassiek Top 400 (2025).
+269,269,Nino Rota,1900,estimated,The Godfather: The Godfather Waltz,Modern/Contemporary,Vocal/Orchestral,Ranked #269 in the Dutch NPO Klassiek Top 400 (2025).
+270,270,Georg Friedrich Händel,1735,estimated,Orgelconcerten (o.a. ’Koekoek en nachtegaal’),Baroque,Concerto,Ranked #270 in the Dutch NPO Klassiek Top 400 (2025).
+271,271,Iris Hond,1900,estimated,Home (album),Modern/Contemporary,Vocal/Orchestral,Ranked #271 in the Dutch NPO Klassiek Top 400 (2025).
+272,272,Antonín Dvořák,1890,estimated,Slavische Fantasie,Modern/Contemporary,Vocal/Orchestral,Ranked #272 in the Dutch NPO Klassiek Top 400 (2025).
+273,273,Tomaso Albinoni,1900,estimated,Hoboconcerten,Modern/Contemporary,Concerto,Ranked #273 in the Dutch NPO Klassiek Top 400 (2025).
+274,274,Alma Mahler,1900,estimated,Liederen,Modern/Contemporary,Vocal/Orchestral,Ranked #274 in the Dutch NPO Klassiek Top 400 (2025).
+275,275,Joseph Haydn,1785,estimated,Die Schöpfung,Classical,Vocal/Orchestral,Ranked #275 in the Dutch NPO Klassiek Top 400 (2025).
+276,276,Domenico Scarlatti,1735,estimated,Klaviersonates,Baroque,Chamber,Ranked #276 in the Dutch NPO Klassiek Top 400 (2025).
+277,277,Josef Gabriel Rheinberger,1900,estimated,Abendlied,Modern/Contemporary,Vocal/Orchestral,Ranked #277 in the Dutch NPO Klassiek Top 400 (2025).
+278,278,Johannes Brahms,1875,estimated,Symfonie nr. 3,Modern/Contemporary,Orchestral,Ranked #278 in the Dutch NPO Klassiek Top 400 (2025).
+279,279,Giulio Caccini,1900,estimated,Ave Maria,Modern/Contemporary,Vocal/Orchestral,Ranked #279 in the Dutch NPO Klassiek Top 400 (2025).
+280,280,Franz Schubert,1825,estimated,Pianosonates,Modern/Contemporary,Keyboard,Ranked #280 in the Dutch NPO Klassiek Top 400 (2025).
+281,281,Jean Sibelius,1900,estimated,De Zwaan van Tuonela (uit de Lemminkäinen-suite),Modern/Contemporary,Orchestral,Ranked #281 in the Dutch NPO Klassiek Top 400 (2025).
+282,282,Henry Purcell,1685,estimated,The Fairy Queen: Overture,Baroque,Vocal/Orchestral,Ranked #282 in the Dutch NPO Klassiek Top 400 (2025).
+283,283,Georg Friedrich Händel,1735,estimated,Music for the Royal Fireworks,Baroque,Vocal/Orchestral,Ranked #283 in the Dutch NPO Klassiek Top 400 (2025).
+284,284,Edward Elgar,1900,estimated,"Pomp and Circumstance Marches, Op. 39 No. 1",Modern/Contemporary,Vocal/Orchestral,Ranked #284 in the Dutch NPO Klassiek Top 400 (2025).
+285,285,Robert Schumann,1900,estimated,"Kinderszenen, Op. 15: Träumerei",Modern/Contemporary,Vocal/Orchestral,Ranked #285 in the Dutch NPO Klassiek Top 400 (2025).
+286,286,Johann Sebastian Bach,1730,estimated,Adagio (uit Concert voor hobo en viool BWV 1060,Baroque,Concerto,Ranked #286 in the Dutch NPO Klassiek Top 400 (2025).
+287,287,Anton Bruckner,1900,estimated,Symfonie nr. 7,Modern/Contemporary,Orchestral,Ranked #287 in the Dutch NPO Klassiek Top 400 (2025).
+288,288,Georg Friedrich Händel,1735,estimated,"L’Allegro, il Penseroso ed il Moderato (o.a. ’As steals the morn’)",Baroque,Vocal/Orchestral,Ranked #288 in the Dutch NPO Klassiek Top 400 (2025).
+289,289,Philip Glass,1900,estimated,Vioolconcert,Modern/Contemporary,Concerto,Ranked #289 in the Dutch NPO Klassiek Top 400 (2025).
+290,290,Johann Sebastian Bach,1730,estimated,"Nun komm, der Heiden Heiland, BWV 659",Baroque,Vocal/Orchestral,Ranked #290 in the Dutch NPO Klassiek Top 400 (2025).
+291,291,Felix Mendelssohn Bartholdy,1900,estimated,Ouverture Die Hebriden,Modern/Contemporary,Vocal/Orchestral,Ranked #291 in the Dutch NPO Klassiek Top 400 (2025).
+292,292,Fanny Mendelssohn,1900,estimated,Pianotrio op. 11,Modern/Contemporary,Keyboard,Ranked #292 in the Dutch NPO Klassiek Top 400 (2025).
+293,293,Giuseppe Verdi,1900,estimated,Il trovatore,Modern/Contemporary,Vocal/Orchestral,Ranked #293 in the Dutch NPO Klassiek Top 400 (2025).
+294,294,Wolfgang Amadeus Mozart,1785,estimated,Symfonie nr. 40,Classical,Orchestral,Ranked #294 in the Dutch NPO Klassiek Top 400 (2025).
+295,295,Francis Poulenc,1900,estimated,Stabat Mater,Modern/Contemporary,Sacred,Ranked #295 in the Dutch NPO Klassiek Top 400 (2025).
+296,296,Dmitri Sjostakovitsj,1900,estimated,Symfonie nr. 5,Modern/Contemporary,Orchestral,Ranked #296 in the Dutch NPO Klassiek Top 400 (2025).
+297,297,Giacomo Puccini,1900,estimated,Madama Butterfly (o.a. ’Un bel di vedremo’),Modern/Contemporary,Vocal/Orchestral,Ranked #297 in the Dutch NPO Klassiek Top 400 (2025).
+298,298,Wolfgang Amadeus Mozart,1785,estimated,Hoboconcert,Classical,Concerto,Ranked #298 in the Dutch NPO Klassiek Top 400 (2025).
+299,299,Edward Elgar,1900,estimated,Salut d’amour,Modern/Contemporary,Vocal/Orchestral,Ranked #299 in the Dutch NPO Klassiek Top 400 (2025).
+300,300,Maurice Ravel,1915,estimated,Daphnis et Chloé,Modern/Contemporary,Vocal/Orchestral,Ranked #300 in the Dutch NPO Klassiek Top 400 (2025).
+301,301,John Tavener,1900,estimated,The Lamb,Modern/Contemporary,Vocal/Orchestral,Ranked #301 in the Dutch NPO Klassiek Top 400 (2025).
+302,302,Joseph Haydn,1785,estimated,Trompetconcert,Classical,Concerto,Ranked #302 in the Dutch NPO Klassiek Top 400 (2025).
+303,303,Karl Jenkins,1900,estimated,Palladio,Modern/Contemporary,Vocal/Orchestral,Ranked #303 in the Dutch NPO Klassiek Top 400 (2025).
+304,304,Ludwig van Beethoven,1810,estimated,Egmont Ouverture (Beifall),Classical/Romantic,Vocal/Orchestral,Ranked #304 in the Dutch NPO Klassiek Top 400 (2025).
+305,305,Johann Sebastian Bach,1730,estimated,Triosonates voor orgel,Baroque,Chamber,Ranked #305 in the Dutch NPO Klassiek Top 400 (2025).
+306,306,Gabriel Fauré,1900,estimated,Apres un Reve,Modern/Contemporary,Vocal/Orchestral,Ranked #306 in the Dutch NPO Klassiek Top 400 (2025).
+307,307,Wolfgang Amadeus Mozart,1785,estimated,Hoornconcerten,Classical,Concerto,Ranked #307 in the Dutch NPO Klassiek Top 400 (2025).
+308,308,Antonín Dvořák,1890,estimated,Strijkkwartet nr. 12 ‘Amerikaans’,Modern/Contemporary,Chamber,Ranked #308 in the Dutch NPO Klassiek Top 400 (2025).
+309,309,Johann Sebastian Bach,1730,estimated,Schafe können sicher weiden,Baroque,Vocal/Orchestral,Ranked #309 in the Dutch NPO Klassiek Top 400 (2025).
+310,310,Felix Mendelssohn Bartholdy,1900,estimated,Symfonie nr. 4 ‘Italiaanse’,Modern/Contemporary,Orchestral,Ranked #310 in the Dutch NPO Klassiek Top 400 (2025).
+311,311,Georg Philipp Telemann,1900,estimated,Fluitconcerten,Modern/Contemporary,Concerto,Ranked #311 in the Dutch NPO Klassiek Top 400 (2025).
+312,312,Wolfgang Amadeus Mozart,1785,estimated,Pianoconcert nr. 21 (’Elvira Madigan’),Classical,Concerto,Ranked #312 in the Dutch NPO Klassiek Top 400 (2025).
+313,313,Thomas Tallis,1900,estimated,If ye love me,Modern/Contemporary,Vocal/Orchestral,Ranked #313 in the Dutch NPO Klassiek Top 400 (2025).
+314,314,Ludovico Einaudi,1900,estimated,Experience,Modern/Contemporary,Vocal/Orchestral,Ranked #314 in the Dutch NPO Klassiek Top 400 (2025).
+315,315,Rachmaninov,1900,estimated,"Rapsodie sur un thème de Paganini, op. 43",Modern/Contemporary,Vocal/Orchestral,Ranked #315 in the Dutch NPO Klassiek Top 400 (2025).
+316,316,Anton Bruckner,1900,estimated,Symfonie nr. 4 in Es ‘Romantische’,Modern/Contemporary,Orchestral,Ranked #316 in the Dutch NPO Klassiek Top 400 (2025).
+317,317,Thomas Tallis ; The King’s Singers,1900,estimated,Spem in alium,Modern/Contemporary,Vocal/Orchestral,Ranked #317 in the Dutch NPO Klassiek Top 400 (2025).
+318,318,Dmitri Sjostakovitsj,1900,estimated,Pianoconcert nr. 2,Modern/Contemporary,Concerto,Ranked #318 in the Dutch NPO Klassiek Top 400 (2025).
+319,319,Olivier Messiaen,1900,estimated,Quatuor pour la fin du temps: Intermède,Modern/Contemporary,Vocal/Orchestral,Ranked #319 in the Dutch NPO Klassiek Top 400 (2025).
+320,320,Sergej Rachmaninov,1900,estimated,Symfonische dansen,Modern/Contemporary,Orchestral,Ranked #320 in the Dutch NPO Klassiek Top 400 (2025).
+321,321,Frédéric Chopin,1840,estimated,Etudes,Modern/Contemporary,Vocal/Orchestral,Ranked #321 in the Dutch NPO Klassiek Top 400 (2025).
+322,322,Béla Bartók,1900,estimated,Roemeense volksdansen,Modern/Contemporary,Vocal/Orchestral,Ranked #322 in the Dutch NPO Klassiek Top 400 (2025).
+323,323,Dieterich Buxtehude ; Ricercar Consort,1900,estimated,"Jesu, meines Lebens Leben",Modern/Contemporary,Vocal/Orchestral,Ranked #323 in the Dutch NPO Klassiek Top 400 (2025).
+324,324,Jean Sibelius,1900,estimated,Karelia Suite,Modern/Contemporary,Orchestral,Ranked #324 in the Dutch NPO Klassiek Top 400 (2025).
+325,325,Felix Mendelssohn,1900,estimated,Lieder ohne Worte: Andante,Modern/Contemporary,Vocal/Orchestral,Ranked #325 in the Dutch NPO Klassiek Top 400 (2025).
+326,326,Modest Moessorgski,1900,estimated,Nacht op de kale berg,Modern/Contemporary,Vocal/Orchestral,Ranked #326 in the Dutch NPO Klassiek Top 400 (2025).
+327,327,Astór Piazzolla,1900,estimated,De vier seizoenen van Buenos Aires,Modern/Contemporary,Vocal/Orchestral,Ranked #327 in the Dutch NPO Klassiek Top 400 (2025).
+328,328,Charles‐Marie Widor,1900,estimated,Toccate uit Symfonie nr 5,Modern/Contemporary,Orchestral,Ranked #328 in the Dutch NPO Klassiek Top 400 (2025).
+329,329,Frédéric Chopin,1840,estimated,Fantaisie- Impromptu,Modern/Contemporary,Vocal/Orchestral,Ranked #329 in the Dutch NPO Klassiek Top 400 (2025).
+330,330,Philip Glass,1900,estimated,Akhnaten,Modern/Contemporary,Vocal/Orchestral,Ranked #330 in the Dutch NPO Klassiek Top 400 (2025).
+331,331,Wolfgang Amadeus Mozart,1785,estimated,Mis in c ‘Grote Mis’,Classical,Vocal/Orchestral,Ranked #331 in the Dutch NPO Klassiek Top 400 (2025).
+332,332,John Rutter,1900,estimated,Look at the world,Modern/Contemporary,Vocal/Orchestral,Ranked #332 in the Dutch NPO Klassiek Top 400 (2025).
+333,333,Ludwig van Beethoven,1810,estimated,Symphonie Nr. 3,Classical/Romantic,Orchestral,Ranked #333 in the Dutch NPO Klassiek Top 400 (2025).
+334,334,Henry Purcell,1685,estimated,"Hear my prayer, O Lord",Baroque,Vocal/Orchestral,Ranked #334 in the Dutch NPO Klassiek Top 400 (2025).
+335,335,Felix Mendelssohn Bartholdy,1900,estimated,Symfonie nr. 3 ‘Schotse’,Modern/Contemporary,Orchestral,Ranked #335 in the Dutch NPO Klassiek Top 400 (2025).
+336,336,Pjotr Iljitsj Tsjaikovski,1885,estimated,Symfonie nr. 5,Modern/Contemporary,Orchestral,Ranked #336 in the Dutch NPO Klassiek Top 400 (2025).
+337,337,Maurice Ravel,1915,estimated,Le Tombeau De Couperin,Modern/Contemporary,Vocal/Orchestral,Ranked #337 in the Dutch NPO Klassiek Top 400 (2025).
+338,338,Franz Schubert,1825,estimated,Pianotrio No.2 in Es Major Op. 100 Scherzo,Modern/Contemporary,Keyboard,Ranked #338 in the Dutch NPO Klassiek Top 400 (2025).
+339,339,Michael Nyman,1900,estimated,The Piano (La Leçon de piano),Modern/Contemporary,Keyboard,Ranked #339 in the Dutch NPO Klassiek Top 400 (2025).
+340,340,Johann Sebastian Bach,1730,estimated,Adagio (uit Concert voor hobo en viool BWV 1060,Baroque,Concerto,Ranked #340 in the Dutch NPO Klassiek Top 400 (2025).
+341,341,Hans Zimmer,1900,estimated,Inception (soundtrack),Modern/Contemporary,Film music,Ranked #341 in the Dutch NPO Klassiek Top 400 (2025).
+342,342,Francis Poulenc,1900,estimated,Concert voor 2 piano’s en orkest,Modern/Contemporary,Concerto,Ranked #342 in the Dutch NPO Klassiek Top 400 (2025).
+343,343,Benjamin Britten,1900,estimated,War Requiem,Modern/Contemporary,Sacred,Ranked #343 in the Dutch NPO Klassiek Top 400 (2025).
+344,344,Maria Theresia von Paradis,1900,estimated,Sicilienne,Modern/Contemporary,Vocal/Orchestral,Ranked #344 in the Dutch NPO Klassiek Top 400 (2025).
+345,345,Richard Wagner,1900,estimated,Tannhauser,Modern/Contemporary,Vocal/Orchestral,Ranked #345 in the Dutch NPO Klassiek Top 400 (2025).
+346,346,Richard Rodgers & Oscar Hammerstein II,1900,estimated,"The Sound of Music (from ""The Sound of Music"")",Modern/Contemporary,Vocal/Orchestral,Ranked #346 in the Dutch NPO Klassiek Top 400 (2025).
+347,347,John Rutter,1900,estimated,Magnificat,Modern/Contemporary,Vocal/Orchestral,Ranked #347 in the Dutch NPO Klassiek Top 400 (2025).
+348,348,L’Arpeggiata,1900,estimated,All’Improvviso (album),Modern/Contemporary,Vocal/Orchestral,Ranked #348 in the Dutch NPO Klassiek Top 400 (2025).
+349,349,Johannes Brahms,1875,estimated,Wiegenlied,Modern/Contemporary,Vocal/Orchestral,Ranked #349 in the Dutch NPO Klassiek Top 400 (2025).
+350,350,Sergej Rachmaninov,1900,estimated,Symfonie nr. 2,Modern/Contemporary,Orchestral,Ranked #350 in the Dutch NPO Klassiek Top 400 (2025).
+351,351,Dietrich Buxtehude,1900,estimated,Membra Jesu Nostri,Modern/Contemporary,Vocal/Orchestral,Ranked #351 in the Dutch NPO Klassiek Top 400 (2025).
+352,352,Dmitri Sjostakovitsj,1900,estimated,Celloconcert nr. 1,Modern/Contemporary,Concerto,Ranked #352 in the Dutch NPO Klassiek Top 400 (2025).
+353,353,Ludwig van Beethoven,1810,estimated,Koorfantasie,Classical/Romantic,Vocal/Orchestral,Ranked #353 in the Dutch NPO Klassiek Top 400 (2025).
+354,354,Georg Friedrich Händel,1735,estimated,Rinaldo (o.a. ’Lascia ch’io pianga’),Baroque,Vocal/Orchestral,Ranked #354 in the Dutch NPO Klassiek Top 400 (2025).
+355,355,Sarah Lesch,1900,estimated,September,Modern/Contemporary,Vocal/Orchestral,Ranked #355 in the Dutch NPO Klassiek Top 400 (2025).
+356,356,Peteris Vasks,1900,estimated,Dona nobis pacem,Modern/Contemporary,Vocal/Orchestral,Ranked #356 in the Dutch NPO Klassiek Top 400 (2025).
+357,357,Johann Sebastian Bach,1730,estimated,Klavierconcerten,Baroque,Concerto,Ranked #357 in the Dutch NPO Klassiek Top 400 (2025).
+358,358,Antonín Dvořák,1890,estimated,Serenade voor strijkers,Modern/Contemporary,Vocal/Orchestral,Ranked #358 in the Dutch NPO Klassiek Top 400 (2025).
+359,359,Felix Mendelssohn Bartholdy,1900,estimated,Elias,Modern/Contemporary,Vocal/Orchestral,Ranked #359 in the Dutch NPO Klassiek Top 400 (2025).
+360,360,Johann Sebastian Bach,1730,estimated,Passacaglia en Fuga,Baroque,Vocal/Orchestral,Ranked #360 in the Dutch NPO Klassiek Top 400 (2025).
+361,361,Aaron Copland,1900,estimated,Fanfare for the Common Man,Modern/Contemporary,Vocal/Orchestral,Ranked #361 in the Dutch NPO Klassiek Top 400 (2025).
+362,362,Arnold Schönberg,1900,estimated,Verklärte Nacht,Modern/Contemporary,Vocal/Orchestral,Ranked #362 in the Dutch NPO Klassiek Top 400 (2025).
+363,363,Felix Mendelssohn,1900,estimated,"A Midsummer Night's Dream, op. 61: Scherzo. Allegro vivace",Modern/Contemporary,Vocal/Orchestral,Ranked #363 in the Dutch NPO Klassiek Top 400 (2025).
+364,364,Eric Whitacre,1900,estimated,Sleep,Modern/Contemporary,Vocal/Orchestral,Ranked #364 in the Dutch NPO Klassiek Top 400 (2025).
+365,365,Maurice Ravel,1915,estimated,Piano Concerto In D For The Left Hand: II. Allegro,Modern/Contemporary,Concerto,Ranked #365 in the Dutch NPO Klassiek Top 400 (2025).
+366,366,Antonín Dvořák,1890,estimated,Stabat Mater,Modern/Contemporary,Sacred,Ranked #366 in the Dutch NPO Klassiek Top 400 (2025).
+367,367,Amanda Maier-Röntgen,1900,estimated,Vioolsonate,Modern/Contemporary,Chamber,Ranked #367 in the Dutch NPO Klassiek Top 400 (2025).
+368,368,Giacomo Puccini,1900,estimated,La Bohème (o.a. ’Che gelida manina’),Modern/Contemporary,Vocal/Orchestral,Ranked #368 in the Dutch NPO Klassiek Top 400 (2025).
+369,369,Antonio Vivaldi,1715,estimated,Concert voor twee mandolines,Baroque,Concerto,Ranked #369 in the Dutch NPO Klassiek Top 400 (2025).
+370,370,Franz Schubert,1825,estimated,"Die schöne Müllerin, D. 795: No. 1, Das Wandern",Modern/Contemporary,Vocal/Orchestral,Ranked #370 in the Dutch NPO Klassiek Top 400 (2025).
+371,371,Hubert Parry,1900,estimated,Jerusalem,Modern/Contemporary,Vocal/Orchestral,Ranked #371 in the Dutch NPO Klassiek Top 400 (2025).
+372,372,Richard Wagner,1900,estimated,Parsifal,Modern/Contemporary,Vocal/Orchestral,Ranked #372 in the Dutch NPO Klassiek Top 400 (2025).
+373,373,Louise Farrenc,1900,estimated,Nonet,Modern/Contemporary,Vocal/Orchestral,Ranked #373 in the Dutch NPO Klassiek Top 400 (2025).
+374,374,Francis Poulenc,1900,estimated,Dialogues des Carmélites,Modern/Contemporary,Vocal/Orchestral,Ranked #374 in the Dutch NPO Klassiek Top 400 (2025).
+375,375,Bruno Coulais,1900,estimated,Les Choristes (The Chorus): Vois sur ton chemin,Modern/Contemporary,Vocal/Orchestral,Ranked #375 in the Dutch NPO Klassiek Top 400 (2025).
+376,376,Johann Sebastian Bach,1730,estimated,Jesu der du meine seele,Baroque,Vocal/Orchestral,Ranked #376 in the Dutch NPO Klassiek Top 400 (2025).
+377,377,Aleksandr Borodin,1900,estimated,In de steppen van Centraal-Azië,Modern/Contemporary,Vocal/Orchestral,Ranked #377 in the Dutch NPO Klassiek Top 400 (2025).
+378,378,Giacomo Puccini,1900,estimated,Gianni Schicchi (o.a. ’O mio babbino caro’),Modern/Contemporary,Vocal/Orchestral,Ranked #378 in the Dutch NPO Klassiek Top 400 (2025).
+379,379,Frédéric Chopin,1840,estimated,"Preludes, op. 28",Modern/Contemporary,Vocal/Orchestral,Ranked #379 in the Dutch NPO Klassiek Top 400 (2025).
+380,380,Domenico Scarlatti,1735,estimated,Stabat Mater,Baroque,Sacred,Ranked #380 in the Dutch NPO Klassiek Top 400 (2025).
+381,381,Unico Wilhelm van Wassenaar,1900,estimated,Concerti armonici,Modern/Contemporary,Concerto,Ranked #381 in the Dutch NPO Klassiek Top 400 (2025).
+382,382,DeLange,1900,estimated,Tristesse,Modern/Contemporary,Vocal/Orchestral,Ranked #382 in the Dutch NPO Klassiek Top 400 (2025).
+383,383,Barbara Strozzi,1900,estimated,Vocale werken,Modern/Contemporary,Vocal/Orchestral,Ranked #383 in the Dutch NPO Klassiek Top 400 (2025).
+384,384,Johan de Meij,1900,estimated,Symfonie nr. 1 ’In de ban van de ring’,Modern/Contemporary,Orchestral,Ranked #384 in the Dutch NPO Klassiek Top 400 (2025).
+385,385,Claudio Monteverdi,1615,estimated,Combattimento di Tancredi E Clorinda,Baroque,Vocal/Orchestral,Ranked #385 in the Dutch NPO Klassiek Top 400 (2025).
+386,386,Franz Schubert,1825,estimated,An Die Musik D547,Modern/Contemporary,Vocal/Orchestral,Ranked #386 in the Dutch NPO Klassiek Top 400 (2025).
+387,387,John Dowland,1900,estimated,Lachrimae Antiquae,Modern/Contemporary,Vocal/Orchestral,Ranked #387 in the Dutch NPO Klassiek Top 400 (2025).
+388,388,Borodin,1900,estimated,Fürst Igor: Polowetzer Tänze,Modern/Contemporary,Vocal/Orchestral,Ranked #388 in the Dutch NPO Klassiek Top 400 (2025).
+389,389,Eric Whitacre,1900,estimated,The Seal Lullaby,Modern/Contemporary,Vocal/Orchestral,Ranked #389 in the Dutch NPO Klassiek Top 400 (2025).
+390,390,Georg Philipp Telemann,1900,estimated,Tafelmusik: Cantabile,Modern/Contemporary,Vocal/Orchestral,Ranked #390 in the Dutch NPO Klassiek Top 400 (2025).
+391,391,Ludovico Einaudi,1900,estimated,I giorni,Modern/Contemporary,Vocal/Orchestral,Ranked #391 in the Dutch NPO Klassiek Top 400 (2025).
+392,392,Richard Strauss,1900,estimated,Eine Alpensinfonie op. 64,Modern/Contemporary,Vocal/Orchestral,Ranked #392 in the Dutch NPO Klassiek Top 400 (2025).
+393,393,César Franck,1900,estimated,"Prélude, Fugue et Variation",Modern/Contemporary,Vocal/Orchestral,Ranked #393 in the Dutch NPO Klassiek Top 400 (2025).
+394,394,John Dowland,1900,estimated,Come Away (Come Again),Modern/Contemporary,Vocal/Orchestral,Ranked #394 in the Dutch NPO Klassiek Top 400 (2025).
+395,395,Iris Hond,1900,estimated,Dust Awakened by Dawn (album),Modern/Contemporary,Vocal/Orchestral,Ranked #395 in the Dutch NPO Klassiek Top 400 (2025).
+396,396,Benjamin Britten,1900,estimated,A Ceremony of Carols : Balulalow,Modern/Contemporary,Vocal/Orchestral,Ranked #396 in the Dutch NPO Klassiek Top 400 (2025).
+397,397,Johannes Brahms,1875,estimated,Symfonie nr. 4,Modern/Contemporary,Orchestral,Ranked #397 in the Dutch NPO Klassiek Top 400 (2025).
+398,398,Remy van Kesteren,1900,estimated,An alternative soundtrack to the motion picture The Red Turtle (album),Modern/Contemporary,Film music,Ranked #398 in the Dutch NPO Klassiek Top 400 (2025).
+399,399,Maurice Ravel,1915,estimated,Strijkkwartet,Modern/Contemporary,Chamber,Ranked #399 in the Dutch NPO Klassiek Top 400 (2025).
+400,400,Nikolaj Rimski-Korsakov,1900,estimated,De vlucht van de hommel,Modern/Contemporary,Vocal/Orchestral,Ranked #400 in the Dutch NPO Klassiek Top 400 (2025).
