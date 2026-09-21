@@ -1,0 +1,101 @@
+id,composer,year,title,period,genre,fact
+001,Claudio Monteverdi,1607,L'Orfeo,Renaissance/Baroque,Opera,Often described as one of the first great operas; its opening toccata announces the courtly spectacle.
+002,Claudio Monteverdi,1640,Il ritorno d'Ulisse in patria,Baroque,Opera,Monteverdi's late opera turns an ancient homecoming into intimate human drama.
+003,Henry Purcell,1689,Dido and Aeneas,Baroque,Opera,Dido's lament is one of the most recognizable descending-bass laments in opera.
+004,Arcangelo Corelli,1700,Concerti grossi Op. 6,Baroque,Orchestral,Corelli helped establish the concerto grosso as a major instrumental form.
+005,Antonio Vivaldi,1711,L'estro armonico Op. 3,Baroque,Orchestral,This influential collection helped spread the Italian concerto style across Europe.
+006,Antonio Vivaldi,1725,The Four Seasons,Baroque,Orchestral,Each concerto turns sonnets about weather and rural life into vivid instrumental scenes.
+007,Johann Sebastian Bach,1708,Toccata and Fugue in D minor BWV 565,Baroque,Organ,"Its authorship is debated, but its opening remains an iconic organ gesture."
+008,Johann Sebastian Bach,1722,The Well-Tempered Clavier Book I,Baroque,Keyboard,The preludes and fugues travel through every major and minor key.
+009,Johann Sebastian Bach,1727,St Matthew Passion,Baroque,Sacred,Two choirs and two orchestras create an unusually expansive Passion setting.
+010,Johann Sebastian Bach,1729,St John Passion,Baroque,Sacred,The work moves quickly between dramatic crowd scenes and meditative chorales.
+011,Johann Sebastian Bach,1733,Mass in B minor,Baroque,Sacred,Bach assembled movements from across his career into a monumental Latin mass.
+012,Johann Sebastian Bach,1742,Goldberg Variations,Baroque,Keyboard,Thirty variations unfold over the bass line of an aria.
+013,Johann Sebastian Bach,1747,The Musical Offering,Baroque,Chamber,Much of the collection grows from a musical theme supplied by Frederick the Great.
+014,Georg Philipp Telemann,1733,Tafelmusik,Baroque,Chamber,"Its title means table music, but the writing is sophisticated enough for the concert hall."
+015,George Frideric Handel,1711,Rinaldo,Baroque,Opera,Handel's first London opera made an immediate impact with spectacle and memorable arias.
+016,George Frideric Handel,1718,Water Music,Baroque,Orchestral,The suites were associated with a royal barge journey on the Thames.
+017,George Frideric Handel,1741,Messiah,Baroque,Sacred,The famous Hallelujah chorus is only one part of a large-scale English oratorio.
+018,Domenico Scarlatti,1738,Keyboard Sonatas,Baroque,Keyboard,His single-movement sonatas exploit the harpsichord with hand crossings and Iberian rhythms.
+019,Jean-Philippe Rameau,1735,Les Indes galantes,Baroque,Opera,This opéra-ballet mixes exoticized stage worlds with dazzling French dance writing.
+020,Christoph Willibald Gluck,1762,Orfeo ed Euridice,Classical,Opera,Gluck aimed to make musical expression serve the drama rather than display vocal ornament.
+021,Joseph Haydn,1761,Symphony No. 6 Le matin,Classical,Orchestral,The sunrise nickname is matched by a soloistic dawn-like opening.
+022,Joseph Haydn,1772,String Quartet Op. 20 No. 4,Classical,Chamber,These quartets helped define the conversational style of the mature string quartet.
+023,Joseph Haydn,1781,String Quartet Op. 33 No. 2 The Joke,Classical,Chamber,The finale plays with pauses and false endings before delivering its joke.
+024,Joseph Haydn,1788,Symphony No. 92 Oxford,Classical,Orchestral,The nickname came from the degree Haydn received at Oxford during his 1791 visit.
+025,Joseph Haydn,1791,Symphony No. 94 Surprise,Classical,Orchestral,A sudden fortissimo chord interrupts the gentle second movement theme.
+026,Joseph Haydn,1798,The Creation,Classical,Sacred,The oratorio paints the emergence of light with an audacious opening.
+027,Wolfgang Amadeus Mozart,1770,Symphony No. 1 in E-flat major,Classical,Orchestral,"Mozart wrote it in London at age eight, while absorbing the galant style."
+028,Wolfgang Amadeus Mozart,1775,Violin Concerto No. 5 Turkish,Classical,Concerto,The finale uses stylized Janissary percussion and minor-mode color.
+029,Wolfgang Amadeus Mozart,1782,The Abduction from the Seraglio,Classical,Opera,Its energetic overture helped make the Turkish style fashionable in Vienna.
+030,Wolfgang Amadeus Mozart,1786,The Marriage of Figaro,Classical,Opera,Its single day of mistaken identities balances social satire with extraordinary ensembles.
+031,Wolfgang Amadeus Mozart,1787,Eine kleine Nachtmusik,Classical,Chamber,The title means a little night music; the familiar serenade survives in only four movements.
+032,Wolfgang Amadeus Mozart,1787,Don Giovanni,Classical,Opera,"Mozart called it an opera buffa, but its supernatural finale reaches tragic intensity."
+033,Wolfgang Amadeus Mozart,1788,Symphony No. 40 in G minor,Classical,Orchestral,Its restless opening theme is one of the best-known minor-key symphonic subjects.
+034,Wolfgang Amadeus Mozart,1788,Symphony No. 41 Jupiter,Classical,Orchestral,The finale combines several themes in a remarkable contrapuntal synthesis.
+035,Wolfgang Amadeus Mozart,1791,Clarinet Concerto,Classical,Concerto,"Written for the newly developed basset clarinet, it explores the instrument's warm lower register."
+036,Wolfgang Amadeus Mozart,1791,The Magic Flute,Classical,Opera,The singspiel moves between comic popular theater and Masonic symbolism.
+037,Wolfgang Amadeus Mozart,1791,Requiem in D minor,Classical,Sacred,Its unfinished state invited generations of completion and speculation after Mozart's death.
+038,Ludwig van Beethoven,1795,Piano Sonata No. 8 Pathetique,Classical,Keyboard,The slow movement's singing melody contrasts with the sonata's stormy outer movements.
+039,Ludwig van Beethoven,1801,Sonata quasi una fantasia Moonlight,Classical,Keyboard,The popular nickname was added after Beethoven's death and was not his own title.
+040,Ludwig van Beethoven,1803,Symphony No. 3 Eroica,Classical,Orchestral,Its scale and ambition helped announce the Romantic symphonic era.
+041,Ludwig van Beethoven,1804,Violin Concerto,Romantic,Concerto,The soloist enters after an unusually long orchestral opening.
+042,Ludwig van Beethoven,1808,Symphony No. 5,Classical,Orchestral,Its four-note opening is among the most recognizable motifs in Western music.
+043,Ludwig van Beethoven,1808,Symphony No. 6 Pastoral,Classical,Orchestral,Beethoven described it as more an expression of feeling than a literal landscape painting.
+044,Ludwig van Beethoven,1808,Piano Concerto No. 5 Emperor,Classical,Concerto,The imperial nickname was not Beethoven's and may reflect the work's grandeur.
+045,Ludwig van Beethoven,1810,Fur Elise,Classical,Keyboard,The identity of Elise remains uncertain because the dedication was read from a damaged manuscript.
+046,Ludwig van Beethoven,1815,Cello Sonata No. 3,Classical,Chamber,Its expansive first movement treats cello and piano as equal partners.
+047,Ludwig van Beethoven,1824,Symphony No. 9 Choral,Romantic,Orchestral,It brought voices into the symphonic finale with Schiller's Ode to Joy.
+048,Ludwig van Beethoven,1825,String Quartet Op. 132,Romantic,Chamber,"The slow movement includes Beethoven's famous Heiliger Dankgesang, a hymn of thanks."
+049,Gioachino Rossini,1813,The Barber of Seville,Romantic,Opera,Its overture was reused from earlier Rossini operas before finding its famous home.
+050,Franz Schubert,1815,Erlkonig,Romantic,Art song,One pianist depicts the galloping horse and three characters beneath the narrative voice.
+051,Franz Schubert,1816,Symphony No. 5,Classical,Orchestral,Its light scoring reflects Schubert's admiration for Mozart.
+052,Franz Schubert,1822,Symphony No. 8 Unfinished,Romantic,Orchestral,"Only two movements were completed, yet the fragment feels structurally whole."
+053,Franz Schubert,1823,Die schone Mullerin,Romantic,Art song,The cycle follows a wandering miller's joy and heartbreak through twenty songs.
+054,Franz Schubert,1827,Winterreise,Romantic,Art song,The twenty-four-song cycle follows a solitary walk through a stark winter landscape.
+055,Franz Schubert,1828,String Quintet in C major,Romantic,Chamber,Two cellos give the ensemble unusual depth and warmth.
+056,Felix Mendelssohn,1829,Hebrides Overture Fingals Cave,Romantic,Orchestral,Its repeating rocking figure evokes the sea around the Scottish islands.
+057,Felix Mendelssohn,1843,A Midsummer Nights Dream,Romantic,Orchestral,The famous wedding march belongs to music written for Shakespeare's play.
+058,Robert Schumann,1838,Kinderszenen,Romantic,Keyboard,"These are scenes from an adult's memory of childhood, not music intended for children to play."
+059,Robert Schumann,1840,Dichterliebe,Romantic,Art song,The sixteen-song cycle sets poems by Heinrich Heine and turns irony into intimacy.
+060,Robert Schumann,1850,Symphony No. 3 Rhenish,Romantic,Orchestral,The cathedral-inspired fourth movement was originally marked in the character of a solemn ceremony.
+061,Hector Berlioz,1830,Symphonie fantastique,Romantic,Orchestral,An idee fixe represents the beloved across five wildly dramatic movements.
+062,Hector Berlioz,1846,The Damnation of Faust,Romantic,Orchestral,"This work sits between opera, oratorio, and concert drama and was staged only after Berlioz's death."
+063,Frederic Chopin,1839,Preludes Op. 28,Romantic,Keyboard,The twenty-four preludes move through all major and minor keys.
+064,Frederic Chopin,1842,Ballade No. 1,Romantic,Keyboard,Its narrative sweep helped make the ballade a defining Romantic piano genre.
+065,Frederic Chopin,1849,Piano Sonata No. 2 Funeral March,Romantic,Keyboard,The famous funeral march is only one movement of a highly experimental sonata.
+066,Franz Liszt,1849,Années de pèlerinage,Romantic,Keyboard,The collection turns travel impressions into poetic piano miniatures.
+067,Franz Liszt,1854,Symphonic Poems,Romantic,Orchestral,Liszt coined the term symphonic poem for a one-movement orchestral work with an extra-musical idea.
+068,Johannes Brahms,1868,A German Requiem,Romantic,Sacred,Brahms chose German biblical texts rather than the traditional Latin requiem sequence.
+069,Johannes Brahms,1876,Symphony No. 1,Romantic,Orchestral,Its shadow of Beethoven led conductor Hans von Bulow to call it Beethoven's Tenth.
+070,Johannes Brahms,1881,Piano Concerto No. 2,Romantic,Concerto,It is unusually expansive for a concerto and includes a prominent cello solo.
+071,Anton Bruckner,1874,Symphony No. 4 Romantic,Romantic,Orchestral,"Bruckner's nature imagery inspired the nickname, although he revised the score repeatedly."
+072,Anton Bruckner,1884,Symphony No. 7,Romantic,Orchestral,Its slow movement was written during the final illness of Richard Wagner.
+073,Camille Saint-Saens,1886,The Carnival of the Animals,Romantic,Chamber,The composer withheld the full work during his lifetime except for The Swan.
+074,Camille Saint-Saens,1877,Samson and Delilah,Romantic,Opera,The Bacchanale became famous for its sensuous orchestral color.
+075,Pyotr Ilyich Tchaikovsky,1876,Francesca da Rimini,Romantic,Orchestral,The Dante-inspired fantasy frames the lovers' story with a turbulent storm.
+076,Pyotr Ilyich Tchaikovsky,1877,Swan Lake,Romantic,Ballet,"Its first production was not a success, but later revisions made it a ballet staple."
+077,Pyotr Ilyich Tchaikovsky,1880,1812 Overture,Romantic,Orchestral,"The finale famously calls for cannon fire, church bells, and the Russian anthem."
+078,Pyotr Ilyich Tchaikovsky,1888,Symphony No. 5,Romantic,Orchestral,A recurring fate motif binds all four movements together.
+079,Pyotr Ilyich Tchaikovsky,1892,The Nutcracker,Romantic,Ballet,The second act moves through a sequence of dances associated with sweets and spices.
+080,Antonin Dvorak,1890,Symphony No. 8,Romantic,Orchestral,Its open-air character draws on Czech dance rhythms and birdsong-like gestures.
+081,Antonin Dvorak,1893,Symphony No. 9 New World,Romantic,Orchestral,"Dvorak wrote it during his time in New York and drew on, rather than quoted, American influences."
+082,Antonin Dvorak,1895,Cello Concerto,Romantic,Concerto,The expansive finale recalls themes from the composer's own songs.
+083,Edvard Grieg,1875,Peer Gynt,Romantic,Orchestral,The incidental music includes atmospheric miniatures such as Morning Mood and In the Hall of the Mountain King.
+084,Edvard Grieg,1868,Piano Concerto in A minor,Romantic,Concerto,Its opening timpani roll and descending piano flourish are instantly recognizable.
+085,Nikolai Rimsky-Korsakov,1887,Capriccio espagnol,Romantic,Orchestral,"Originally conceived as a virtuoso violin work, it became an orchestral showpiece."
+086,Nikolai Rimsky-Korsakov,1888,Scheherazade,Romantic,Orchestral,The solo violin represents Scheherazade across the symphonic suite.
+087,Modest Mussorgsky,1874,Pictures at an Exhibition,Romantic,Keyboard,The recurring Promenade changes as the visitor moves through the imagined gallery.
+088,Modest Mussorgsky,1869,Boris Godunov,Romantic,Opera,The opera's crowd scenes and stark choruses helped redefine Russian historical drama.
+089,Alexander Borodin,1887,In the Steppes of Central Asia,Romantic,Orchestral,Borodin depicts a caravan journey through layered orchestral textures.
+090,Giuseppe Verdi,1871,Aida,Romantic,Opera,"Its triumphal scene is grand theater, but the opera's final moments become intimate and inward."
+091,Giuseppe Verdi,1874,Messa da Requiem,Romantic,Sacred,The Dies irae uses theatrical force while remaining grounded in liturgical text.
+092,Richard Wagner,1850,Lohengrin,Romantic,Opera,The prelude begins with a luminous high-string vision of the Grail.
+093,Richard Wagner,1865,Tristan und Isolde,Romantic,Opera,Its unresolved opening harmony became a landmark in the breakdown of tonal expectation.
+094,Richard Wagner,1876,Der Ring des Nibelungen,Romantic,Opera,The four-part cycle takes roughly fifteen hours to perform.
+095,Richard Strauss,1896,Also sprach Zarathustra,Romantic,Orchestral,The opening fanfare became famous through later use in film and popular culture.
+096,Gustav Mahler,1888,Symphony No. 1 Titan,Romantic,Orchestral,The opening begins with a sustained atmosphere and distant nature sounds.
+097,Gustav Mahler,1894,Symphony No. 2 Resurrection,Romantic,Orchestral,The symphony grows from a funeral march into a choral vision of resurrection.
+098,Claude Debussy,1894,Prelude to the Afternoon of a Faun,Modernism,Orchestral,Its opening flute line helped announce a new approach to harmony and orchestral color.
+099,Claude Debussy,1905,La mer,Modernism,Orchestral,Three symphonic sketches portray the sea without following a literal narrative.
+100,Maurice Ravel,1922,Sonata for Violin and Cello,Modernism,Chamber,Ravel dedicated it to Debussy and pares the texture down to a strikingly lean dialogue.

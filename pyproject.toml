@@ -1,0 +1,17 @@
+[project]
+name = "chrono-groove"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+	"polars>=1.26",
+	"qrcode[pil]>=8.2",
+	"streamlit>=1.45",
+]
+
+[dependency-groups]
+dev = [
+	"pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

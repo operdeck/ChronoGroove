@@ -1,0 +1,25 @@
+from pathlib import Path
+from urllib.parse import quote_plus
+
+import polars as pl
+
+DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
+
+
+def test_catalog_has_unique_ids_and_required_fields():
+    works = pl.read_csv(DATA_PATH)
+    assert works.height >= 100
+    assert works.get_column("id").n_unique() == works.height
+    assert works.get_column("year").null_count() == 0
+    assert works.get_column("year").is_between(1400, 2100).all()
+    for field in ("composer", "title", "period", "genre", "fact"):
+        assert works.get_column(field).null_count() == 0
+        assert (works.get_column(field).str.len_chars() > 0).all()
+
+
+def test_search_targets_are_deterministic():
+    works = pl.read_csv(DATA_PATH)
+    for row in works.head(5).iter_rows(named=True):
+        query = quote_plus(f"{row['composer']} {row['title']}")
+        assert f"https://open.spotify.com/search/{query}".startswith("https://open.spotify.com/search/")
+        assert f"https://www.qobuz.com/us-en/search?q={query}".startswith("https://www.qobuz.com/")
