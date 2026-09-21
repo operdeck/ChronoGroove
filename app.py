@@ -95,11 +95,6 @@ for row in filtered.iter_rows(named=True):
     spotify_url = f"https://open.spotify.com/search/{spotify_query}"
     default_recording = row.get("spotify_recording") or f"Top matching result for {row['composer']} - {row['title']}"
     track_id = row.get("spotify_track_id")
-    spotify_code_url = (
-        f"https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:track:{track_id}"
-        if track_id
-        else None
-    )
     spotify_track_url = f"https://open.spotify.com/track/{track_id}" if track_id else None
     review_rows.append(
         {
@@ -131,13 +126,11 @@ for row in filtered.iter_rows(named=True):
                 st.code(f"Direct track: {spotify_track_url}", language="text")
                 normal_qr = BytesIO()
                 qrcode.make(spotify_track_url).save(normal_qr, format="PNG")
-                qr_column, code_column = st.columns(2)
-                qr_column.image(normal_qr.getvalue(), caption="Normal QR for the game", width=150)
-                code_column.image(spotify_code_url, caption="Spotify Code", width=150)
+                st.image(normal_qr.getvalue(), caption="QRSong QR", width=180)
             else:
                 st.code(f"Spotify search: {spotify_url}", language="text")
-                st.warning("Both codes pending exact track selection")
-            st.caption("The normal QR opens the direct track URL for the music app; the Spotify Code is for Spotify's scanner.")
+                st.warning("QRSong QR pending exact track selection")
+            st.caption("Scan this QR with QRSong to play the track while keeping the answer hidden.")
         st.divider()
 
 st.subheader("Review handoff")
@@ -154,6 +147,31 @@ st.download_button(
     "Download review decisions",
     review_csv,
     file_name="classical_review_decisions.csv",
+    mime="text/csv",
+    use_container_width=True,
+)
+
+st.subheader("QRSong handoff")
+st.caption("Export the verified Spotify tracks, create a public Spotify playlist from them, and paste that playlist into QRSong to generate hidden-playback cards.")
+qrsong_rows = [
+    {
+        "rank": row["source_rank"],
+        "composer": row["composer"],
+        "title": row["title"],
+        "year": row["year"] if row.get("year_status") in ("verified", "exact") else "",
+        "spotify_url": f"https://open.spotify.com/track/{row['spotify_track_id']}",
+        "spotify_track_id": row["spotify_track_id"],
+        "recording": row.get("spotify_recording", ""),
+    }
+    for row in works.iter_rows(named=True)
+    if row.get("spotify_track_id")
+]
+qrsong_columns = ["rank", "composer", "title", "year", "spotify_url", "spotify_track_id", "recording"]
+qrsong_csv = pl.DataFrame(qrsong_rows, schema={column: pl.String for column in qrsong_columns}).write_csv().encode("utf-8")
+st.download_button(
+    "Download QRSong track handoff",
+    qrsong_csv,
+    file_name="qrsong_tracks.csv",
     mime="text/csv",
     use_container_width=True,
 )

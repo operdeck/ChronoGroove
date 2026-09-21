@@ -3,6 +3,8 @@ from urllib.parse import quote_plus
 
 import polars as pl
 
+from scripts.export_qrsong import verified_tracks
+
 DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
 
 
@@ -35,3 +37,10 @@ def test_playlist_mapping_does_not_use_rank_position():
     mariavespers = works.filter(pl.col("source_rank") == 49).row(0, named=True)
     assert mariavespers["spotify_recording"].startswith("Claudio Monteverdi")
     assert "Bach" not in mariavespers["spotify_recording"]
+
+
+def test_qrsong_export_contains_only_direct_spotify_tracks():
+    rows = verified_tracks()
+    assert rows
+    assert all(row["spotify_url"].startswith("https://open.spotify.com/track/") for row in rows)
+    assert all(row["spotify_track_id"] for row in rows)

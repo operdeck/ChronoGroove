@@ -22,6 +22,7 @@ The playlist matcher intentionally rejects uncertain matches. This means the cat
 - `scripts/import_npo_top400.py`: repeatable Dutch Top 400 importer
 - `scripts/enrich_spotify_playlist.py`: attach exact Spotify track IDs from the official NPO playlist using composer/title matching, never playlist position
 - `scripts/enrich_spotify_api.py`: automatically choose Spotify's top search result for remaining works
+- `scripts/export_qrsong.py`: export verified Spotify tracks for the QRSong handoff
 - `tests/`: data-quality checks
 
 ### Spotify API credentials
@@ -48,3 +49,7 @@ The enrichment script uses Spotify's Client Credentials flow to search the Spoti
 The script keeps the official NPO playlist selections first and uses Spotify's top search result for remaining works. It writes the selected track IDs and recording names to `data/works.csv`, which lets the app render real Spotify Codes. Never commit the credentials or put them in project files.
 
 After enrichment, add printable front/back card layouts using the Spotify Code image for each populated `spotify_track_id`.
+
+### QRSong handoff
+
+QRSong provides its own scanner and hidden-playback mode, so it is compatible with custom cards even though the third-party music app is not. The app's **QRSong handoff** download and `uv run python scripts/export_qrsong.py` both produce a CSV containing the verified direct Spotify URLs and card metadata. Create a public Spotify playlist containing those tracks, then paste that playlist URL into [QRSong's playlist generator](https://www.qrsong.io/en/generate/playlist). Pending rows are excluded until their recordings are verified.
