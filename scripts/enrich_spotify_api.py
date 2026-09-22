@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).parents[1]
+SPOTIFY_CREDENTIALS_PATH = ROOT / ".spotify_credentials.json"
 DATA_PATH = ROOT / "data" / "works.csv"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 SEARCH_URL = "https://api.spotify.com/v1/search"
@@ -23,6 +24,11 @@ SEARCH_URL = "https://api.spotify.com/v1/search"
 def spotify_token() -> str:
     client_id = os.environ.get("SPOTIFY_CLIENT_ID")
     client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
+    if (not client_id or not client_secret) and SPOTIFY_CREDENTIALS_PATH.exists():
+        with SPOTIFY_CREDENTIALS_PATH.open(encoding="utf-8") as handle:
+            credentials_file = json.load(handle)
+        client_id = credentials_file.get("client_id")
+        client_secret = credentials_file.get("client_secret")
     if not client_id or not client_secret:
         raise RuntimeError("Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET before running this script")
     credentials = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()

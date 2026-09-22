@@ -6,6 +6,7 @@ import json
 import os
 import re
 from typing import Protocol
+from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -13,6 +14,7 @@ from urllib.request import Request, urlopen
 SPOTIFY_PLAYLIST_ID_PATTERN = re.compile(r"^[A-Za-z0-9]{22}$")
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
 SPOTIFY_PLAYLIST_ITEMS_URL = "https://api.spotify.com/v1/playlists/{playlist_id}/items?limit=100&market=NL"
+SPOTIFY_CREDENTIALS_PATH = Path(__file__).parents[1] / ".spotify_credentials.json"
 
 
 @dataclass(frozen=True)
@@ -28,6 +30,7 @@ class PlaylistTrack:
     track_id: str
     title: str
     artists: str
+    album: str = ""
 
 
 class PlaylistSource(Protocol):
@@ -87,13 +90,14 @@ class SpotifyPlaylistSource:
             if track.get("type") != "track" or not track_id:
                 continue
             artists = ", ".join(artist["name"] for artist in track.get("artists", []) if artist.get("name"))
-            tracks.append(PlaylistTrack("spotify", track_id, track.get("name", ""), artists))
+            tracks.append(
+                PlaylistTrack("spotify", track_id, track.get("name", ""), artists, track.get("album", {}).get("name", ""))
+            )
         return tracks
 
     @staticmethod
     def _access_token() -> str:
-        client_id = os.environ.get("SPOTIFY_CLIENT_ID")
-        client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
+        client_id, client_secret = spotify_credentials()
         if not client_id or not client_secret:
             raise RuntimeError(
                 "Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET to retrieve all tracks from a Spotify playlist"
@@ -109,6 +113,18 @@ class SpotifyPlaylistSource:
 
 
 SOURCES: tuple[PlaylistSource, ...] = (SpotifyPlaylistSource(),)
+
+
+def spotify_credentials() -> tuple[str | None, str | None]:
+    client_id = os.environ.get("SPOTIFY_CLIENT_ID")
+    client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
+    if client_id and client_secret:
+        return client_id, client_secret
+    if SPOTIFY_CREDENTIALS_PATH.exists():
+        with SPOTIFY_CREDENTIALS_PATH.open(encoding="utf-8") as handle:
+            credentials = json.load(handle)
+        return credentials.get("client_id"), credentials.get("client_secret")
+    return client_id, client_secret
 
 
 def source_for_playlist(playlist_url: str) -> tuple[PlaylistSource, PlaylistReference]:

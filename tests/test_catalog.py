@@ -1,10 +1,20 @@
 from pathlib import Path
+import re
 from urllib.parse import quote_plus
 
 import polars as pl
 
 from scripts.export_qrsong import verified_tracks
-from scripts.enrich_spotify_playlist import playlist_id
+from scripts.enrich_spotify_playlist import (
+    apply_track_overrides,
+    extract_catalog_number_map,
+    extract_catalog_numbers,
+    matching_track,
+    matching_tracks_in_order,
+    matching_tracks_unique,
+    normalize,
+    playlist_id,
+)
 from scripts.apply_year_curation import curated_years
 from scripts.playlist_sources import SpotifyPlaylistSource, source_for_playlist
 
@@ -38,6 +48,7 @@ def test_spotify_source_translates_a_playlist_api_page_without_searching():
                     "id": "69A6vsXzFvieB79iSI0atB",
                     "name": "Kommt, ihr Töchter",
                     "artists": [{"name": "Johann Sebastian Bach"}, {"name": "Raphael Pichon"}],
+                    "album": {"name": "Bach: Matthäus-Passion"},
                 }
             },
             {"item": {"type": "episode", "id": "ignored"}},
@@ -47,8 +58,13 @@ def test_spotify_source_translates_a_playlist_api_page_without_searching():
 
     tracks = SpotifyPlaylistSource.tracks_from_api_page(page)
 
-    assert [(track.track_id, track.title, track.artists) for track in tracks] == [
-        ("69A6vsXzFvieB79iSI0atB", "Kommt, ihr Töchter", "Johann Sebastian Bach, Raphael Pichon")
+    assert [(track.track_id, track.title, track.artists, track.album) for track in tracks] == [
+        (
+            "69A6vsXzFvieB79iSI0atB",
+            "Kommt, ihr Töchter",
+            "Johann Sebastian Bach, Raphael Pichon",
+            "Bach: Matthäus-Passion",
+        )
     ]
 
 
@@ -95,9 +111,126 @@ def test_playlist_mapping_does_not_use_rank_position():
     assert "Bach" not in mariavespers["spotify_recording"]
 
 
+def test_playlist_matching_accepts_dutch_toccata_title():
+    row = {"composer": "Johann Sebastian Bach", "title": "Toccata en Fuga in d, BWV 565"}
+    tracks = [{"subtitle": "Johann Sebastian Bach", "title": "Toccata and Fugue in D minor, BWV 565"}]
+
+    assert matching_track(row, tracks) == tracks[0]
+
+
+def test_playlist_matching_translates_common_dutch_work_terms():
+    row = {"composer": "Ludwig van Beethoven", "title": "Symfonie nr. 3"}
+    tracks = [{"subtitle": "Ludwig van Beethoven", "title": "Symphony No. 3 in E-flat major"}]
+
+    assert matching_track(row, tracks) == tracks[0]
+
+
+def test_playlist_matching_accepts_russian_composer_transliteration():
+    row = {"composer": "Pjotr Iljitsj Tsjaikovski", "title": "Symfonie nr. 5"}
+    tracks = [{"subtitle": "Pyotr Ilyich Tchaikovsky", "title": "Symphony No. 5"}]
+
+    assert matching_track(row, tracks) == tracks[0]
+
+
+def test_playlist_matching_preserves_curly_apostrophe_word_boundaries():
+    row = {"composer": "L’Arpeggiata", "title": "All’Improvviso (album)"}
+    tracks = [{"subtitle": "L'Arpeggiata, Christina Pluhar", "title": "Ciaccona (I)", "album": "All' Improvviso"}]
+
+    assert matching_track(row, tracks) == tracks[0]
+
+
+def test_playlist_matching_rejects_conflicting_catalog_number():
+    row = {"composer": "Johann Sebastian Bach", "title": "Toccata en Fuga in d, BWV 565"}
+    tracks = [
+        {"subtitle": "Johann Sebastian Bach", "title": "Toccata and Fugue in D minor, BWV 538"},
+        {"subtitle": "Johann Sebastian Bach", "title": "Toccata and Fugue in D minor, BWV 565"},
+    ]
+
+    assert matching_track(row, tracks) == tracks[1]
+
+
+def test_playlist_matching_aligns_unique_tracks_in_rank_order():
+    rows = [
+        {"composer": "Ludwig van Beethoven", "title": "Symfonie nr. 3"},
+        {"composer": "Ludwig van Beethoven", "title": "Pianoconcert nr. 4"},
+    ]
+    tracks = [
+        {"subtitle": "Ludwig van Beethoven", "title": "Symphony No. 3: I. Allegro"},
+        {"subtitle": "Ludwig van Beethoven", "title": "Symphony No. 3: II. Marcia funebre"},
+        {"subtitle": "Ludwig van Beethoven", "title": "Piano Concerto No. 4: I. Allegro"},
+    ]
+
+    assert matching_tracks_in_order(rows, tracks, max_tracks_per_work=3) == [tracks[0], tracks[2]]
+
+
+def test_playlist_matching_assigns_each_track_only_once():
+    rows = [
+        {"composer": "Ludwig van Beethoven", "title": "Symfonie nr. 3"},
+        {"composer": "Ludwig van Beethoven", "title": "Pianoconcert nr. 4"},
+    ]
+    tracks = [
+        {"subtitle": "Ludwig van Beethoven", "title": "Symphony No. 3"},
+        {"subtitle": "Ludwig van Beethoven", "title": "Piano Concerto No. 4"},
+    ]
+
+    matched = matching_tracks_unique(rows, tracks)
+
+    assert matched == tracks
+    assert len({track["title"] for track in matched}) == len(rows)
+
+
+def test_playlist_matching_labels_non_playlist_fallback():
+    rows = [{"id": "201"}]
+    tracks = [{"uri": "spotify:track:unused", "title": "Wrong", "subtitle": "Wrong"}]
+
+    matched = apply_track_overrides(rows, tracks)
+
+    assert matched[0]["uri"] == "spotify:track:6Oh1khtruNhhaxYS9YeeX4"
+    assert "fallback" in matched[0]["source"]
+
+
+def test_playlist_matching_allows_duplicate_work_to_share_exact_track():
+    rows = [{"id": "084"}, {"id": "150"}]
+    tracks = [
+        {"uri": "spotify:track:first", "title": "Wrong first", "subtitle": "Wrong"},
+        {"uri": "spotify:track:second", "title": "Wrong second", "subtitle": "Wrong"},
+    ]
+
+    matched = apply_track_overrides(rows, tracks)
+
+    assert matched[0]["uri"] == matched[1]["uri"] == "spotify:track:5nnnoeboXoY57eZPDsPr4i"
+
+
 def test_qrsong_export_contains_only_direct_spotify_tracks():
     rows = verified_tracks()
-    assert rows
+    assert len(rows) == 400
     assert all(row["spotify_url"].startswith("https://open.spotify.com/track/") for row in rows)
     assert all(row["spotify_track_id"] for row in rows)
     assert all(row["year"] for row in rows)
+
+
+def test_catalog_has_direct_spotify_track_for_every_work():
+    works = pl.read_csv(DATA_PATH)
+
+    assert works.filter(pl.col("spotify_track_id").fill_null("") == "").is_empty()
+
+
+def test_catalog_spotify_tracks_do_not_conflict_with_work_numbers():
+    works = pl.read_csv(DATA_PATH)
+
+    for row in works.iter_rows(named=True):
+        work_numbers = extract_catalog_number_map(row["title"])
+        recording_numbers = extract_catalog_number_map(row["spotify_recording"])
+        for catalog in work_numbers.keys() & recording_numbers.keys():
+            assert work_numbers[catalog].intersection(recording_numbers[catalog]), row["id"]
+
+
+def test_catalog_special_spotify_mappings_are_explicit():
+    works = pl.read_csv(DATA_PATH)
+    by_id = {f"{row['id']:03}": row for row in works.iter_rows(named=True)}
+
+    assert "BWV 565" in by_id["084"]["spotify_recording"]
+    assert "D. 531" in by_id["088"]["spotify_recording"]
+    assert by_id["084"]["spotify_track_id"] == by_id["150"]["spotify_track_id"]
+    assert by_id["286"]["spotify_track_id"] == by_id["340"]["spotify_track_id"]
+    assert "fallback" in by_id["201"]["spotify_source"]

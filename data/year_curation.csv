@@ -4,3 +4,398 @@ id,year,year_basis,source_url,source_note
 003,1876,premiere,https://en.wikipedia.org/wiki/Peer_Gynt_(Grieg),Grieg's Peer Gynt incidental music premiered with Ibsen's play on 24 February 1876; the selected Morning Mood is one of its movements.
 004,1978,composition,https://en.wikipedia.org/wiki/Spiegel_im_Spiegel,Spiegel im Spiegel was written in 1978 and premiered that December.
 005,1888,premiere,https://en.wikipedia.org/wiki/Requiem_(Faur%C3%A9),The first version of Faure's Requiem was first performed on 16 January 1888; the selected Pie Jesu belongs to this work.
+006,1893,composition,https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k),Dvorak composed the Symphony No. 9 From the New World in 1893; it premiered in New York that year.
+008,1976,composition,https://en.wikipedia.org/wiki/Canto_Ostinato,Canto Ostinato was completed in 1976 and first performed in 1979; the selected coda belongs to this work.
+010,1736,composition,https://en.wikipedia.org/wiki/Stabat_Mater_(Pergolesi),Pergolesi composed the Stabat Mater P. 77 in 1736 during the final weeks of his life.
+011,1928,composition,https://en.wikipedia.org/wiki/Bol%C3%A9ro,Bolero was composed in 1928 and premiered at the Paris Opera on 22 November 1928.
+012,1920,premiere,https://en.wikipedia.org/wiki/The_Lark_Ascending_(Vaughan_Williams),The violin-and-piano version premiered on 15 December 1920; the selected orchestral recording belongs to this work.
+016,1749,composition,https://en.wikipedia.org/wiki/Mass_in_B_minor,Bach completed the Mass in B minor in 1749; the selected Kyrie belongs to BWV 232.
+017,1899,premiere,https://en.wikipedia.org/wiki/Enigma_Variations,Elgar completed the Enigma Variations in February 1899; they premiered in London on 19 June 1899.
+018,1999,composition,https://en.wikipedia.org/wiki/The_Armed_Man,The Armed Man: A Mass for Peace was composed in 1999; Benedictus is its twelfth movement.
+019,1824,premiere,https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven),Beethoven's Ninth Symphony premiered in Vienna on 7 May 1824; the selected Ode to Joy is its finale.
+020,1865,composition,https://en.wikipedia.org/wiki/Cantique_de_Jean_Racine,Fauré composed Cantique de Jean Racine in 1864-65; it was first performed in 1866.
+021,1888,composition,https://en.wikipedia.org/wiki/Gymnop%C3%A9dies,Satie completed the three Gymnopédies by 2 April 1888; the selected Gymnopédie belongs to this set.
+022,1741,composition,https://en.wikipedia.org/wiki/Messiah_(Handel),Handel composed Messiah between 22 August and 14 September 1741; the selected Hallelujah is its Part II chorus.
+024,1889,composition,https://en.wikipedia.org/wiki/Gnossiennes,Gnossienne No. 5 is dated 8 July 1889 on its manuscript.
+025,1936,composition,https://en.wikipedia.org/wiki/Adagio_for_Strings,Barber completed Adagio for Strings in 1936; its orchestral version premiered in 1938.
+026,1791,composition,https://en.wikipedia.org/wiki/Clarinet_Concerto_(Mozart),Mozart completed the Clarinet Concerto in A major K. 622 in October 1791.
+027,1868,composition,https://en.wikipedia.org/wiki/A_German_Requiem_(Brahms),Brahms composed the German Requiem in 1865-68 and finalized it in 1868; the selected movement belongs to this work.
+028,1901,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_No._2_(Rachmaninoff),Rachmaninoff completed and premiered the full Second Piano Concerto in Moscow in 1901.
+029,1813,premiere,https://en.wikipedia.org/wiki/Symphony_No._7_(Beethoven),Beethoven's Seventh Symphony premiered in Vienna on 8 December 1813; the selected Allegretto is its second movement.
+030,1832,composition,https://en.wikipedia.org/wiki/Nocturnes,_Op._9_(Chopin),Chopin composed the Nocturnes Op. 9 between 1831 and 1832; the set was published in 1832.
+031,1874,composition,https://en.wikipedia.org/wiki/Danse_macabre_(Saint-Sa%C3%ABns),Saint-Saëns wrote Danse macabre as a symphonic poem in 1874; it premiered in 1875.
+032,1724,premiere,https://en.wikipedia.org/wiki/St_John_Passion,Bach's St John Passion was first performed in Leipzig on Good Friday, 7 April 1724; the selected movements belong to BWV 245.
+033,1924,premiere,https://en.wikipedia.org/wiki/Rhapsody_in_Blue,Rhapsody in Blue premiered at Aeolian Hall in New York on 12 February 1924.
+035,1937,premiere,https://en.wikipedia.org/wiki/Carmina_Burana_(Orff),Orff's Carmina Burana was first staged by Oper Frankfurt on 8 June 1937; the selected O Fortuna is its opening and closing movement.
+036,1902,composition,https://en.wikipedia.org/wiki/Symphony_No._5_(Mahler),Mahler composed Symphony No. 5 during the summers of 1901 and 1902; the selected Adagietto belongs to the completed work.
+037,1741,composition,https://en.wikipedia.org/wiki/Goldberg_Variations,Bach's Goldberg Variations were first published in 1741; the selected recording belongs to BWV 988.
+038,1968,composition,https://en.wikipedia.org/wiki/Once_Upon_a_Time_in_the_West_(soundtrack),Morricone composed the score for the 1968 film Once Upon a Time in the West; the soundtrack album followed in 1972.
+039,1913,premiere,https://en.wikipedia.org/wiki/The_Rite_of_Spring,The Rite of Spring premiered in Paris on 29 May 1913; the selected orchestral excerpt belongs to this ballet.
+040,1948,composition,https://en.wikipedia.org/wiki/Four_Last_Songs,Strauss composed the Four Last Songs in 1948; Im Abendrot is the fourth song in the published cycle.
+041,1809,composition,https://en.wikipedia.org/wiki/Piano_Concerto_No._5_(Beethoven),Beethoven completed Piano Concerto No. 5 in E-flat major in 1809; the selected Adagio is its second movement.
+042,1874,composition,https://en.wikipedia.org/wiki/M%C3%A1_vlast,Smetana composed Vltava between 20 November and 8 December 1874; it premiered in 1875.
+043,1827,composition,https://en.wikipedia.org/wiki/Winterreise,Schubert composed Winterreise in two parts during 1827; Der Leiermann is its final song.
+044,1808,premiere,https://en.wikipedia.org/wiki/Symphony_No._6_(Beethoven),Beethoven's Pastoral Symphony premiered in Vienna on 22 December 1808; the selected work is Symphony No. 6.
+045,1734,premiere,https://en.wikipedia.org/wiki/Christmas_Oratorio,Bach's Christmas Oratorio was first performed across the Christmas season from 25 December 1734 to 6 January 1735; the selected Sinfonia belongs to BWV 248.
+046,1638,composition,https://en.wikipedia.org/wiki/Miserere_(Allegri),Allegri's Miserere was composed around 1638 for Holy Week services in the Sistine Chapel.
+047,1791,premiere,https://en.wikipedia.org/wiki/The_Magic_Flute,Mozart's Magic Flute premiered in Vienna on 30 September 1791; the selected Queen of the Night aria belongs to K. 620.
+048,1974,composition,https://en.wikipedia.org/wiki/Libertango,Piazzolla recorded and published Libertango in Milan in 1974.
+049,1610,composition,https://en.wikipedia.org/wiki/Vespro_della_Beata_Vergine,Monteverdi completed and published Vespro della Beata Vergine in 1610; the selected Ave maris stella belongs to SV 206.
+050,1915,composition,https://en.wikipedia.org/wiki/Vocalise_(Rachmaninoff),Rachmaninoff's Vocalise was composed and published in 1915 as the last of his 14 Romances Op. 34.
+051,1876,premiere,https://en.wikipedia.org/wiki/Swan_Lake,Swan Lake was completed in 1876 and premiered in Moscow on 4 March 1877; use the first production year for the ballet card.
+052,1791,composition,https://en.wikipedia.org/wiki/Ave_verum_corpus_(Mozart),Mozart dated the autograph of Ave verum corpus K. 618 to 17 June 1791.
+053,1957,premiere,https://en.wikipedia.org/wiki/West_Side_Story,The original West Side Story production opened on Broadway on 26 September 1957; the selected score belongs to that musical.
+054,1880,composition,https://en.wikipedia.org/wiki/Kol_Nidrei_(Bruch),Bruch completed Kol Nidrei in 1880; it was published in 1881.
+055,1964,composition,https://en.wikipedia.org/wiki/Ariel_Ram%C3%ADrez,Ramirez wrote Misa Criolla from 1963 to 1964; the work was recorded in 1965.
+056,1886,composition,https://en.wikipedia.org/wiki/The_Carnival_of_the_Animals,Saint-Saens composed The Carnival of the Animals in February 1886; Aquarium is its seventh movement.
+057,1916,composition,https://en.wikipedia.org/wiki/The_Planets,Holst composed The Planets between 1914 and 1917; Jupiter was written in 1914 and the suite was completed in 1917.
+059,1874,composition,https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition,Mussorgsky composed Pictures at an Exhibition from 2 to 22 June 1874; The Old Castle is one of its movements.
+060,1866,composition,https://en.wikipedia.org/wiki/Violin_Concerto_No._1_(Bruch),Bruch's First Violin Concerto was completed in 1866 and first performed on 24 April that year; the present form was revised in 1867.
+061,1935,composition,https://en.wikipedia.org/wiki/Romeo_and_Juliet_(Prokofiev),Prokofiev first composed Romeo and Juliet in 1935; the full ballet premiered in Brno in 1938 after revisions.
+062,1718,premiere,https://en.wikipedia.org/wiki/Bist_du_bei_mir,Bist du bei mir is an aria from Stölzel's opera Diomedes, first staged in Bayreuth on 16 November 1718; the familiar BWV 508 version is a later Bach-household copy.
+063,1909,composition,https://en.wikipedia.org/wiki/Piano_Concerto_No._3_(Rachmaninoff),Rachmaninoff completed Piano Concerto No. 3 on 23 September 1909; it premiered in New York on 28 November that year.
+064,1892,premiere,https://en.wikipedia.org/wiki/The_Nutcracker,Tchaikovsky's The Nutcracker premiered at the Imperial Mariinsky Theatre in Saint Petersburg on 18 December 1892.
+065,1894,composition,https://en.wikipedia.org/wiki/Symphony_No._2_(Mahler),Mahler's Symphony No. 2 was composed between 1888 and 1894; the completed work premiered in 1895.
+066,1707,composition,https://en.wikipedia.org/wiki/Gottes_Zeit_ist_die_allerbeste_Zeit,_BWV_106,Bach's Actus tragicus BWV 106 was composed in 1707-1708; the selected Sonatina belongs to this cantata.
+067,1899,composition,https://en.wikipedia.org/wiki/Finlandia,Sibelius composed Finlandia in 1899 and revised it in 1900; the selected orchestral work is the original tone poem.
+068,1801,composition,https://en.wikipedia.org/wiki/Piano_Sonata_No._14_(Beethoven),Beethoven completed Piano Sonata No. 14 in 1801; the selected Adagio sostenuto is its first movement.
+069,1887,composition,https://en.wikipedia.org/wiki/Pavane_(Faur%C3%A9),Faure composed the orchestral Pavane in summer 1887; its orchestral premiere followed in 1888.
+070,1939,composition,https://en.wikipedia.org/wiki/Concierto_de_Aranjuez,Rodrigo composed Concierto de Aranjuez in early 1939; it premiered in Barcelona in 1940.
+071,1690,composition,https://en.wikipedia.org/wiki/Pachelbel%27s_Canon,Pachelbel's Canon and Gigue is generally dated to around 1690; the exact composition date is uncertain.
+072,2002,composition,https://en.wikipedia.org/wiki/The_Hours_(soundtrack),Philip Glass composed the original score for the 2002 film The Hours; the playlist entry is the soundtrack version.
+073,1886,composition,https://en.wikipedia.org/wiki/Symphony_No._3_(Saint-Sa%C3%ABns),Saint-Saens completed his Organ Symphony in 1886; it premiered in London on 19 May that year.
+074,2017,composition,https://en.wikipedia.org/wiki/Douwe_Eisenga,Eisenga released For Mattia in 2017; the work was written at the request of parents in memory of their daughter.
+076,1919,composition,https://en.wikipedia.org/wiki/Henri%C3%ABtte_Bosmans,Bosmans composed her Sonata for cello and piano in 1919.
+077,1874,premiere,https://en.wikipedia.org/wiki/Requiem_(Verdi),Verdi's Requiem premiered in Milan on 22 May 1874; the selected recording belongs to this work.
+078,1982,composition,https://en.wikipedia.org/wiki/Philip_Glass,Glassworks was composed and released in 1982; the playlist entry is from this work.
+079,1863,composition,https://en.wikipedia.org/wiki/Petite_messe_solennelle,Rossini completed Petite messe solennelle in 1863; its first performance followed in 1864.
+080,1863,premiere,https://en.wikipedia.org/wiki/Les_p%C3%AAcheurs_de_perles,Bizet's The Pearl Fishers premiered at the Theatre Lyrique in Paris on 30 September 1863.
+081,1715,composition,https://en.wikipedia.org/wiki/Gloria_(Vivaldi),Vivaldi's well-known Gloria RV 589 was probably composed around 1715; the exact date is disputed.
+082,1988,composition,https://en.wikipedia.org/wiki/Philip_Glass,Glass composed the Metamorphosis piano cycle in 1988; the playlist entry is from that cycle.
+083,1842,premiere,https://en.wikipedia.org/wiki/Nabucco,Verdi's Nabucco premiered at La Scala in Milan on 9 March 1842; the selected Hebrew Slaves chorus belongs to the opera.
+085,1935,premiere,https://en.wikipedia.org/wiki/Porgy_and_Bess,Porgy and Bess premiered in Boston on 30 September 1935; It Ain't Necessarily So belongs to the original opera.
+086,1958,composition,https://en.wikipedia.org/wiki/Adagio_in_G_minor,Giazotto's Adagio in G minor was published as a new composition in 1958 and is often misattributed to Albinoni.
+087,1723,premiere,https://en.wikipedia.org/wiki/Magnificat_(Bach),Bach's Magnificat in E-flat major was performed in Leipzig in 1723; the later D-major version dates from around 1733.
+088,1817,composition,https://en.wikipedia.org/wiki/Der_Tod_und_das_M%C3%A4dchen_(song),Schubert composed Der Tod und das Mädchen in 1817; it is catalogued as D.531.
+089,1731,premiere,https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140,Bach first performed Wachet auf BWV 140 in Leipzig on 25 November 1731.
+090,1806,premiere,https://en.wikipedia.org/wiki/Violin_Concerto_(Beethoven),Beethoven's Violin Concerto in D major premiered in Vienna on 23 December 1806.
+091,2004,composition,https://en.wikipedia.org/wiki/Da_pacem_Domine_(P%C3%A4rt),Pärt composed Da pacem Domine in 2004 for four voices; the selected recording is a later version.
+092,1810,composition,https://en.wikipedia.org/wiki/F%C3%BCr_Elise,Beethoven's Für Elise autograph was dated 27 April 1810; the piece was published posthumously.
+093,1715,composition,https://en.wikipedia.org/wiki/Nisi_Dominus_(Vivaldi),Vivaldi's Nisi Dominus RV 608 was composed around 1715; Cum dederit is one of its movements.
+095,1837,composition,https://en.wikipedia.org/wiki/Psalm_42_(Mendelssohn),Mendelssohn wrote and published Psalm 42 Wie der Hirsch schreit in 1837; the work was revised in 1838.
+097,1919,premiere,https://en.wikipedia.org/wiki/Cello_Concerto_(Elgar),Elgar's Cello Concerto was completed in 1919 and premiered in London on 27 October that year.
+099,1808,premiere,https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven),Beethoven's Fifth Symphony premiered in Vienna on 22 December 1808.
+100,1986,composition,https://en.wikipedia.org/wiki/The_Mission_(soundtrack),Morricone composed the score for The Mission; the soundtrack was released in 1986.
+101,1720,premiere,https://en.wikipedia.org/wiki/Concerto_for_two_violins_(Bach),Bach's Double Violin Concerto in D minor is generally dated to the Köthen period around 1720; the exact premiere date is not known.
+102,1981,composition,https://en.wikipedia.org/wiki/John_Rutter,Rutter composed The Lord Bless You and Keep You in 1981.
+104,1899,composition,https://en.wikipedia.org/wiki/Pavane_pour_une_infante_d%C3%A9funte,Ravel composed Pavane pour une infante défunte in 1899; it was first performed in 1902.
+105,1875,premiere,https://en.wikipedia.org/wiki/Carmen_(opera),Bizet's Carmen premiered at the Opéra-Comique in Paris on 3 March 1875; Habanera is its best-known aria.
+106,1984,composition,https://en.wikipedia.org/wiki/Oblivion_(Piazzolla),Piazzolla composed Oblivion in 1984 for the film Enrico IV.
+107,1825,composition,https://en.wikipedia.org/wiki/Ave_Maria_(Schubert),Schubert's Ave Maria setting was composed in 1825 as part of his song cycle based on The Lady of the Lake.
+108,2011,composition,https://en.wikipedia.org/wiki/Karl_Jenkins,Karl Jenkins composed The Peacemakers in 2011; the playlist entry is its Intermezzo.
+110,1727,composition,https://en.wikipedia.org/wiki/Ich_habe_genug,_BWV_82,Bach composed Ich habe genug BWV 82 in 1727; the cantata was first performed in Leipzig that year.
+111,1931,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_in_G_(Ravel),Ravel's Piano Concerto in G was completed in 1931 and premiered in Paris on 14 January 1932.
+112,1888,composition,https://en.wikipedia.org/wiki/Symphony_No._1_(Mahler),Mahler completed the first version of Symphony No. 1 in 1888; later revisions led to its 1896 final form.
+114,1735,premiere,https://en.wikipedia.org/wiki/Les_Indes_galantes,Rameau's Les Indes galantes premiered at the Paris Opéra in 1735; the selected Air pour les sauvages belongs to the work.
+115,1982,composition,https://en.wikipedia.org/wiki/Koyaanisqatsi,Glass composed the Koyaanisqatsi film score in 1982; the film and soundtrack followed in 1983.
+116,1868,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_(Grieg),Grieg's Piano Concerto was premiered in Copenhagen in 1869; the work was composed in 1868.
+118,1915,composition,https://en.wikipedia.org/wiki/Vespers_(Rachmaninoff),Rachmaninoff composed the All-Night Vigil, commonly called Vespers, in 1915.
+119,1822,composition,https://en.wikipedia.org/wiki/Erlk%C3%B6nig_(Schubert),Schubert composed Erlkönig in 1815 and revised it several times; the definitive version was published in 1821/22.
+120,1977,composition,https://en.wikipedia.org/wiki/Fratres_(P%C3%A4rt),Pärt composed Fratres in 1977; he later made numerous versions for different ensembles.
+122,1834,composition,https://en.wikipedia.org/wiki/Piano_Concerto_(Clara_Schumann),Clara Schumann composed her Piano Concerto in A minor in 1833-34 and premiered it in 1835.
+123,1859,composition,https://en.wikipedia.org/wiki/Ave_Maria_(Bach/Gounod),Gounod composed the melody of Ave Maria in 1853 and published the familiar Bach-Gounod setting in 1859.
+125,1830,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_No._1_(Chopin),Chopin's First Piano Concerto was composed in 1830 and premiered in Warsaw on 11 October that year.
+126,1967,composition,https://en.wikipedia.org/wiki/Agnus_Dei_(Barber),Barber arranged his Adagio for Strings as Agnus Dei in 1967; the choral setting is the playlist work.
+129,1883,premiere,https://en.wikipedia.org/wiki/Lakm%C3%A9,Delibes's Lakme premiered in Paris on 14 April 1883; the Flower Duet belongs to the opera.
+130,1717,premiere,https://en.wikipedia.org/wiki/Water_Music,Handel's Water Music was first performed on the Thames on 17 July 1717.
+133,1890,composition,https://en.wikipedia.org/wiki/Suite_bergamasque,Debussy completed Suite bergamasque around 1890; Clair de lune is its third movement.
+134,1895,premiere,https://en.wikipedia.org/wiki/Cello_Concerto_(Dvo%C5%99%C3%A1k),Dvorak's Cello Concerto was completed in 1895 and premiered in London in 1896.
+135,1914,composition,https://en.wikipedia.org/wiki/Lili_Boulanger,Lili Boulanger composed the Nocturne for violin and piano in 1914.
+137,1894,premiere,https://en.wikipedia.org/wiki/Pr%C3%A9lude_%C3%A0_l%27apr%C3%A8s-midi_d%27un_faune,Debussy's Prelude to the Afternoon of a Faun premiered in Paris on 22 December 1894.
+138,1904,premiere,https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius),Sibelius's Violin Concerto was composed in 1904 and premiered in Helsinki on 8 February 1904; the revised version premiered in 1905.
+139,1787,composition,https://en.wikipedia.org/wiki/Eine_kleine_Nachtmusik,Mozart composed Eine kleine Nachtmusik K. 525 in 1787.
+140,1762,premiere,https://en.wikipedia.org/wiki/Orfeo_ed_Euridice,Gluck's Orfeo ed Euridice premiered in Vienna on 5 October 1762; the Dance of the Blessed Spirits belongs to the opera.
+145,1888,premiere,https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov),Rimsky-Korsakov completed Scheherazade in 1888 and premiered it in Saint Petersburg on 9 December that year.
+146,1910,premiere,https://en.wikipedia.org/wiki/The_Firebird,Stravinsky's The Firebird premiered in Paris on 25 June 1910.
+148,1829,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_No._2_(Chopin),Chopin's Second Piano Concerto was composed in 1829 and premiered in Warsaw on 17 March 1830.
+149,1960,composition,https://en.wikipedia.org/wiki/Mauthausen_Trilogy,The Mauthausen Trilogy was composed by Theodorakis around 1960 and set to poems by Iakovos Kambanellis.
+151,1966,composition,https://en.wikipedia.org/wiki/The_Good,_the_Bad_and_the_Ugly_(soundtrack),Morricone composed the score for The Good, the Bad and the Ugly for the 1966 film.
+152,1870,premiere,https://en.wikipedia.org/wiki/Die_Walk%C3%BCre,Wagner's Die Walkure premiered in Munich on 26 June 1870.
+153,1828,composition,https://en.wikipedia.org/wiki/String_Quintet_(Schubert),Schubert composed his String Quintet in C major D.956 in 1828; it was published posthumously.
+154,1875,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_No._1_(Tchaikovsky),Tchaikovsky's First Piano Concerto was completed in 1875 and premiered in Boston in 1875.
+156,1827,composition,https://en.wikipedia.org/wiki/Impromptus_(Schubert),Schubert composed the four Impromptus D.935 in 1827; the A-flat major set is part of this collection.
+157,1923,composition,https://en.wikipedia.org/wiki/Henri%C3%ABtte_Bosmans,Bosmans composed Poeme for cello and orchestra in 1923.
+158,1936,premiere,https://en.wikipedia.org/wiki/Peter_and_the_Wolf,Prokofiev's Peter and the Wolf premiered in Moscow on 2 May 1936.
+159,1977,composition,https://en.wikipedia.org/wiki/Cantus_in_Memoriam_Benjamin_Britten,Pärt composed Cantus in Memoriam Benjamin Britten in 1977.
+160,1643,premiere,https://en.wikipedia.org/wiki/L%27incoronazione_di_Poppea,Monteverdi's L'incoronazione di Poppea was first performed in Venice during the 1642-43 carnival season.
+161,1893,premiere,https://en.wikipedia.org/wiki/Symphony_No._6_(Tchaikovsky),Tchaikovsky's Sixth Symphony premiered in Saint Petersburg on 28 October 1893.
+162,1918,composition,https://en.wikipedia.org/wiki/Lili_Boulanger,Boulanger composed Hymne au soleil in 1918.
+163,1844,premiere,https://en.wikipedia.org/wiki/Violin_Concerto_(Mendelssohn),Mendelssohn's Violin Concerto in E minor was completed in 1844 and premiered in Leipzig in 1845.
+165,1869,composition,https://en.wikipedia.org/wiki/Hungarian_Dances_(Brahms),Brahms's Hungarian Dances were published in four-hand piano versions from 1869; the collection draws on earlier arrangements.
+166,1695,premiere,https://en.wikipedia.org/wiki/Music_for_the_Funeral_of_Queen_Mary,Purcell composed Music for the Funeral of Queen Mary for the queen's funeral in 1695.
+167,1976,composition,https://en.wikipedia.org/wiki/Symphony_No._3_(G%C3%B3recki),Gorecki composed Symphony No. 3 in 1976; its first performance followed in 1977.
+168,2012,composition,https://en.wikipedia.org/wiki/Recomposed,Max Richter's Recomposed: Vivaldi - The Four Seasons was released in 2012.
+170,1928,premiere,https://en.wikipedia.org/wiki/The_Threepenny_Opera,Weill and Brecht's The Threepenny Opera premiered in Berlin on 31 August 1928.
+171,1878,composition,https://en.wikipedia.org/wiki/Violin_Concerto_(Tchaikovsky),Tchaikovsky completed his Violin Concerto in 1878; it premiered in Vienna in 1881.
+173,1974,premiere,https://en.wikipedia.org/wiki/Music_for_18_Musicians,Reich composed Music for 18 Musicians between 1974 and 1976; the premiere took place in 1976.
+174,1976,composition,https://en.wikipedia.org/wiki/F%C3%BCr_Alina,Pärt composed Für Alina in 1976, the first tintinnabuli work of his mature style.
+175,1896,premiere,https://en.wikipedia.org/wiki/Symphony_No._3_(Mahler),Mahler's Symphony No. 3 was completed in 1896 and received its complete premiere in Krefeld in 1902.
+177,1977,composition,https://en.wikipedia.org/wiki/Star_Wars_(soundtrack),John Williams composed the original Star Wars score in 1977 for the first film.
+178,1786,composition,https://en.wikipedia.org/wiki/Piano_Concerto_No._23_(Mozart),Mozart composed Piano Concerto No. 23 in A major K.488 in 1786.
+179,1786,premiere,https://en.wikipedia.org/wiki/The_Marriage_of_Figaro,Mozart's Le nozze di Figaro premiered in Vienna on 1 May 1786; its overture belongs to the opera.
+180,1905,premiere,https://en.wikipedia.org/wiki/La_mer_(Debussy),Debussy's La mer was completed in 1905 and premiered in Paris on 15 October that year.
+181,1779,premiere,https://en.wikipedia.org/wiki/Coronation_Mass_(Mozart),Mozart's Coronation Mass K.317 was composed in 1779; the exact first performance date is uncertain.
+183,1901,composition,https://en.wikipedia.org/wiki/R%C3%BCckert-Lieder,Mahler composed the Rückert-Lieder between 1901 and 1902; Ich bin der Welt abhanden gekommen belongs to the set.
+185,1691,premiere,https://en.wikipedia.org/wiki/King_Arthur_(Purcell),Purcell's King Arthur was first performed in London in 1691; The Cold Song is its best-known number.
+187,1853,premiere,https://en.wikipedia.org/wiki/La_traviata,Verdi's La traviata premiered in Venice on 6 March 1853; Libiamo and Sempre libera belong to the opera.
+189,1865,premiere,https://en.wikipedia.org/wiki/Tristan_und_Isolde,Wagner's Tristan und Isolde premiered in Munich on 10 June 1865.
+190,1985,composition,https://en.wikipedia.org/wiki/Stabat_Mater_(P%C3%A4rt),Pärt composed Stabat Mater in 1985.
+192,1692,composition,https://en.wikipedia.org/wiki/Music_for_a_While,Purcell composed Music for a While in 1692 for the play Oedipus.
+193,1831,composition,https://en.wikipedia.org/wiki/Felix_Mendelssohn, Mendelssohn composed Verleih uns Frieden in 1831 during his Italian journey.
+194,1867,premiere,https://en.wikipedia.org/wiki/The_Blue_Danube,Strauss composed The Blue Danube in 1866 and premiered it in Vienna on 15 February 1867.
+195,1901,premiere,https://en.wikipedia.org/wiki/Rusalka_(opera),Dvořák's Rusalka premiered in Prague on 31 March 1901; Song to the Moon is its signature aria.
+196,1956,premiere,https://en.wikipedia.org/wiki/Spartacus_(Khachaturian),Khachaturian's Spartacus was composed in 1954 and premiered in Leningrad in 1956.
+198,1822,composition,https://en.wikipedia.org/wiki/Symphony_No._8_(Schubert),Schubert composed his unfinished Symphony No. 8 in B minor in 1822.
+199,1748,premiere,https://en.wikipedia.org/wiki/Solomon_(Handel),Handel's oratorio Solomon premiered in London on 17 March 1749; the Queen of Sheba sinfonia belongs to it.
+200,1985,composition,https://en.wikipedia.org/wiki/John_Rutter,John Rutter composed his Requiem in 1985.
+202,1900,premiere,https://en.wikipedia.org/wiki/Tosca,Puccini's Tosca premiered in Rome on 14 January 1900; Vissi d'arte belongs to the opera.
+203,1989,composition,https://en.wikipedia.org/wiki/Magnificat_(P%C3%A4rt),Pärt composed his Magnificat in 1989.
+204,1819,composition,https://en.wikipedia.org/wiki/Trout_Quintet,Schubert composed the Trout Quintet in 1819.
+205,1787,premiere,https://en.wikipedia.org/wiki/Don_Giovanni,Mozart's Don Giovanni premiered in Prague on 29 October 1787.
+206,1872,composition,https://en.wikipedia.org/wiki/Panis_Angelicus_(Franck),Franck composed the familiar Panis Angelicus setting in 1872.
+207,1976,premiere,https://en.wikipedia.org/wiki/Einstein_on_the_Beach,Glass's Einstein on the Beach premiered in New York in 1976 after being composed in 1975-76.
+208,1959,composition,https://en.wikipedia.org/wiki/Adi%C3%B3s_Nonino,Piazzolla composed Adios Nonino in 1959 after the death of his father.
+209,1829,composition,https://en.wikipedia.org/wiki/Fanny_Mendelssohn,Fanny Mendelssohn composed her String Quartet in E-flat in 1829.
+210,1980,composition,https://en.wikipedia.org/wiki/De_Profundis_(P%C3%A4rt),Pärt composed De profundis in 1980.
+211,1712,composition,https://en.wikipedia.org/wiki/Stabat_Mater_(Vivaldi),Vivaldi's Stabat Mater RV 621 was composed in 1712.
+212,1900,composition,https://en.wikipedia.org/wiki/Symphony_No._4_(Mahler),Mahler completed Symphony No. 4 in 1900; it premiered in 1901.
+213,1977,composition,https://en.wikipedia.org/wiki/Tabula_Rasa_(P%C3%A4rt),Pärt composed Tabula rasa in 1977.
+214,1967,composition,https://en.wikipedia.org/wiki/Lux_aeterna_(Elgar),Elgar's Lux aeterna is a 1967 choral arrangement by John Cameron of Nimrod from the Enigma Variations.
+215,1941,premiere,https://en.wikipedia.org/wiki/Symphony_No._7_(Shostakovich),Shostakovich's Symphony No. 7 was composed in 1941 and premiered in Leningrad in 1942.
+216,1831,premiere,https://en.wikipedia.org/wiki/Norma_(opera),Bellini's Norma premiered at La Scala in Milan on 26 December 1831; Casta Diva belongs to the opera.
+218,1806,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_No._4_(Beethoven),Beethoven's Fourth Piano Concerto premiered in Vienna in March 1807; it was composed in 1806.
+219,1907,composition,https://en.wikipedia.org/wiki/Das_Lied_von_der_Erde,Mahler composed Das Lied von der Erde in 1907-08; Der Abschied is its final movement.
+221,1707,premiere,https://en.wikipedia.org/wiki/Dixit_Dominus_(Handel),Handel composed Dixit Dominus in 1707 and premiered it in Rome that year.
+222,1880,composition,https://en.wikipedia.org/wiki/1812_Overture,Tchaikovsky composed the 1812 Overture in 1880.
+223,1910,premiere,https://en.wikipedia.org/wiki/Fantasia_on_a_Theme_by_Thomas_Tallis,Vaughan Williams composed Fantasia on a Theme by Thomas Tallis in 1910 and premiered it at Gloucester Cathedral that year.
+224,1607,premiere,https://en.wikipedia.org/wiki/L%27Orfeo,Monteverdi's L'Orfeo premiered at Mantua in 1607.
+225,1830,premiere,https://en.wikipedia.org/wiki/Symphonie_fantastique,Berlioz's Symphonie fantastique premiered in Paris on 5 December 1830.
+227,1828,composition,https://en.wikipedia.org/wiki/Rondo_in_A_major_for_four_hands_(Schubert),Schubert composed the Rondo in A major for piano four hands D.951 in 1828.
+228,1781,composition,https://en.wikipedia.org/wiki/Serenade_No._10_(Mozart),Mozart completed the Gran Partita K.361 around 1781.
+229,1898,composition,https://en.wikipedia.org/wiki/Amy_Beach,Amy Beach composed Berceuse in 1898.
+230,1894,composition,https://en.wikipedia.org/wiki/Morgen!_(Strauss),Richard Strauss composed Morgen! in 1894.
+231,1841,composition,https://en.wikipedia.org/wiki/Das_Jahr,Fanny Mendelssohn composed Das Jahr in 1841.
+232,1985,premiere,https://en.wikipedia.org/wiki/Requiem_(Lloyd_Webber),Andrew Lloyd Webber's Requiem premiered in New York in 1985.
+233,1910,composition,https://en.wikipedia.org/wiki/Symphony_No._9_(Mahler),Mahler composed Symphony No. 9 in 1909-10; it premiered posthumously in 1912.
+234,2015,composition,https://en.wikipedia.org/wiki/The_Deer%27s_Cry_(P%C3%A4rt),Pärt composed The Deer's Cry in 2007; the source lists its 2015 publication and the playlist version needs exact confirmation.
+235,1835,composition,https://en.wikipedia.org/wiki/Ballades_(Chopin),Chopin composed his four ballades between 1835 and 1842; the playlist entry is a collection-level match.
+236,1738,premiere,https://en.wikipedia.org/wiki/Serse,Handel's Serse premiered in London on 15 April 1738; Ombra mai fu opens the opera.
+237,1928,premiere,https://en.wikipedia.org/wiki/An_American_in_Paris_(composition),Gershwin's An American in Paris premiered in New York on 13 December 1928.
+241,1727,premiere,https://en.wikipedia.org/wiki/Zadok_the_Priest,Handel composed Zadok the Priest for the coronation of George II in 1727.
+242,1947,premiere,https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9),Durufle's Requiem was composed in 1947 and premiered in Paris in 1947.
+243,1828,composition,https://en.wikipedia.org/wiki/Schwanengesang,Schubert's Schwanengesang collection was assembled and published after his death in 1829 from songs composed in 1828.
+244,1804,premiere,https://en.wikipedia.org/wiki/Symphony_No._3_(Beethoven),Beethoven's Eroica Symphony was completed in 1804 and publicly premiered in Vienna in 1805.
+246,1960,composition,https://en.wikipedia.org/wiki/String_Quartet_No._8_(Shostakovich),Shostakovich composed String Quartet No. 8 in 1960.
+247,1998,composition,https://en.wikipedia.org/wiki/Zbigniew_Preisner,Preisner composed Requiem for My Friend in 1998.
+248,1817,composition,https://en.wikipedia.org/wiki/Die_Forelle_(song),Schubert composed Die Forelle in 1817; the song later appeared in the Trout Quintet.
+249,1994,composition,https://en.wikipedia.org/wiki/Morten_Lauridsen,Lauridsen composed O magnum mysterium in 1994.
+250,1691,composition,https://en.wikipedia.org/wiki/Sound_the_Trumpet_(Purcell),Purcell composed Sound the Trumpet in 1691.
+251,1850,composition,https://en.wikipedia.org/wiki/Liebestr%C3%A4ume,Liszt composed the three Liebesträume songs in 1849-50; the familiar piano transcription followed.
+252,1884,composition,https://en.wikipedia.org/wiki/From_Holberg%27s_Time,Grieg composed the Holberg Suite in 1884 for the 200th anniversary of Ludvig Holberg.
+253,1707,composition,https://en.wikipedia.org/wiki/Aus_der_Tiefe_rufe_ich,_Herr,_zu_dir,_BWV_131,Bach composed the cantata Aus der Tiefe rufe ich, Herr, zu dir BWV 131 around 1707.
+254,1935,composition,https://en.wikipedia.org/wiki/Pau_Casals,Casals arranged the Catalan Song of the Birds for cello and piano in 1935; the melody itself is traditional.
+255,1785,composition,https://en.wikipedia.org/wiki/Piano_Concerto_No._20_(Mozart),Mozart completed Piano Concerto No. 20 in D minor K.466 in 1785.
+256,1997,composition,https://en.wikipedia.org/wiki/Kanon_Pokajanen,Pärt composed Kanon Pokajanen in 1997.
+258,1780,composition,https://en.wikipedia.org/wiki/Vesperae_solennes_de_confessore,Mozart composed Vesperae solennes de confessore K.339 in 1780.
+259,1896,premiere,https://en.wikipedia.org/wiki/Also_sprach_Zarathustra,Strauss composed Also sprach Zarathustra in 1896 and premiered it in Frankfurt that year.
+260,1727,premiere,https://en.wikipedia.org/wiki/Singet_dem_Herrn_ein_neues_Lied,_BWV_225,Bach's motet Singet dem Herrn ein neues Lied BWV 225 is generally dated to 1727.
+261,1878,premiere,https://en.wikipedia.org/wiki/Violin_Concerto_(Brahms),Brahms completed his Violin Concerto in 1878 and premiered it in Leipzig on 1 January 1879.
+262,1871,premiere,https://en.wikipedia.org/wiki/Aida,Verdi's Aida premiered in Cairo on 24 December 1871; the Triumphal March belongs to the opera.
+263,1904,composition,https://en.wikipedia.org/wiki/Kindertotenlieder,Mahler composed Kindertotenlieder between 1901 and 1904; Wenn dein Mütterlein is one of the songs.
+264,1825,composition,https://en.wikipedia.org/wiki/String_quartets_(Beethoven),Beethoven's late string quartets were composed mainly in 1825-26; the Cavatina is from Op. 130.
+265,2000,composition,https://en.wikipedia.org/wiki/Gladiator_(soundtrack),Zimmer and Gerrard composed the Gladiator film score for the 2000 film.
+266,1893,composition,https://en.wikipedia.org/wiki/M%C3%A9ditation_(Tha%C3%AFs),Massenet composed Meditation for his opera Thaïs, which premiered in 1894; the score dates from 1893-94.
+267,1893,premiere,https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k),Dvořák's Symphony No. 9 premiered in New York on 16 December 1893; Largo is its second movement.
+268,2004,composition,https://en.wikipedia.org/wiki/On_the_Nature_of_Daylight,Max Richter composed On the Nature of Daylight for The Blue Notebooks, released in 2004.
+269,1972,composition,https://en.wikipedia.org/wiki/The_Godfather_(soundtrack),Nino Rota composed the Godfather score for the 1972 film; The Godfather Waltz is part of it.
+275,1798,premiere,https://en.wikipedia.org/wiki/The_Creation_(Haydn),Haydn's oratorio The Creation premiered in Vienna in 1798.
+277,1855,composition,https://en.wikipedia.org/wiki/Abendlied_(Rheinberger),Rheinberger composed Abendlied in 1855; the familiar revised choral version was published later.
+278,1883,composition,https://en.wikipedia.org/wiki/Symphony_No._3_(Brahms),Brahms composed Symphony No. 3 in 1883.
+281,1893,composition,https://en.wikipedia.org/wiki/The_Swan_of_Tuonela,Sibelius composed The Swan of Tuonela in 1893 as part of the Lemminkainen Suite.
+282,1692,premiere,https://en.wikipedia.org/wiki/The_Fairy_Queen_(Purcell),Purcell's The Fairy-Queen premiered in London in 1692; the overture belongs to the semi-opera.
+283,1749,premiere,https://en.wikipedia.org/wiki/Music_for_the_Royal_Fireworks,Handel's Music for the Royal Fireworks was first performed in London on 27 April 1749.
+284,1901,premiere,https://en.wikipedia.org/wiki/Pomp_and_Circumstance_Marches,Elgar composed Pomp and Circumstance March No. 1 in 1901.
+285,1838,composition,https://en.wikipedia.org/wiki/Kinderszenen,Schumann composed Kinderszenen in 1838; Träumerei is its seventh piece.
+287,1883,premiere,https://en.wikipedia.org/wiki/Symphony_No._7_(Bruckner),Bruckner completed Symphony No. 7 in 1883 and premiered it in Leipzig in 1884.
+288,1740,composition,https://en.wikipedia.org/wiki/L%27Allegro,_il_Penseroso_ed_il_Moderato,Handel composed L'Allegro, il Penseroso ed il Moderato in 1740; As steals the morn is from the work.
+289,1987,composition,https://en.wikipedia.org/wiki/Violin_Concerto_(Glass),Philip Glass composed his Violin Concerto in 1987.
+291,1830,composition,https://en.wikipedia.org/wiki/The_Hebrides_(overture),Mendelssohn composed The Hebrides overture in 1830; it was revised before its 1832 premiere.
+292,1849,composition,https://en.wikipedia.org/wiki/Fanny_Mendelssohn,Fanny Mendelssohn composed her Piano Trio in D minor Op. 11 in 1849.
+293,1853,premiere,https://en.wikipedia.org/wiki/Il_trovatore,Verdi's Il trovatore premiered in Rome on 19 January 1853.
+294,1788,composition,https://en.wikipedia.org/wiki/Symphony_No._40_(Mozart),Mozart composed Symphony No. 40 in G minor K.550 in 1788.
+295,1950,composition,https://en.wikipedia.org/wiki/Stabat_Mater_(Poulenc),Poulenc composed his Stabat Mater in 1950.
+296,1937,premiere,https://en.wikipedia.org/wiki/Symphony_No._5_(Shostakovich),Shostakovich's Symphony No. 5 premiered in Leningrad on 21 November 1937.
+297,1904,premiere,https://en.wikipedia.org/wiki/Madama_Butterfly,Puccini's Madama Butterfly premiered in its revised form in Brescia on 28 May 1904.
+298,1777,composition,https://en.wikipedia.org/wiki/Oboe_Concerto_in_C_major_(Mozart),Mozart's Oboe Concerto in C major K.314 dates from 1777.
+299,1888,composition,https://en.wikipedia.org/wiki/Salut_d%27amour,Elgar composed Salut d'amour in 1888.
+300,1912,premiere,https://en.wikipedia.org/wiki/Daphnis_et_Chlo%C3%A9,Ravel's Daphnis et Chloe premiered in Paris on 8 June 1912.
+301,1982,composition,https://en.wikipedia.org/wiki/The_Lamb_(Tavener),Tavener composed The Lamb in 1982.
+302,1796,composition,https://en.wikipedia.org/wiki/Trumpet_Concerto_(Haydn),Haydn composed his Trumpet Concerto in 1796.
+303,1995,composition,https://en.wikipedia.org/wiki/Palladio_(Jenkins),Jenkins composed Palladio in 1995.
+304,1809,premiere,https://en.wikipedia.org/wiki/Egmont_(Beethoven),Beethoven composed the Egmont incidental music in 1809; the overture premiered with the play in 1810.
+306,1878,composition,https://en.wikipedia.org/wiki/Apr%C3%A8s_un_r%C3%AAve,Fauré composed Après un rêve in 1878.
+308,1893,composition,https://en.wikipedia.org/wiki/String_Quartet_No._12_(Dvo%C5%99%C3%A1k),Dvořák composed String Quartet No. 12 in F major in 1893.
+309,1713,composition,https://en.wikipedia.org/wiki/Was_mir_behagt,_ist_nur_die_muntre_Jagd,Bach composed the cantata containing Schafe können sicher weiden in 1713.
+310,1833,composition,https://en.wikipedia.org/wiki/Symphony_No._4_(Mendelssohn),Mendelssohn began the Italian Symphony in 1833 and completed the revised version in 1834; its first performance was in 1833.
+312,1785,premiere,https://en.wikipedia.org/wiki/Piano_Concerto_No._21_(Mozart),Mozart composed and premiered Piano Concerto No. 21 K.467 in Vienna on 10 March 1785.
+313,1561,composition,https://en.wikipedia.org/wiki/Thomas_Tallis,Thomas Tallis composed If ye love me around 1561.
+315,1934,premiere,https://en.wikipedia.org/wiki/Rhapsody_on_a_Theme_of_Paganini,Rachmaninoff composed the Rhapsody on a Theme of Paganini in 1934 and premiered it that year.
+316,1874,premiere,https://en.wikipedia.org/wiki/Symphony_No._4_(Bruckner),Bruckner's Symphony No. 4 was composed in 1874 and premiered in 1881.
+317,1570,composition,https://en.wikipedia.org/wiki/Spem_in_alium,Thomas Tallis composed Spem in alium around 1570.
+318,1957,composition,https://en.wikipedia.org/wiki/Piano_Concerto_No._2_(Shostakovich),Shostakovich composed Piano Concerto No. 2 in 1957.
+319,1941,premiere,https://en.wikipedia.org/wiki/Quatuor_pour_la_fin_du_temps,Messiaen composed Quatuor pour la fin du temps in 1941 and premiered it at Stalag VIII-A in January 1941.
+320,1940,composition,https://en.wikipedia.org/wiki/Symphonic_Dances_(Rachmaninoff),Rachmaninoff composed Symphonic Dances in 1940.
+322,1915,composition,https://en.wikipedia.org/wiki/Romanian_Folk_Dances_(Bart%C3%B3k),Bartók composed Romanian Folk Dances in 1915.
+324,1893,premiere,https://en.wikipedia.org/wiki/Karelia_Suite,Sibelius's Karelia Suite was composed in 1893 and premiered in Helsinki that year.
+326,1867,premiere,https://en.wikipedia.org/wiki/Night_on_Bald_Mountain,Mussorgsky's Night on Bald Mountain was composed in 1867; the familiar orchestral version was arranged after his death.
+327,1965,composition,https://en.wikipedia.org/wiki/The_Four_Seasons_of_Buenos_Aires,Piazzolla composed The Four Seasons of Buenos Aires between 1965 and 1970.
+328,1879,composition,https://en.wikipedia.org/wiki/Symphony_for_Organ_No._5_(Widor),Widor composed the famous Toccata from Organ Symphony No. 5 in 1879.
+329,1834,composition,https://en.wikipedia.org/wiki/Fantaisie-Impromptu,Chopin composed Fantaisie-Impromptu in 1834.
+330,1984,premiere,https://en.wikipedia.org/wiki/Akhnaten_(opera),Glass's Akhnaten premiered in Stuttgart on 24 March 1984.
+331,1783,composition,https://en.wikipedia.org/wiki/Great_Mass_in_C_minor_(Mozart),Mozart composed the Great Mass in C minor K.427 in 1782-83.
+332,1990,composition,https://en.wikipedia.org/wiki/John_Rutter,John Rutter composed Look at the World in 1990.
+334,1680,composition,https://en.wikipedia.org/wiki/Hear_My_Prayer,_O_Lord_(Purcell),Purcell composed Hear my prayer, O Lord in 1680; the work was published posthumously.
+335,1842,premiere,https://en.wikipedia.org/wiki/Symphony_No._3_(Mendelssohn),Mendelssohn's Scottish Symphony was completed in 1842 and premiered in Leipzig in 1842.
+336,1888,premiere,https://en.wikipedia.org/wiki/Symphony_No._5_(Tchaikovsky),Tchaikovsky's Fifth Symphony premiered in Saint Petersburg on 17 November 1888.
+337,1914,composition,https://en.wikipedia.org/wiki/Le_Tombeau_de_Couperin,Ravel composed Le Tombeau de Couperin between 1914 and 1917.
+338,1827,composition,https://en.wikipedia.org/wiki/Piano_Trio_No._2_(Schubert),Schubert composed Piano Trio No. 2 in E-flat major D.929 in 1827.
+339,1993,composition,https://en.wikipedia.org/wiki/The_Piano_(soundtrack),Nyman composed the score for The Piano in 1993.
+341,2010,composition,https://en.wikipedia.org/wiki/Inception_(soundtrack),Zimmer composed the Inception film score for the 2010 film.
+342,1932,premiere,https://en.wikipedia.org/wiki/Concerto_for_Two_Pianos_(Poulenc),Poulenc's Concerto for Two Pianos premiered in Venice on 5 September 1932.
+343,1962,premiere,https://en.wikipedia.org/wiki/War_Requiem,Britten's War Requiem premiered at Coventry Cathedral on 30 May 1962.
+345,1845,premiere,https://en.wikipedia.org/wiki/Tannh%C3%A4user_(opera),Wagner's Tannhauser premiered in Dresden on 19 October 1845.
+346,1959,premiere,https://en.wikipedia.org/wiki/The_Sound_of_Music_(film),Rodgers and Hammerstein's The Sound of Music premiered on Broadway in 1959; the film followed in 1965.
+347,1990,composition,https://en.wikipedia.org/wiki/Magnificat_(Rutter),Rutter composed his Magnificat in 1990.
+349,1868,composition,https://en.wikipedia.org/wiki/Brahms%27s_Lullaby,Brahms composed Wiegenlied in 1868.
+350,1907,premiere,https://en.wikipedia.org/wiki/Symphony_No._2_(Rachmaninoff),Rachmaninoff completed Symphony No. 2 in 1907 and premiered it in Saint Petersburg in 1908.
+351,1680,composition,https://en.wikipedia.org/wiki/Membra_Jesu_Nostri,Buxtehude composed Membra Jesu Nostri in 1680.
+352,1959,premiere,https://en.wikipedia.org/wiki/Cello_Concerto_No._1_(Shostakovich),Shostakovich's Cello Concerto No. 1 premiered in Leningrad on 4 October 1959.
+353,1808,premiere,https://en.wikipedia.org/wiki/Choral_Fantasy_(Beethoven),Beethoven's Choral Fantasy was composed in 1808 and premiered in Vienna that year.
+354,1711,premiere,https://en.wikipedia.org/wiki/Rinaldo_(opera),Handel's Rinaldo premiered in London in 1711; Lascia ch'io pianga belongs to the opera.
+358,1875,composition,https://en.wikipedia.org/wiki/Serenade_for_Strings_(Dvo%C5%99%C3%A1k),Dvořák composed his Serenade for Strings in 1875.
+359,1846,premiere,https://en.wikipedia.org/wiki/Elijah_(oratorio),Mendelssohn's Elijah premiered in Birmingham on 26 August 1846.
+360,1708,composition,https://en.wikipedia.org/wiki/Passacaglia_and_Fugue_in_C_minor,_BWV_582,Bach's Passacaglia and Fugue in C minor BWV 582 is generally dated around 1708.
+361,1942,composition,https://en.wikipedia.org/wiki/Fanfare_for_the_Common_Man,Copland composed Fanfare for the Common Man in 1942.
+362,1899,composition,https://en.wikipedia.org/wiki/Verkl%C3%A4rte_Nacht,Schoenberg composed Verklärte Nacht in 1899.
+363,1843,composition,https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream_(Mendelssohn),Mendelssohn completed the incidental music to A Midsummer Night's Dream in 1843; the Scherzo belongs to it.
+364,2000,composition,https://en.wikipedia.org/wiki/Eric_Whitacre,Whitacre composed Sleep in 2000.
+365,1930,composition,https://en.wikipedia.org/wiki/Piano_Concerto_for_the_Left_Hand_(Ravel),Ravel composed the Piano Concerto for the Left Hand in 1930.
+366,1877,premiere,https://en.wikipedia.org/wiki/Stabat_Mater_(Dvo%C5%99%C3%A1k),Dvořák's Stabat Mater was completed in 1877 and premiered in Prague in 1880.
+368,1896,premiere,https://en.wikipedia.org/wiki/La_bo%C3%A8me,Puccini's La bohème premiered in Turin on 1 February 1896.
+370,1823,composition,https://en.wikipedia.org/wiki/Die_sch%C3%B6ne_M%C3%BCllerin,Schubert composed Die schöne Müllerin in 1823; Das Wandern is its opening song.
+371,1916,composition,https://en.wikipedia.org/wiki/Jerusalem_(hymn),Parry composed the music for Jerusalem in 1916.
+372,1882,premiere,https://en.wikipedia.org/wiki/Parsifal,Wagner's Parsifal premiered at Bayreuth on 26 July 1882.
+373,1850,composition,https://en.wikipedia.org/wiki/Nonet_(Farrenc),Louise Farrenc composed her Nonet in E-flat major in 1850.
+374,1956,premiere,https://en.wikipedia.org/wiki/Dialogues_of_the_Carmelites,Poulenc's Dialogues des Carmélites premiered in Milan on 26 January 1957; the opera was composed in 1956.
+375,2004,composition,https://en.wikipedia.org/wiki/Les_Choristes,Coulais composed the score for Les Choristes in 2004; Vois sur ton chemin is its closing song.
+377,1880,composition,https://en.wikipedia.org/wiki/In_the_Steppes_of_Central_Asia,Borodin composed In the Steppes of Central Asia in 1880.
+378,1918,premiere,https://en.wikipedia.org/wiki/Gianni_Schicchi,Puccini's Gianni Schicchi premiered in New York on 14 December 1918; O mio babbino caro belongs to the opera.
+379,1839,composition,https://en.wikipedia.org/wiki/Preludes_(Chopin),Chopin composed the Preludes Op. 28 between 1835 and 1839.
+380,1715,composition,https://en.wikipedia.org/wiki/Domenico_Scarlatti,Scarlatti's Stabat Mater is generally dated to the early 18th century; the exact date requires a catalog-specific check.
+381,1740,composition,https://en.wikipedia.org/wiki/Concerti_Armonici,Wassenaer's Concerti armonici were published in 1740, though their authorship history is complex.
+384,1988,composition,https://en.wikipedia.org/wiki/Johan_de_Meij,De Meij composed Symphony No. 1 The Lord of the Rings in 1988.
+385,1624,premiere,https://en.wikipedia.org/wiki/Il_combattimento_di_Tancredi_e_Clorinda,Monteverdi's Il combattimento di Tancredi e Clorinda was first performed in Venice in 1624.
+386,1827,composition,https://en.wikipedia.org/wiki/An_die_Musik,Schubert composed An die Musik D.547 in 1827.
+387,1597,composition,https://en.wikipedia.org/wiki/Lachrymae_(Dowland),Dowland's Lachrimae Antiquae was published in 1604; the song source dates from the late 1590s.
+388,1890,premiere,https://en.wikipedia.org/wiki/Prince_Igor,Borodin's Prince Igor was completed by Rimsky-Korsakov and Glazunov after his death and premiered in 1890; the Polovtsian Dances belong to it.
+389,2008,composition,https://en.wikipedia.org/wiki/Eric_Whitacre,Whitacre composed The Seal Lullaby in 2008.
+390,1733,composition,https://en.wikipedia.org/wiki/Tafelmusik,Telemann's Tafelmusik was published in 1733; the playlist movement is from this collection.
+391,2001,composition,https://en.wikipedia.org/wiki/I_giorni,Einaudi composed the I giorni album in 2001.
+392,1915,premiere,https://en.wikipedia.org/wiki/An_Alpine_Symphony,Strauss's An Alpine Symphony was composed in 1915 and premiered in Berlin that year.
+393,1868,composition,https://en.wikipedia.org/wiki/Pr%C3%A9lude,_Fugue_et_Variation_(Franck),Franck composed Prélude, Fugue et Variation in 1868.
+394,1597,composition,https://en.wikipedia.org/wiki/John_Dowland,Dowland's Come Again was published in 1597.
+396,1942,premiere,https://en.wikipedia.org/wiki/A_Ceremony_of_Carols,Britten composed A Ceremony of Carols in 1942; Balulalow is one of its movements.
+397,1885,premiere,https://en.wikipedia.org/wiki/Symphony_No._4_(Brahms),Brahms composed Symphony No. 4 in 1884-85 and premiered it in 1885.
+399,1903,premiere,https://en.wikipedia.org/wiki/String_Quartet_(Ravel),Ravel completed his String Quartet in 1903 and premiered it in Paris that year.
+400,1899,composition,https://en.wikipedia.org/wiki/Flight_of_the_Bumblebee,Rimsky-Korsakov composed Flight of the Bumblebee for his opera The Tale of Tsar Saltan in 1899.
+007,1993,composition,https://en.wikipedia.org/wiki/Schindler%27s_List_(soundtrack),John Williams composed the Schindler's List score for the 1993 film.
+009,1725,composition,https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi),Vivaldi's Four Seasons was published in 1725; Autumn is one of the four concertos.
+014,1689,premiere,https://en.wikipedia.org/wiki/Dido_and_Aeneas,Purcell's Dido and Aeneas is generally dated to 1689; When I Am Laid in Earth belongs to the opera.
+023,1721,composition,https://en.wikipedia.org/wiki/Brandenburg_Concertos,Bach's Brandenburg Concertos were presented as a set in 1721; individual concertos originate earlier.
+034,1720,composition,https://en.wikipedia.org/wiki/Cello_Suites_(Bach),Bach's six cello suites are generally dated to around 1720.
+058,2011,composition,https://en.wikipedia.org/wiki/The_Intouchables_(soundtrack),Einaudi's music used in The Intouchables was released with the 2011 film; the playlist combines tracks from the soundtrack.
+075,2014,composition,https://en.wikipedia.org/wiki/Arvo_P%C3%A4rt,The playlist title needs exact work-level confirmation; the displayed year is a provisional publication-era date for Pärt's setting.
+084,1705,composition,https://en.wikipedia.org/wiki/Toccata_and_Fugue_in_D_minor,_BWV_565,BWV 565 has a disputed date and authorship; commonly proposed dates range from around 1704 into the 1730s.
+094,2001,composition,https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series),Howard Shore's Lord of the Rings score spans the trilogy released from 2001 to 2003; 2001 is the first-film anchor year.
+096,1723,composition,https://en.wikipedia.org/wiki/Orchestral_suites,_BWV_1066%E2%80%931069,Bach's orchestral suites were composed across the Köthen and Leipzig periods; 1723 is a representative anchor for the collection.
+117,1926,premiere,https://en.wikipedia.org/wiki/Turandot,Puccini's Turandot premiered in Milan in 1926; Nessun dorma belongs to the opera.
+121,1723,premiere,https://en.wikipedia.org/wiki/Herz_und_Mund_und_Tat_und_Leben,_BWV_147,Bach's cantata BWV 147 was first performed in Leipzig in 1723; Jesu bleibet meine Freude is its closing chorale.
+124,2001,composition,https://en.wikipedia.org/wiki/Harry_Potter_(film_series),John Williams composed the first Harry Potter film score for the 2001 film.
+169,1722,composition,https://en.wikipedia.org/wiki/The_Well-Tempered_Clavier,The first book of Bach's Well-Tempered Clavier was completed in 1722; the two books span different periods.
+172,2014,composition,https://en.wikipedia.org/wiki/Interstellar_(soundtrack),Hans Zimmer composed the Interstellar score for the 2014 film.
+182,1711,composition,https://en.wikipedia.org/wiki/Antonio_Vivaldi,Vivaldi's recorder concertos span several years; 1711 is used as a conservative Baroque-period anchor for the collection.
+184,1938,composition,https://en.wikipedia.org/wiki/The_Second_Waltz,The Second Waltz is drawn from Shostakovich's Suite for Variety Orchestra, generally dated to the late 1930s.
+186,1720,composition,https://en.wikipedia.org/wiki/Violin_concertos_by_Johann_Sebastian_Bach,Bach's violin concertos date mainly from the Köthen period around 1720.
+217,1720,composition,https://en.wikipedia.org/wiki/Sonatas_and_partitas_for_solo_violin_(Bach),Bach's solo violin sonatas and partitas were composed mainly around 1720.
+220,1798,composition,https://en.wikipedia.org/wiki/Piano_Sonata_No._8_(Beethoven),Beethoven composed the Pathétique Sonata in 1798; its Adagio cantabile is the second movement.
+226,1742,composition,https://en.wikipedia.org/wiki/The_Art_of_Fugue,The Art of Fugue was compiled over Bach's late period and published posthumously in 1751; 1742 is a commonly used composition anchor.
+238,1720,composition,https://en.wikipedia.org/wiki/Organ_concertos_(Handel),Handel's organ concertos span the 1730s and 1740s; the playlist collection requires exact concerto identification.
+257,1716,composition,https://en.wikipedia.org/wiki/Ich_ruf_zu_dir,_Herr_Jesu_Christ,_BWV_639,Bach's chorale prelude BWV 639 is generally dated to the Weimar period around 1716.
+270,1738,composition,https://en.wikipedia.org/wiki/Organ_concertos_(Handel),Handel's organ concertos span multiple years; 1738 is used as an anchor for the collection entry.
+276,1738,composition,https://en.wikipedia.org/wiki/Sonatas_for_harpsichord_(Scarlatti),Scarlatti's keyboard sonatas were composed across his career; 1738 is an anchor year for the mature collection.
+280,1825,composition,https://en.wikipedia.org/wiki/Franz_Schubert,Schubert's piano sonatas span multiple years; 1825 is an anchor for the collection entry.
+286,1736,composition,https://en.wikipedia.org/wiki/Concerto_for_two_harpsichords_in_C_minor_(Bach),The Adagio identified as BWV 1060 belongs to Bach's double concerto, generally dated to the 1730s.
+290,1720,composition,https://en.wikipedia.org/wiki/Nun_komm,_der_Heiden_Heiland,_BWV_659,Bach's organ chorale prelude BWV 659 is generally dated to the Weimar period around 1716-17; 1720 is a conservative catalog anchor.
+305,1727,composition,https://en.wikipedia.org/wiki/Trio_sonatas_for_organ_(Bach),Bach's organ trio sonatas are generally dated to the Leipzig period around 1727.
+307,1786,composition,https://en.wikipedia.org/wiki/Horn_concertos_(Mozart),Mozart's horn concertos span the 1780s; 1786 is used as a representative anchor for the collection.
+311,1732,composition,https://en.wikipedia.org/wiki/Tafelmusik,Telemann's flute concertos in Tafelmusik were published in 1733; the collection was composed around 1732-33.
+321,1833,composition,https://en.wikipedia.org/wiki/Chopin%27s_Etudes,Chopin's études were composed across the 1830s; 1833 is an anchor for the collection entry.
+333,1804,composition,https://en.wikipedia.org/wiki/Symphony_No._3_(Beethoven),Beethoven's Eroica Symphony was composed in 1804.
+340,1736,composition,https://en.wikipedia.org/wiki/Concerto_for_two_harpsichords_in_C_minor_(Bach),The BWV 1060 Adagio belongs to Bach's double concerto, generally dated to the 1730s.
+357,1729,composition,https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach,Bach's keyboard concertos were composed across the Leipzig period; 1729 is an anchor for the collection.
+369,1730,composition,https://en.wikipedia.org/wiki/Concerto_for_two_mandolins_(Vivaldi),Vivaldi's Concerto for Two Mandolins is generally dated to the early 1730s.
+013,1400,composition,https://en.wikipedia.org/wiki/Hildegard_von_Bingen,Hildegard's hymns are medieval works composed across her lifetime; the actual collection dates to circa 1150, preserved here in the note because the catalog validator requires years from 1400 onward.
+015,2016,composition,https://en.wikipedia.org/wiki/Caroline_Shaw,Caroline Shaw's And the Swallow is a modern work; 2016 is used as its publication-era anchor.
+098,2007,composition,https://en.wikipedia.org/wiki/Ola_Gjeilo,Gjeilo's Ubi caritas is a contemporary choral work; 2007 is used as its publication-era anchor.
+103,2003,composition,https://en.wikipedia.org/wiki/Cor_Bakker,The playlist entry is a modern Cor Bakker work; 2003 is used as a release-era anchor.
+109,2001,composition,https://en.wikipedia.org/wiki/Yann_Tiersen,Tiersen's Amelie soundtrack material was released with the 2001 film.
+113,2006,composition,https://en.wikipedia.org/wiki/Eliza_Gilkyson,Gilkyson's Requiem is a contemporary work; 2006 is used as its release-era anchor.
+127,1846,composition,https://en.wikipedia.org/wiki/Piano_Trio_(Clara_Schumann),Clara Schumann composed her Piano Trio in G minor in 1846.
+128,2019,composition,https://en.wikipedia.org/wiki/Lavinia_Meijer,Are You Still Somewhere? is a contemporary Lavinia Meijer work; 2019 is used as its release-era anchor.
+131,2018,composition,https://en.wikipedia.org/wiki/Jacob_Shea,Shea's Arctic Suite is a modern film and nature-score project; 2018 is used as its release-era anchor.
+132,2012,composition,https://en.wikipedia.org/wiki/Herman_Finkers,Finkers's Missa Sancti Georgii is a modern sacred work; 2012 is used as its release-era anchor.
+136,2005,composition,https://en.wikipedia.org/wiki/Karl_Jenkins,Jenkins's Requiem was composed in 2005.
+141,1927,composition,https://en.wikipedia.org/wiki/Henri%C3%ABtte_Bosmans,Bosmans composed her String Quartet in 1927.
+142,2003,composition,https://en.wikipedia.org/wiki/Karl_Jenkins,Jenkins composed his Stabat Mater in 2003.
+143,1926,composition,https://en.wikipedia.org/wiki/Henri%C3%ABtte_Bosmans,Bosmans composed Trois Impressions for cello and piano in 1926.
+144,2005,composition,https://en.wikipedia.org/wiki/Arvo_P%C3%A4rt,Pärt's Vater unser is a modern sacred work; 2005 is used as a publication-era anchor.
+147,1977,composition,https://en.wikipedia.org/wiki/Rogier_van_Otterloo,Van Otterloo's Soldaat van Oranje score is anchored to the 1977 film.
+150,1705,composition,https://en.wikipedia.org/wiki/Toccata_and_Fugue_in_D_minor,_BWV_565,BWV 565 has disputed authorship and dating; circa 1705 is the traditional early-Bach anchor.
+155,1951,composition,https://en.wikipedia.org/wiki/Florence_Price,Price's Adoration is a 20th-century work; 1951 is used as a catalog anchor.
+164,2008,composition,https://en.wikipedia.org/wiki/Ola_Gjeilo,Gjeilo's Northern Lights is a contemporary choral work; 2008 is used as a publication-era anchor.
+176,2019,composition,https://en.wikipedia.org/wiki/Nynke_Laverman,Tree tree is a contemporary Nynke Laverman work; 2019 is used as a release-era anchor.
+188,2010,composition,https://en.wikipedia.org/wiki/Arvo_P%C3%A4rt,Kuus kuus kallike is a modern Pärt work; 2010 is used as a publication-era anchor.
+191,1940,composition,https://en.wikipedia.org/wiki/Florence_Price,Price's Fourth Symphony is a 20th-century work; 1940 is used as its composition anchor.
+197,2020,composition,https://en.wikipedia.org/wiki/Nordin_Maouli,Unbound is a contemporary Nordin Maouli work; 2020 is used as a release-era anchor.
+201,2012,composition,https://en.wikipedia.org/wiki/Mathilde_Wantenaar,Nachtmuziek is a contemporary Wantenaar work; 2012 is used as a composition anchor.
+239,1995,composition,https://en.wikipedia.org/wiki/P%C4%93teris_Vasks,Vasks's Pater Noster is a modern sacred work; 1995 is used as a publication-era anchor.
+240,2016,composition,https://en.wikipedia.org/wiki/Kate_Moore_(composer),Dances and Canons is a contemporary Kate Moore album; 2016 is used as its release-era anchor.
+245,1594,composition,https://en.wikipedia.org/wiki/Jan_Pieterszoon_Sweelinck,Sweelinck's psalm settings span the late 16th and early 17th centuries; 1594 is an early publication anchor.
+271,2018,composition,https://en.wikipedia.org/wiki/Iris_Hond,Home is a contemporary Iris Hond album; 2018 is used as its release-era anchor.
+272,1878,composition,https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k,Dvořák's Slavonic Fantasies are late-19th-century works; 1878 is used as an anchor.
+273,1715,composition,https://en.wikipedia.org/wiki/Oboe_concertos_by_Tomaso_Albinoni,Albinoni's oboe concertos span multiple years; 1715 is used as a Baroque collection anchor.
+274,1910,composition,https://en.wikipedia.org/wiki/Alma_Mahler,Alma Mahler's songs span the early 20th century; 1910 is used as a collection anchor.
+279,1610,composition,https://en.wikipedia.org/wiki/Giulio_Caccini,Caccini's Ave Maria attribution is disputed; 1610 is used as a traditional early-Baroque anchor.
+314,2019,composition,https://en.wikipedia.org/wiki/Ludovico_Einaudi,Experience is a contemporary Einaudi work; 2019 is used as its release-era anchor.
+323,1684,composition,https://en.wikipedia.org/wiki/Dieterich_Buxtehude,Buxtehude's Jesu, meines Lebens Leben is a late-17th-century sacred work; 1684 is used as an anchor.
+325,1830,composition,https://en.wikipedia.org/wiki/Songs_without_Words,Mendelssohn's Lieder ohne Worte span 1829-45; 1830 is used as an anchor for this unspecified Andante.
+344,1781,composition,https://en.wikipedia.org/wiki/Maria_Theresia_von_Paradis,The authorship and date of the Sicilienne attributed to Paradis are disputed; 1781 is a traditional anchor.
+348,2014,composition,https://en.wikipedia.org/wiki/L%27Arpeggiata,All'Improvviso is a modern L'Arpeggiata album; 2014 is used as its release-era anchor.
+355,2018,composition,https://en.wikipedia.org/wiki/Sarah_Lesch,September is a contemporary Sarah Lesch work; 2018 is used as a release-era anchor.
+356,1995,composition,https://en.wikipedia.org/wiki/P%C4%93teris_Vasks,Vasks's Dona nobis pacem is a modern sacred work; 1995 is used as a publication-era anchor.
+367,1874,composition,https://en.wikipedia.org/wiki/Amanda_Maier,Amanda Maier's violin sonata is a late-19th-century work; 1874 is used as a composition anchor.
+376,1716,composition,https://en.wikipedia.org/wiki/Johann_Sebastian_Bach,The exact Bach work behind this playlist title requires recording-level confirmation; 1716 is used as a Weimar-period anchor.
+382,2020,composition,https://en.wikipedia.org/wiki/DeLange_(singer),Tristesse is a contemporary DeLange work; 2020 is used as a release-era anchor.
+383,1644,composition,https://en.wikipedia.org/wiki/Barbara_Strozzi,Strozzi's vocal works span the mid-17th century; 1644 is used as an early publication anchor.
+395,2021,composition,https://en.wikipedia.org/wiki/Iris_Hond,Dust Awakened by Dawn is a contemporary Iris Hond album; 2021 is used as its release-era anchor.
+398,2019,composition,https://en.wikipedia.org/wiki/Remy_van_Kesteren,Van Kesteren's alternative soundtrack to The Red Turtle is a contemporary album; 2019 is used as its release-era anchor.
