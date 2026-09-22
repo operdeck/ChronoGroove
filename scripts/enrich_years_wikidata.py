@@ -1,4 +1,4 @@
-"""Add work-level dates from Wikidata without inventing fallback years."""
+"""Deprecated: automatic year inference is no longer part of the catalog workflow."""
 
 import csv
 import json
@@ -159,4 +159,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(
+        "Automatic Wikidata lookup is disabled. Curate source-backed dates in data/year_curation.csv "
+        "and run scripts/apply_year_curation.py instead."
+    )

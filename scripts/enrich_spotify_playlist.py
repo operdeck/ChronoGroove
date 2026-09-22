@@ -1,48 +1,35 @@
 """Attach exact Spotify track IDs from the published NPO Top 400 playlist."""
 
+import argparse
 import csv
-import json
 import re
 import unicodedata
 from pathlib import Path
-from urllib.request import Request, urlopen
+
+if __package__:
+    from .playlist_sources import SpotifyPlaylistSource
+else:
+    from playlist_sources import SpotifyPlaylistSource
 
 
 ROOT = Path(__file__).parents[1]
 DATA_PATH = ROOT / "data" / "works.csv"
-PLAYLIST_URL = "https://open.spotify.com/embed/playlist/2xHnuckkKSSAskJ01Oh5sx"
+PLAYLIST_URL = "https://open.spotify.com/playlist/2xHnuckkKSSAskJ01Oh5sx"
+SPOTIFY_SOURCE = SpotifyPlaylistSource()
 
 
-def fetch_tracks() -> list[dict]:
-    request = Request(PLAYLIST_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urlopen(request, timeout=30) as response:
-        page = response.read().decode("utf-8")
-    marker = '"trackList":['
-    start = page.index(marker) + len('"trackList":')
-    level = 0
-    end = None
-    in_string = False
-    escaped = False
-    for index, character in enumerate(page[start:], start):
-        if in_string:
-            if escaped:
-                escaped = False
-            elif character == "\\":
-                escaped = True
-            elif character == '"':
-                in_string = False
-        elif character == '"':
-            in_string = True
-        elif character == "[":
-            level += 1
-        elif character == "]":
-            level -= 1
-            if level == 0:
-                end = index + 1
-                break
-    tracks = json.loads(page[start:end]) if end else []
+def playlist_id(playlist_url: str) -> str:
+    return SPOTIFY_SOURCE.parse_playlist(playlist_url).playlist_id
+
+
+def fetch_tracks(playlist_url: str = PLAYLIST_URL) -> list[dict]:
+    playlist = SPOTIFY_SOURCE.parse_playlist(playlist_url)
+    tracks = [
+        {"uri": f"spotify:track:{track.track_id}", "title": track.title, "subtitle": track.artists}
+        for track in SPOTIFY_SOURCE.fetch_tracks(playlist)
+    ]
     if not tracks:
-        raise RuntimeError("No Spotify tracks found in the published playlist")
+        raise RuntimeError("No Spotify tracks found in the configured playlist")
     return tracks
 
 
@@ -79,8 +66,8 @@ def matching_track(row: dict, tracks: list[dict]) -> dict | None:
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
-def main() -> None:
-    tracks = fetch_tracks()
+def main(playlist_url: str = PLAYLIST_URL) -> None:
+    tracks = fetch_tracks(playlist_url)
     with DATA_PATH.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
@@ -102,4 +89,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Attach Spotify tracks from a public playlist.")
+    parser.add_argument("--playlist-url", default=PLAYLIST_URL, help="Spotify playlist URL or spotify:playlist URI")
+    arguments = parser.parse_args()
+    main(arguments.playlist_url)

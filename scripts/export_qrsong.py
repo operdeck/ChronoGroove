@@ -15,14 +15,14 @@ def verified_tracks() -> list[dict[str, str]]:
     output = []
     for row in rows:
         track_id = row.get("spotify_track_id", "")
-        if not track_id:
+        if not track_id or row.get("year_status") != "verified":
             continue
         output.append(
             {
                 "rank": row["source_rank"],
                 "composer": row["composer"],
                 "title": row["title"],
-                "year": row["year"] if row.get("year_status") in ("verified", "exact") else "",
+                "year": row["year"],
                 "spotify_url": f"https://open.spotify.com/track/{track_id}",
                 "spotify_track_id": track_id,
                 "recording": row.get("spotify_recording", ""),
