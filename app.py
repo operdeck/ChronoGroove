@@ -21,11 +21,15 @@ st.markdown(
     .eyebrow { text-transform: uppercase; letter-spacing: .16em; color: var(--orange); font-size: .72rem; font-weight: 700; }
     .hero h1 { font-size: clamp(2.7rem, 6vw, 5.5rem); line-height: .95; margin: .35rem 0 .8rem; }
     .hero p { max-width: 680px; font-size: 1.05rem; color: #52605a; }
-    .work-card { background: #fffdf8; border: 1px solid #ded4c7; border-radius: 8px; padding: 1.1rem; min-height: 220px; box-shadow: 0 8px 24px rgba(66, 48, 32, .06); }
-    .work-year { color: var(--orange); font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
-    .work-card h3 { font-size: 1.35rem; margin: .35rem 0 .2rem; }
+    .work-card { background: #fffdf8; border: 1px solid #ded4c7; border-radius: 8px; padding: 1.35rem; min-height: 360px; box-shadow: 0 8px 24px rgba(66, 48, 32, .06); display: flex; flex-direction: column; }
+    .work-meta { color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .work-year { color: var(--orange); font-family: 'Playfair Display', serif; font-size: 4.8rem; line-height: .9; text-align: center; margin: 1.35rem 0 1.1rem; }
+    .work-card h3 { font-size: 1.45rem; line-height: 1.15; margin: 0 0 .25rem; }
     .work-composer { color: #52605a; font-weight: 700; }
-    .work-fact { color: #66716b; font-size: .88rem; line-height: 1.45; margin-top: .85rem; }
+    .work-fact { color: #66716b; font-size: .88rem; line-height: 1.45; margin-top: 1rem; }
+    .work-recording { color: #52605a; font-size: .82rem; line-height: 1.4; margin-top: auto; padding-top: 1rem; border-top: 1px solid #e7ded3; }
+    .spotify-code { margin-top: .65rem; }
+    .spotify-code img { display: block; height: 2.25rem; max-width: 100%; width: 12rem; object-fit: contain; object-position: left center; }
     .pill { display: inline-block; background: #e4eadf; color: #3e5143; border-radius: 999px; padding: .2rem .55rem; margin: .7rem .25rem 0 0; font-size: .72rem; }
     </style>
     """,
@@ -59,7 +63,7 @@ if search:
         pl.any_horizontal(
             pl.col("composer").str.to_lowercase().str.contains(needle),
             pl.col("title").str.to_lowercase().str.contains(needle),
-            pl.col("fact").str.to_lowercase().str.contains(needle),
+            pl.col("year_note").str.to_lowercase().str.contains(needle),
         )
     )
 if periods:
@@ -84,7 +88,7 @@ for row in filtered.iter_rows(named=True):
     year_label = f"ca. {row['year']}" if row.get("year_status") == "estimated" else str(row["year"])
     with st.container(border=False):
         st.markdown(
-            f'''<div class="work-card"><div class="work-year">#{row['source_rank']} · {year_label} · {row['period']}</div><h3>{row['title']}</h3><div class="work-composer">{row['composer']}</div><span class="pill">{row['genre']}</span><div class="work-fact">{row['fact']}</div><div class="work-fact"><strong>Default recording:</strong> {default_recording}</div></div>''',
+            f'''<div class="work-card"><div class="work-meta">{row['period']} · {row['genre']}</div><div class="work-year">{year_label}</div><h3>{row['title']}</h3><div class="work-composer">{row['composer']}</div><div class="work-fact"><strong>Did you know?</strong> {row['year_note']}</div><div class="work-recording"><strong>Listen to:</strong> {default_recording}<div class="spotify-code"><img src="https://scannables.scdn.co/uri/plain/png/FFFFFF/black/640/spotify:track:{track_id}" alt="Spotify Code"></div></div></div>''',
             unsafe_allow_html=True,
         )
         left, right = st.columns([1, 2])
