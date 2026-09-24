@@ -57,7 +57,7 @@ def render_app() -> None:
         st.metric("Verified playlist tracks", f"{direct_track_count} / {works.height}")
 
     st.markdown(
-        '<div class="hero"><div class="eyebrow">A classical timeline deck</div><h1>Chrono<br>Groove</h1><p>Browse a playlist-derived classical timeline and preview the QR links used on the cards.</p></div>',
+        '<div class="hero"><div class="eyebrow">A playlist timeline game</div><h1>Chrono<br>Groove</h1><p>Browse music timelines by playlist, scan a track, and place it in chronological order.</p></div>',
         unsafe_allow_html=True,
     )
 

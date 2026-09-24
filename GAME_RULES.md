@@ -4,7 +4,7 @@
 
 ## Goal
 
-Play a shared-screen timeline game built around music. Players listen to a track from its QR code, then place its hidden card in the correct chronological position in their collection.
+Play a shared-screen music timeline game. Players listen to a track from its QR code, then place its hidden card in the correct chronological position in their collection.
 
 ## Players and setup
 

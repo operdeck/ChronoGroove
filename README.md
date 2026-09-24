@@ -1,6 +1,6 @@
 # Chrono Groove
 
-A Streamlit app for browsing classical-music timeline cards and playing a shared-screen timeline game inspired by music guessing games.
+A Streamlit app for browsing music timeline cards and playing a shared-screen chronological music game. The current catalog features classical recordings, with tracklists selected independently of the game.
 
 ## Run the app
 Use the view selector to switch between **Catalog** and **Game**; Game supports 1 to 5 seats.
@@ -83,4 +83,4 @@ This marks sourced rows `verified` and leaves every unsourced work `pending`. Pe
 
 ### QRSong handoff
 
-QRSong provides its own scanner and hidden-playback mode, so it is compatible with custom cards even though the third-party music app is not. The app's **QRSong handoff** download and `uv run python scripts/export_qrsong.py` both produce a CSV containing the verified direct Spotify URLs and card metadata. Create a public Spotify playlist containing those tracks, then paste that playlist URL into [QRSong's playlist generator](https://www.qrsong.io/en/generate/playlist). Pending rows are excluded until their recordings are verified.
+QRSong provides its own scanner and hidden-playback mode, which is compatible with custom cards. The app's **QRSong handoff** download and `uv run python scripts/export_qrsong.py` both produce a CSV containing the verified direct Spotify URLs and card metadata. Create a public Spotify playlist containing those tracks, then paste that playlist URL into [QRSong's playlist generator](https://www.qrsong.io/en/generate/playlist). Pending rows are excluded until their recordings are verified.
