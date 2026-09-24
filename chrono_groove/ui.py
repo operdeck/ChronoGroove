@@ -1,0 +1,83 @@
+"""Streamlit composition for the catalog and card preview."""
+
+from io import BytesIO
+
+import qrcode
+import streamlit as st
+
+from .cards import CARD_STYLES, card_markup, spotify_track_url
+from .catalog import filter_catalog, load_catalog, qrsong_handoff_csv
+
+
+APP_STYLES = """
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
+:root { --ink: #17221f; --paper: #f6f1e8; --orange: #c95f3d; --sage: #9cae91; }
+.stApp { background: var(--paper); color: var(--ink); }
+h1, h2, h3 { font-family: 'Playfair Display', serif !important; color: var(--ink); }
+p, label, .stMarkdown, .stCaption { font-family: 'DM Sans', sans-serif; }
+.hero { padding: 2.2rem 0 1rem; border-bottom: 1px solid #d8cbbb; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; color: var(--orange); font-size: .72rem; font-weight: 700; }
+.hero h1 { font-size: clamp(2.7rem, 6vw, 5.5rem); line-height: .95; margin: .35rem 0 .8rem; }
+.hero p { max-width: 680px; font-size: 1.05rem; color: #52605a; }
+.pill { display: inline-block; background: #e4eadf; color: #3e5143; border-radius: 999px; padding: .2rem .55rem; margin: .7rem .25rem 0 0; font-size: .72rem; }
+"""
+
+
+def render_app() -> None:
+    st.set_page_config(page_title="Chrono Groove", page_icon="|", layout="wide")
+    st.markdown(f"<style>{APP_STYLES}{CARD_STYLES}</style>", unsafe_allow_html=True)
+    works = load_catalog()
+
+    st.markdown(
+        '<div class="hero"><div class="eyebrow">A classical timeline deck</div><h1>Chrono<br>Groove</h1><p>Browse a playlist-derived classical timeline and preview the QR links used on the cards.</p></div>',
+        unsafe_allow_html=True,
+    )
+
+    with st.sidebar:
+        st.header("Browse the deck")
+        search = st.text_input("Search works or composers")
+        periods = st.multiselect("Period", sorted(works.get_column("period").unique()))
+        genres = st.multiselect("Genre", sorted(works.get_column("genre").unique()))
+        linked_only = st.checkbox("Only show records with direct Spotify links")
+        sort_order = st.radio("Order", ["Timeline", "Composer", "Title"], horizontal=True)
+        st.divider()
+        st.caption("This catalog uses exact track links from its source playlist for QRSong-compatible cards.")
+        direct_track_count = (works.get_column("spotify_track_id").fill_null("") != "").sum()
+        st.metric("Verified playlist tracks", f"{direct_track_count} / {works.height}")
+
+    filtered = filter_catalog(works, search, periods, genres, linked_only, sort_order)
+    st.caption(f"Showing {filtered.height} of {works.height} works")
+
+    for row in filtered.iter_rows(named=True):
+        render_work_card(row)
+
+    st.subheader("QRSong handoff")
+    st.caption("Export the verified Spotify tracks, create a public Spotify playlist from them, and paste that playlist into QRSong to generate hidden-playback cards.")
+    st.download_button(
+        "Download QRSong track handoff",
+        qrsong_handoff_csv(works),
+        file_name="qrsong_tracks.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+
+
+def render_work_card(row: dict) -> None:
+    recording = row.get("spotify_recording") or "Playlist recording"
+    track_url = spotify_track_url(row)
+    with st.container(border=False):
+        st.markdown(card_markup(row), unsafe_allow_html=True)
+        left, right = st.columns([1, 2])
+        if track_url:
+            left.link_button("Direct Spotify track", track_url, use_container_width=True)
+        with right.expander("Card link preview"):
+            st.markdown(f"**{recording}**")
+            if track_url:
+                st.code(f"Direct track: {track_url}", language="text")
+                normal_qr = BytesIO()
+                qrcode.make(track_url).save(normal_qr, format="PNG")
+                st.image(normal_qr.getvalue(), caption="QRSong QR", width=180)
+            else:
+                st.warning("No direct playlist track is available for this work.")
+            st.caption("Scan this QR with QRSong to play the track while keeping the answer hidden.")
+        st.divider()

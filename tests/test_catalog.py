@@ -4,6 +4,8 @@ from urllib.parse import quote_plus
 
 import polars as pl
 
+from chrono_groove.cards import card_markup
+from chrono_groove.catalog import filter_catalog, load_catalog
 from scripts.export_qrsong import verified_tracks
 from scripts.enrich_spotify_playlist import (
     apply_track_overrides,
@@ -19,6 +21,44 @@ from scripts.apply_year_curation import curated_years
 from scripts.playlist_sources import SpotifyPlaylistSource, source_for_playlist
 
 DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
+
+
+def test_catalog_filtering_keeps_matching_records_and_sort_order():
+    works = load_catalog()
+
+    filtered = filter_catalog(works, search="bach", sort_order="Title")
+
+    assert filtered.height > 0
+    assert all(
+        any(
+            "bach" in str(row[field]).lower()
+            for field in ("composer", "title", "year_note")
+        )
+        for row in filtered.iter_rows(named=True)
+    )
+    assert filtered.get_column("title").to_list() == sorted(filtered.get_column("title").to_list())
+
+
+def test_card_markup_escapes_catalog_text_and_omits_missing_spotify_code():
+    markup = card_markup(
+        {
+            "period": "Modern",
+            "genre": "Opera",
+            "year": 2020,
+            "year_status": "verified",
+            "title": "<A work>",
+            "composer": "A & B",
+            "year_note": "A < notable > premiere",
+            "spotify_recording": "",
+            "spotify_track_id": "",
+        }
+    )
+
+    assert "&lt;A work&gt;" in markup
+    assert "A &amp; B" in markup
+    assert "A &lt; notable &gt; premiere" in markup
+    assert "Playlist recording" in markup
+    assert "spotify-code" not in markup
 
 
 def test_playlist_id_accepts_spotify_playlist_url_forms():

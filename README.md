@@ -41,13 +41,17 @@ Normal Spotify URLs, embed URLs, and `spotify:playlist:` URIs are accepted. The 
 
 - `data/works.csv`: 400 ranked works with provenance, metadata, and short card facts
 - `data/year_curation.csv`: design-time source manifest that must eventually cover all 400 works
-- `app.py`: read-only card, QR preview, and QRSong handoff
+- `app.py`: Streamlit launcher
+- `chrono_groove/catalog.py`: catalog loading, filtering, and QRSong handoff data
+- `chrono_groove/cards.py`: reusable card-face rendering, separate from the UI layout
+- `chrono_groove/ui.py`: Streamlit page composition and card interaction
 - `scripts/import_npo_top400.py`: repeatable Dutch Top 400 importer
-- `scripts/playlist_sources.py`: provider-neutral playlist references and service adapters
-- `scripts/enrich_spotify_playlist.py`: attach exact Spotify track IDs from a configurable public Spotify playlist using composer/title matching, never playlist position
+- `scripts/playlist_sources.py` and `scripts/enrich_spotify_playlist.py`: playlist retrieval, grooming, and exact track-reference matching
 - `scripts/enrich_spotify_api.py`: automatically choose Spotify's top search result for remaining works
 - `scripts/export_qrsong.py`: export verified Spotify tracks for the QRSong handoff
 - `tests/`: data-quality checks
+
+Playlist grooming stays in the command-line scripts, card presentation is reusable outside the Streamlit layout, and the future game flow can be added as a separate UI module once its rules are defined.
 
 ### Date curation
 
