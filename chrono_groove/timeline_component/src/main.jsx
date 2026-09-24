@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   DndContext,
@@ -79,8 +79,6 @@ function TimelinePlacement({ args }) {
   const cards = args.cards || [];
   const selectedIndex = Math.min(Math.max(args.selected_index || 0, 0), cards.length);
   const [localIndex, setLocalIndex] = useState(selectedIndex);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const shellRef = useRef(null);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 6 } }),
@@ -93,28 +91,21 @@ function TimelinePlacement({ args }) {
 
   useEffect(() => {
     function updateFrameHeight() {
-      const fullscreen = Boolean(document.fullscreenElement);
-      const cardWidth = window.innerWidth < 600 ? 164 : Math.min(280, Math.max(196, window.innerWidth * 0.2));
-      setIsFullscreen(fullscreen);
-      Streamlit.setFrameHeight(fullscreen ? window.innerHeight : Math.ceil(cardWidth * 1.4) + 78);
+      const widthBasedCardWidth = window.innerWidth < 600 ? 164 : Math.min(280, Math.max(196, window.innerWidth * 0.2));
+      const heightBasedCardWidth = Math.max(128, Math.floor(window.parent.innerHeight * 0.36));
+      const cardWidth = Math.min(widthBasedCardWidth, heightBasedCardWidth);
+      document.documentElement.style.setProperty("--timeline-card-width", `${cardWidth}px`);
+      Streamlit.setFrameHeight(Math.ceil(cardWidth * 1.4) + 78);
     }
 
-    document.addEventListener("fullscreenchange", updateFrameHeight);
     window.addEventListener("resize", updateFrameHeight);
+    window.parent.addEventListener("resize", updateFrameHeight);
     updateFrameHeight();
     return () => {
-      document.removeEventListener("fullscreenchange", updateFrameHeight);
       window.removeEventListener("resize", updateFrameHeight);
+      window.parent.removeEventListener("resize", updateFrameHeight);
     };
   }, [cards.length]);
-
-  async function toggleFullscreen() {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen();
-    } else {
-      await shellRef.current?.requestFullscreen();
-    }
-  }
 
   function handleDragEnd(event) {
     const overId = String(event.over?.id || "");
@@ -127,12 +118,7 @@ function TimelinePlacement({ args }) {
 
   return (
     <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
-      <div ref={shellRef} className={`timeline-shell${isFullscreen ? " fullscreen" : ""}`}>
-        <div className="timeline-toolbar">
-          <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen}>
-            {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-          </button>
-        </div>
+      <div className="timeline-shell">
         <div className="timeline-scroll">
           <div className="timeline-row">
             <InsertionSlot index={0} selected={localIndex === 0} />

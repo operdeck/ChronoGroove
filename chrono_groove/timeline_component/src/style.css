@@ -26,46 +26,6 @@ body {
   width: 100%;
 }
 
-.timeline-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 2px;
-}
-
-.timeline-toolbar button {
-  padding: 5px 9px;
-  color: #29492f;
-  background: #e4eadf;
-  border: 1px solid #a5b49a;
-  border-radius: 4px;
-  cursor: pointer;
-  font: 600 12px "DM Sans", sans-serif;
-}
-
-.timeline-shell:fullscreen {
-  display: flex;
-  flex-direction: column;
-  width: 100vw;
-  height: 100vh;
-  padding: 16px;
-  background: #f6f1e8;
-}
-
-.timeline-shell:fullscreen .timeline-scroll {
-  display: flex;
-  flex: 1;
-  align-items: center;
-}
-
-.timeline-shell:fullscreen .timeline-card {
-  flex-basis: clamp(220px, 32vw, 420px);
-  width: clamp(220px, 32vw, 420px);
-}
-
-.timeline-shell:fullscreen .new-card-qr {
-  width: min(58%, 220px);
-}
-
 .timeline-row {
   display: flex;
   align-items: stretch;
@@ -77,9 +37,9 @@ body {
 
 .timeline-card {
   display: flex;
-  flex: 0 0 clamp(196px, 20vw, 280px);
+  flex: 0 0 var(--timeline-card-width, clamp(196px, 20vw, 280px));
   flex-direction: column;
-  width: clamp(196px, 20vw, 280px);
+  width: var(--timeline-card-width, clamp(196px, 20vw, 280px));
   min-height: 0;
   aspect-ratio: 5 / 7;
   padding: 14px;
@@ -203,13 +163,9 @@ body {
 
 @media (max-width: 600px) {
   .timeline-card {
-    flex-basis: 164px;
-    width: 164px;
+    flex-basis: var(--timeline-card-width, 164px);
+    width: var(--timeline-card-width, 164px);
     padding: 11px;
   }
 
-  .timeline-shell:fullscreen .timeline-card {
-    flex-basis: min(68vw, 320px);
-    width: min(68vw, 320px);
-  }
 }

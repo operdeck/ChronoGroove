@@ -25,7 +25,7 @@
 
 ## Change Conventions
 - This repository is local-only with no remote or PR workflow. Work directly on `master`; do not create branches or PRs unless explicitly requested or the repository workflow changes.
-- Commit frequently in small, focused units. Group only related code, tests, documentation, and generated artifacts for one coherent change; keep unrelated work in separate commits.
+- Commit each completed coherent change after its focused validation passes; do not defer finished work. Keep commits small and focused, group only related code, tests, documentation, and generated artifacts, and keep unrelated or pre-existing work out of the commit.
 
 - Resolve unclear gameplay behavior in `GAME_RULES.md` before encoding assumptions in code.
 - ALWAYS keep agent guidance and project documentation in sync with the code. When behavior, ownership, or workflows change, update the relevant `AGENTS.md`, `ARCHITECTURE.md`, `GAME_RULES.md`, `README.md`, and applicable `.github/instructions/` files in the same change. Remove stale planned or draft wording when behavior is implemented.
