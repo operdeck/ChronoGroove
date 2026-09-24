@@ -12,6 +12,8 @@ uv run streamlit run app.py
 
 The catalog contains all 400 works from the Dutch NPO Klassiek Klassieke Top 400 2025, as published by [NPO Klassiek](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst) and reproduced as a complete table by [Hitnoteringen](https://www.hitnoteringen.nl/hitlijsten/klassieke-top-400/2025). The importer is repeatable with `uv run python scripts/import_npo_top400.py`; the source ranking is always retained.
 
+The Catalog view has a tracklist selector. The NPO Klassiek Top 400 (2025) is the only supported tracklist today; games use the selection active when they start and keep that source for restarts.
+
 The card workflow previews exact track links and renders standard QR codes for QRSong. The Streamlit app does not manage playlists or search for replacement recordings; its catalog and game views use the locally generated catalog.
 
 The playlist matcher intentionally rejects uncertain matches. This means the catalog may temporarily contain pending rows rather than wrong recordings. Date curation is completed separately in the checked-in source manifest below.
@@ -46,7 +48,7 @@ Normal Spotify URLs, embed URLs, and `spotify:playlist:` URIs are accepted. The 
 - `data/works.csv`: 400 ranked works with provenance, metadata, and short card facts
 - `data/year_curation.csv`: design-time source manifest that must eventually cover all 400 works
 - `app.py`: Streamlit launcher
-- `chrono_groove/catalog.py`: catalog loading, filtering, and QRSong handoff data
+- `chrono_groove/catalog.py`: supported tracklist registry, catalog loading, filtering, and QRSong handoff data
 - `chrono_groove/cards.py`: reusable card-face rendering, separate from the UI layout
 - `chrono_groove/game.py`: authoritative game state, placement validation, turn progression, and scoring
 - `chrono_groove/game_ui.py`: shared-screen game flow in Streamlit

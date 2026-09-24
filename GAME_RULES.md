@@ -13,7 +13,8 @@ Play a shared-screen timeline game built around music. Players listen to a track
 - Each seat starts with an empty timeline.
 - The target selector defaults to 8 cards, allows targets up to 15 cards, and remains available during the game.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
-- The game uses cards from the curated catalog that have a verified year and a Spotify track ID. A card's curated year is the value used to judge its position.
+- The game uses cards from the tracklist selected in Catalog when the game starts. The selected tracklist stays fixed for that game and its restarts, even if the Catalog selection later changes.
+- Cards must have a verified year and a Spotify track ID. A card's curated year is the value used to judge its position.
 
 ## Turn flow
 

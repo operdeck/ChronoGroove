@@ -8,7 +8,7 @@ import qrcode
 import streamlit as st
 
 from .cards import card_markup, spotify_track_url
-from .catalog import load_catalog
+from .catalog import DEFAULT_TRACKLIST_ID, load_catalog
 from .game import (
     MAX_SEATS,
     MAX_TARGET,
@@ -78,13 +78,15 @@ def _render_setup() -> None:
         target = st.select_slider("Cards to win", options=range(1, MAX_TARGET + 1), value=8, key="setup_target")
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
+        tracklist_id = st.session_state.get("selected_tracklist_id", DEFAULT_TRACKLIST_ID)
         try:
-            catalog = load_catalog().iter_rows(named=True)
+            catalog = load_catalog(tracklist_id).iter_rows(named=True)
             game = create_game(list(catalog), names, target)
         except ValueError as error:
             st.error(str(error))
             return
         st.session_state.game_state = game
+        st.session_state.game_tracklist_id = tracklist_id
         st.session_state.end_game_confirmation = False
         st.session_state.pop("live_target", None)
         st.rerun()
@@ -240,7 +242,11 @@ def _render_game_controls(game: GameState) -> None:
         st.warning("Restart this game? Collections will be cleared; seats and target will stay the same.")
         confirm, cancel = st.columns(2)
         if confirm.button("Confirm restart", type="primary"):
-            st.session_state.game_state = restart_game(game, list(load_catalog().iter_rows(named=True)))
+            tracklist_id = st.session_state.get("game_tracklist_id", DEFAULT_TRACKLIST_ID)
+            st.session_state.game_state = restart_game(
+                game,
+                list(load_catalog(tracklist_id).iter_rows(named=True)),
+            )
             st.session_state.pop("game_confirmation", None)
             st.session_state.pop("live_target", None)
             st.rerun()
@@ -265,6 +271,7 @@ def _render_game_controls(game: GameState) -> None:
         st.rerun()
     if new_game_column.button("New game", type="primary"):
         st.session_state.game_state = None
+        st.session_state.pop("game_tracklist_id", None)
         st.session_state.pop("game_confirmation", None)
         st.session_state.pop("live_target", None)
         st.session_state.pop("setup_target", None)

@@ -1,17 +1,35 @@
 """Catalog loading, filtering, and QRSong handoff data."""
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import polars as pl
 
 
 DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
+DEFAULT_TRACKLIST_ID = "npo_klassiek_top_400_2025"
 QRSong_COLUMNS = ["rank", "composer", "title", "year", "spotify_url", "spotify_track_id", "recording"]
 
 
-def load_catalog(data_path: Path = DATA_PATH) -> pl.DataFrame:
+@dataclass(frozen=True)
+class Tracklist:
+    label: str
+    path: Path
+
+
+TRACKLISTS = {
+    DEFAULT_TRACKLIST_ID: Tracklist("NPO Klassiek Top 400 (2025)", DATA_PATH),
+}
+
+
+def load_catalog(tracklist_id: str = DEFAULT_TRACKLIST_ID) -> pl.DataFrame:
     """Load works whose dates are ready to appear on cards."""
-    works = pl.read_csv(data_path)
+    try:
+        tracklist = TRACKLISTS[tracklist_id]
+    except KeyError as error:
+        raise ValueError(f"Unsupported tracklist: {tracklist_id}") from error
+
+    works = pl.read_csv(tracklist.path)
     return works.filter(pl.col("year_status") == "verified")
 
 

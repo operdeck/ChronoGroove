@@ -3,7 +3,9 @@ import re
 from urllib.parse import quote_plus
 
 import polars as pl
+import pytest
 
+from chrono_groove import catalog
 from chrono_groove.cards import card_markup
 from chrono_groove.catalog import filter_catalog, load_catalog
 from scripts.export_qrsong import verified_tracks
@@ -37,6 +39,31 @@ def test_catalog_filtering_keeps_matching_records_and_sort_order():
         for row in filtered.iter_rows(named=True)
     )
     assert filtered.get_column("title").to_list() == sorted(filtered.get_column("title").to_list())
+
+
+def test_tracklist_registry_includes_the_current_npo_list():
+    assert catalog.DEFAULT_TRACKLIST_ID in catalog.TRACKLISTS
+    assert catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].label == "NPO Klassiek Top 400 (2025)"
+
+
+def test_catalog_loader_uses_the_selected_tracklist(monkeypatch, tmp_path):
+    alternate_path = tmp_path / "alternate.csv"
+    pl.DataFrame(
+        {
+            "title": ["Verified work", "Pending work"],
+            "year_status": ["verified", "pending"],
+        }
+    ).write_csv(alternate_path)
+    monkeypatch.setitem(catalog.TRACKLISTS, "alternate", catalog.Tracklist("Alternate", alternate_path))
+
+    works = catalog.load_catalog("alternate")
+
+    assert works.get_column("title").to_list() == ["Verified work"]
+
+
+def test_catalog_loader_rejects_unknown_tracklists():
+    with pytest.raises(ValueError, match="Unsupported tracklist"):
+        catalog.load_catalog("missing")
 
 
 def test_card_markup_escapes_catalog_text_and_omits_missing_spotify_code():

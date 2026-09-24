@@ -6,7 +6,7 @@ import qrcode
 import streamlit as st
 
 from .cards import CARD_STYLES, card_markup, spotify_track_url
-from .catalog import filter_catalog, load_catalog, qrsong_handoff_csv
+from .catalog import DEFAULT_TRACKLIST_ID, TRACKLISTS, filter_catalog, load_catalog, qrsong_handoff_csv
 from .game_ui import render_game_view
 
 
@@ -32,15 +32,22 @@ def render_app() -> None:
         render_game_view()
         return
 
-    works = load_catalog()
-
-    st.markdown(
-        '<div class="hero"><div class="eyebrow">A classical timeline deck</div><h1>Chrono<br>Groove</h1><p>Browse a playlist-derived classical timeline and preview the QR links used on the cards.</p></div>',
-        unsafe_allow_html=True,
-    )
+    tracklist_ids = tuple(TRACKLISTS)
+    selected_tracklist_id = st.session_state.get("selected_tracklist_id", DEFAULT_TRACKLIST_ID)
+    if selected_tracklist_id not in TRACKLISTS:
+        selected_tracklist_id = DEFAULT_TRACKLIST_ID
 
     with st.sidebar:
         st.header("Browse the deck")
+        tracklist_id = st.selectbox(
+            "Tracklist",
+            tracklist_ids,
+            index=tracklist_ids.index(selected_tracklist_id),
+            format_func=lambda item: TRACKLISTS[item].label,
+            key="_tracklist_picker",
+        )
+        st.session_state["selected_tracklist_id"] = tracklist_id
+        works = load_catalog(tracklist_id)
         search = st.text_input("Search works or composers")
         periods = st.multiselect("Period", sorted(works.get_column("period").unique()))
         genres = st.multiselect("Genre", sorted(works.get_column("genre").unique()))
@@ -50,6 +57,11 @@ def render_app() -> None:
         st.caption("This catalog uses exact track links from its source playlist for QRSong-compatible cards.")
         direct_track_count = (works.get_column("spotify_track_id").fill_null("") != "").sum()
         st.metric("Verified playlist tracks", f"{direct_track_count} / {works.height}")
+
+    st.markdown(
+        '<div class="hero"><div class="eyebrow">A classical timeline deck</div><h1>Chrono<br>Groove</h1><p>Browse a playlist-derived classical timeline and preview the QR links used on the cards.</p></div>',
+        unsafe_allow_html=True,
+    )
 
     filtered = filter_catalog(works, search, periods, genres, linked_only, sort_order)
     st.caption(f"Showing {filtered.height} of {works.height} works")

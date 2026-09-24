@@ -5,7 +5,7 @@
 The product remains one Streamlit application launched by `app.py`. Streamlit composes the catalog and game views and owns the shared-screen session state.
 
 - `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, and exporting QRSong handoffs.
-- `chrono_groove/catalog.py` loads and filters app-facing catalog data and prepares the QRSong download.
+- `chrono_groove/catalog.py` registers supported tracklists, loads and filters the selected app-facing catalog, and prepares the QRSong download.
 - `chrono_groove/cards.py` renders reusable card faces independently of page layout.
 - `chrono_groove/ui.py` composes the Streamlit interface and delegates card and catalog work to their modules.
 - `chrono_groove/game_ui.py` composes the shared-screen game flow; `chrono_groove/timeline_placement.py` bridges the React drag component into Streamlit.
@@ -13,6 +13,8 @@ The product remains one Streamlit application launched by `app.py`. Streamlit co
 ## Game Boundaries
 
 `GAME_RULES.md` is the product behavior reference. Keep game state and rule decisions in Python modules under `chrono_groove/`; do not put scoring or winner decisions in the browser component.
+
+Tracklists registered in `catalog.py` must provide the common catalog row schema consumed by the browser and game. The Catalog view selects a registered tracklist; each game captures that selection when it starts and reuses it on restart, independent of later catalog browsing.
 
 The timeline is an isolated Streamlit custom component implemented in React:
 
