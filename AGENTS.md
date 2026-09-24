@@ -24,6 +24,8 @@
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 
 ## Change Conventions
+- This repository is local-only with no remote or PR workflow. Work directly on `master`; do not create branches or PRs unless explicitly requested or the repository workflow changes.
+- Commit frequently in small, focused units. Group only related code, tests, documentation, and generated artifacts for one coherent change; keep unrelated work in separate commits.
 
 - Resolve unclear gameplay behavior in `GAME_RULES.md` before encoding assumptions in code.
 - ALWAYS keep agent guidance and project documentation in sync with the code. When behavior, ownership, or workflows change, update the relevant `AGENTS.md`, `ARCHITECTURE.md`, `GAME_RULES.md`, `README.md`, and applicable `.github/instructions/` files in the same change. Remove stale planned or draft wording when behavior is implemented.
