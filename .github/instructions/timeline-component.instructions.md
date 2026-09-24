@@ -1,0 +1,11 @@
+---
+applyTo: "chrono_groove/timeline_component/**/*.{js,jsx,css,html}"
+---
+
+# Timeline Component Boundaries
+
+- Keep drag interaction in this component; keep game state, placement validation, scoring, and wins in Python.
+- Only the new card is draggable. Existing cards are fixed and insertion slots are the drop targets.
+- Send the chosen insertion index to Python with the Streamlit component API.
+- Rebuild the checked-in runtime bundle with `npm ci && npm run build` from this directory after frontend changes.
+- Verify drag/drop in the running app at desktop and mobile widths; do not treat compilation as interaction coverage.

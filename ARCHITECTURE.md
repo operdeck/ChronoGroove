@@ -1,0 +1,36 @@
+# Architecture
+
+## Current Application
+
+The product remains one Streamlit application launched by `app.py`. Streamlit composes the catalog and game views and owns the shared-screen session state.
+
+- `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, and exporting QRSong handoffs.
+- `chrono_groove/catalog.py` loads and filters app-facing catalog data and prepares the QRSong download.
+- `chrono_groove/cards.py` renders reusable card faces independently of page layout.
+- `chrono_groove/ui.py` composes the Streamlit interface and delegates card and catalog work to their modules.
+- `chrono_groove/game_ui.py` composes the shared-screen game flow; `chrono_groove/timeline_placement.py` bridges the React drag component into Streamlit.
+
+## Game Boundaries
+
+`GAME_RULES.md` is the product behavior reference. Keep game state and rule decisions in Python modules under `chrono_groove/`; do not put scoring or winner decisions in the browser component.
+
+The timeline is an isolated Streamlit custom component implemented in React:
+
+- `chrono_groove/timeline_component/src/` contains editable frontend source.
+- Only the newly drawn card is draggable. Existing timeline cards are fixed; insertion slots are drop targets.
+- The component returns the selected insertion index through Streamlit's component API. Python validates and commits that proposal on reveal.
+- `chrono_groove/timeline_component/build/` is the generated runtime bundle loaded by Python. Rebuild it after frontend source changes and keep it in sync with source.
+- `chrono_groove/timeline_component/package.json` and `package-lock.json` own frontend dependencies.
+
+This keeps drag interaction responsive without moving the rest of the app out of Streamlit. Revisit the framework choice only if the shared-screen requirements grow beyond what this embedded component can support.
+
+## Planned Game Flow
+
+`chrono_groove/game.py` owns seat setup, shuffled card selection, active turn, proposed insertion position, reveal result, target changes, restart, and end/win state. Streamlit stores one shared game's state in its session. `game_ui.py` displays the QR code, active and opponent timelines, and game actions, including restart confirmation. The React component receives only the active timeline and hidden-card presentation data needed to render placement, then reports the proposed position.
+
+## Validation
+
+- Python rule and UI tests: `uv run pytest`
+- Streamlit smoke test: `uv run streamlit run app.py` or the existing `AppTest` pattern in tests.
+- React component build: `cd chrono_groove/timeline_component && npm ci && npm run build`
+- Verify actual drag/drop in a browser; a successful bundle build alone does not validate the interaction.

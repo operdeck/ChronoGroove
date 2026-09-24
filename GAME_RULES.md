@@ -1,6 +1,6 @@
 # Online Game Rules (Draft)
 
-**Status:** Design in progress. This document describes intended behavior; no game implementation is specified here.
+**Status:** Current product rules. Game code should follow this document; unresolved behavior should be clarified before implementation.
 
 ## Goal
 
@@ -43,6 +43,7 @@ After reveal, show the card details already used in the catalog UI: year, compos
 - The target can be changed at any time during the game. The selector allows values up to 15 and must not allow a target equal to or below the highest current collection count; its minimum is one more than the current leader's score. This prevents a target change from making a seat an immediate winner.
 - In a one-seat game, the same rules form a solo challenge. Reaching the target is the only success condition; there is no turn or card limit. The turn-advance control should read **Next turn** instead of **Next team**.
 - An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the current collections. This also covers a player or team choosing to abandon the game.
+- A **Restart Game** button is available during play and after the game ends. After confirmation, it starts a fresh shuffled game with the same seats and current target, clears all collections and results, and randomly selects a new starting seat.
 
 ## Game states
 
@@ -65,4 +66,3 @@ There are no blocking rules questions from this design pass. Technical details s
 - Hosting, persistence, reconnection, and anti-cheat mechanisms.
 - Audio playback inside the game.
 - PDF or physical card export.
-- Game implementation and UI changes.

@@ -39,19 +39,34 @@ Normal Spotify URLs, embed URLs, and `spotify:playlist:` URIs are accepted. The 
 
 ## Project shape
 
+- `AGENTS.md`: repository-wide guidance for coding agents
+- `ARCHITECTURE.md`: module ownership and application boundaries
+- `GAME_RULES.md`: current online game behavior draft
 - `data/works.csv`: 400 ranked works with provenance, metadata, and short card facts
 - `data/year_curation.csv`: design-time source manifest that must eventually cover all 400 works
 - `app.py`: Streamlit launcher
 - `chrono_groove/catalog.py`: catalog loading, filtering, and QRSong handoff data
 - `chrono_groove/cards.py`: reusable card-face rendering, separate from the UI layout
-- `chrono_groove/ui.py`: Streamlit page composition and card interaction
+- `chrono_groove/game.py`: authoritative game state, placement validation, turn progression, and scoring
+- `chrono_groove/game_ui.py`: shared-screen game flow in Streamlit
+- `chrono_groove/timeline_placement.py`: Streamlit bridge for the interactive React timeline
+- `chrono_groove/timeline_component/`: React drag surface; only the new card moves, and Python validates the proposed position
+- `chrono_groove/ui.py`: Streamlit page composition
 - `scripts/import_npo_top400.py`: repeatable Dutch Top 400 importer
 - `scripts/playlist_sources.py` and `scripts/enrich_spotify_playlist.py`: playlist retrieval, grooming, and exact track-reference matching
 - `scripts/enrich_spotify_api.py`: automatically choose Spotify's top search result for remaining works
 - `scripts/export_qrsong.py`: export verified Spotify tracks for the QRSong handoff
 - `tests/`: data-quality checks
 
-Playlist grooming stays in the command-line scripts, card presentation is reusable outside the Streamlit layout, and the future game flow can be added as a separate UI module once its rules are defined.
+Playlist grooming stays in the command-line scripts. Python owns game rules and state; the React component handles only the drag interaction and reports a proposed position.
+
+Build the interactive timeline component after changing its React source:
+
+```bash
+cd chrono_groove/timeline_component
+npm ci
+npm run build
+```
 
 ### Date curation
 

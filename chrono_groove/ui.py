@@ -7,6 +7,7 @@ import streamlit as st
 
 from .cards import CARD_STYLES, card_markup, spotify_track_url
 from .catalog import filter_catalog, load_catalog, qrsong_handoff_csv
+from .game_ui import render_game_view
 
 
 APP_STYLES = """
@@ -26,6 +27,11 @@ p, label, .stMarkdown, .stCaption { font-family: 'DM Sans', sans-serif; }
 def render_app() -> None:
     st.set_page_config(page_title="Chrono Groove", page_icon="|", layout="wide")
     st.markdown(f"<style>{APP_STYLES}{CARD_STYLES}</style>", unsafe_allow_html=True)
+    view = st.radio("View", ["Catalog", "Game"], horizontal=True, label_visibility="collapsed")
+    if view == "Game":
+        render_game_view()
+        return
+
     works = load_catalog()
 
     st.markdown(
