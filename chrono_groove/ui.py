@@ -1,13 +1,11 @@
 """Streamlit composition for the catalog and card preview."""
 
-from io import BytesIO
-
-import qrcode
 import streamlit as st
 
 from .cards import CARD_STYLES, card_markup, spotify_track_url
 from .catalog import DEFAULT_TRACKLIST_ID, TRACKLISTS, filter_catalog, load_catalog, qrsong_handoff_csv
-from .game_ui import render_game_view
+from .game_ui import render_game_view, timeline_card_payload
+from .timeline_placement import timeline_placement
 
 
 APP_STYLES = """
@@ -81,21 +79,28 @@ def render_app() -> None:
 
 
 def render_work_card(row: dict) -> None:
-    recording = row.get("spotify_recording") or "Playlist recording"
     track_url = spotify_track_url(row)
     with st.container(border=False):
         st.markdown(card_markup(row), unsafe_allow_html=True)
         left, right = st.columns([1, 2])
         if track_url:
-            left.link_button("Direct Spotify track", track_url, use_container_width=True)
-        with right.expander("Card link preview"):
-            st.markdown(f"**{recording}**")
-            if track_url:
-                st.code(f"Direct track: {track_url}", language="text")
-                normal_qr = BytesIO()
-                qrcode.make(track_url).save(normal_qr, format="PNG")
-                st.image(normal_qr.getvalue(), caption="QRSong QR", width=180)
-            else:
-                st.warning("No direct playlist track is available for this work.")
-            st.caption("Scan this QR with QRSong to play the track while keeping the answer hidden.")
+            left.link_button("Spotify Track", track_url, use_container_width=True)
+        preview = right.expander(
+            "Card link preview",
+            key=f"catalog-preview-expander-{row['id']}",
+            on_change="rerun",
+        )
+        if preview.open:
+            with preview:
+                timeline_placement(
+                    [timeline_card_payload(row)],
+                    None,
+                    0,
+                    key=f"catalog-card-preview-{row['id']}",
+                    read_only=True,
+                )
+                if track_url:
+                    st.caption("Click the card to flip between its details and QRSong QR code.")
+                else:
+                    st.warning("No direct playlist track is available for this work.")
         st.divider()

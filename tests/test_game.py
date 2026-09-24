@@ -14,7 +14,7 @@ from chrono_groove.game import (
     restart_game,
     set_insertion_index,
 )
-from chrono_groove.game_ui import _qr_data_url, _qr_image_bytes, _timeline_card
+from chrono_groove.game_ui import _qr_data_url, _qr_image_bytes, timeline_card_payload
 
 
 def card(card_id: str, year: int, *, year_status: str = "verified") -> dict:
@@ -65,7 +65,7 @@ def test_game_qr_helpers_create_scan_code_only_for_linked_cards():
 
     assert qr_image.startswith(b"\x89PNG\r\n\x1a\n")
     assert _qr_data_url(linked_card).startswith("data:image/png;base64,")
-    assert _timeline_card(linked_card)["qr_code"].startswith("data:image/png;base64,")
+    assert timeline_card_payload(linked_card)["qr_code"].startswith("data:image/png;base64,")
     assert _qr_image_bytes({}) is None
     assert _qr_data_url({}) is None
 

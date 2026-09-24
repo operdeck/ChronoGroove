@@ -14,7 +14,7 @@ The catalog contains all 400 works from the Dutch NPO Klassiek Klassieke Top 400
 
 The Catalog view has a tracklist selector. The NPO Klassiek Top 400 (2025) is the only supported tracklist today; games use the selection active when they start and keep that source for restarts.
 
-The card workflow previews exact track links and renders standard QR codes for QRSong. During a game, click a revealed timeline card to flip it to its QR code; click again to return to the card details. The Streamlit app does not manage playlists or search for replacement recordings; its catalog and game views use the locally generated catalog.
+The Catalog's Card link preview reuses the game's revealed timeline card, including its click-to-flip QRSong QR side. The Spotify Track button opens the exact playlist recording. During a game, click a revealed timeline card to flip it to its QR code; click again to return to the card details. The Streamlit app does not manage playlists or search for replacement recordings; its catalog and game views use the locally generated catalog.
 
 The playlist matcher intentionally rejects uncertain matches. This means the catalog may temporarily contain pending rows rather than wrong recordings. Date curation is completed separately in the checked-in source manifest below.
 

@@ -109,7 +109,7 @@ def _render_active_turn(game: GameState) -> None:
     qr_data_url = _qr_data_url(game.active_card)
 
     timeline_cards = [
-        {**_timeline_card(card), "id": f"{game.turn_number}-{card['id']}"}
+        {**timeline_card_payload(card), "id": f"{game.turn_number}-{card['id']}"}
         for card in seat.cards
     ]
     proposed_index = timeline_placement(
@@ -185,7 +185,7 @@ def _render_read_only_timeline(cards: list[dict], *, key: str) -> None:
     if not cards:
         return
     timeline_placement(
-        [_timeline_card(card) for card in cards],
+        [timeline_card_payload(card) for card in cards],
         None,
         0,
         key=f"read-only-{key}",
@@ -193,7 +193,7 @@ def _render_read_only_timeline(cards: list[dict], *, key: str) -> None:
     )
 
 
-def _timeline_card(card: dict) -> dict:
+def timeline_card_payload(card: dict) -> dict:
     return {
         "id": str(card["id"]),
         "year": card["year"],
