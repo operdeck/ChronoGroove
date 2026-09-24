@@ -3,11 +3,7 @@
 **Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen music game: scan a track, listen, place its hidden card in time, and reveal the year.
 
 <p align="center">
-  <img src="docs/images/chrono-groove-game.png" alt="A Chrono Groove game turn with a revealed Don Giovanni card on the timeline" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/images/chrono-groove-card.png" alt="Close-up of a revealed Chrono Groove card showing its year, composer, and recording details" width="280">
+  <img src="docs/images/chrono-groove-game.png" alt="Six revealed classical tracks in chronological order, with a seventh unrevealed card showing its question mark and QR code" width="100%">
 </p>
 
 ## Play locally
