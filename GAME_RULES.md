@@ -28,6 +28,8 @@ After each reveal in a multiplayer game, **Same team plays again** keeps the act
 
 The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' collections remain visible in compact summaries. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
+Click any revealed card on a visible timeline to flip it to its QR code. Click it again to return to the card details. This is a display-only action and does not change the card's place or game state. A wrongly placed revealed card can also be flipped to scan its QR code during that reveal.
+
 After reveal, show the card details already used in the catalog UI: year, composer, title, period, genre, fun note, and recording information where available. The year should be the most visually prominent detail.
 
 ## Placement and scoring

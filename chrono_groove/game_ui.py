@@ -7,7 +7,7 @@ from io import BytesIO
 import qrcode
 import streamlit as st
 
-from .cards import card_markup, spotify_track_url
+from .cards import spotify_track_url
 from .catalog import DEFAULT_TRACKLIST_ID, load_catalog
 from .game import (
     MAX_SEATS,
@@ -35,12 +35,6 @@ GAME_STYLES = """
 .opponent-card-composer { overflow: hidden; color: #66716b; font-size: .68rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .result-wrong { padding: .8rem 1rem; color: #7b3024; background: #f5dfd9; border-left: 4px solid #b34a37; }
 .result-correct { padding: .8rem 1rem; color: #29492f; background: #e4eadf; border-left: 4px solid #567958; }
-.static-timeline { display: flex; gap: .65rem; overflow-x: auto; padding: .5rem .1rem 1rem; }
-.static-timeline .work-card { flex: 0 0 196px; min-height: 244px; padding: 14px; }
-.static-timeline .work-year { font-size: 2.4rem; }
-.static-timeline .work-card h3 { font-size: 1.05rem; }
-.static-timeline .work-fact { font-size: .72rem; }
-.static-timeline .work-recording { font-size: .7rem; }
 """
 
 
@@ -112,21 +106,10 @@ def _render_active_turn(game: GameState) -> None:
     st.markdown(f'<h2 class="game-heading">{escape(seat.name)}\'s turn</h2>', unsafe_allow_html=True)
     st.caption(f"Collection: {len(seat.cards)} / {game.target}")
 
-    track_url = spotify_track_url(game.active_card)
-    qr_data_url = None
-    if track_url:
-        qr_image = BytesIO()
-        qrcode.make(track_url).save(qr_image, format="PNG")
-        qr_data_url = f"data:image/png;base64,{b64encode(qr_image.getvalue()).decode('ascii')}"
+    qr_data_url = _qr_data_url(game.active_card)
 
     timeline_cards = [
-        {
-            "id": f"{game.turn_number}-{card['id']}",
-            "year": card["year"],
-            "title": card["title"],
-            "composer": card["composer"],
-            "year_note": card["year_note"],
-        }
+        {**_timeline_card(card), "id": f"{game.turn_number}-{card['id']}"}
         for card in seat.cards
     ]
     proposed_index = timeline_placement(
@@ -158,9 +141,10 @@ def _render_revealed_turn(game: GameState) -> None:
             '<div class="result-wrong">Not quite. The card is revealed but was not added to the collection.</div>',
             unsafe_allow_html=True,
         )
-        st.markdown(card_markup(game.active_card), unsafe_allow_html=True)
+        st.markdown('<h3 class="game-heading">Revealed card</h3>', unsafe_allow_html=True)
+        _render_read_only_timeline([game.active_card], key=f"wrong-card-{game.turn_number}")
 
-    _render_full_timeline(seat.name, seat.cards)
+    _render_full_timeline(seat.name, seat.cards, key=f"revealed-seat-{game.active_seat_index}")
     _render_other_seats(game)
     if len(game.seats) == 1:
         if st.button("Next turn", type="primary"):
@@ -189,19 +173,61 @@ def _render_ended_game(game: GameState) -> None:
     _render_all_timelines(game)
 
 
-def _render_full_timeline(name: str, cards: list[dict]) -> None:
-    card_faces = "".join(card_markup(card) for card in cards)
+def _render_full_timeline(name: str, cards: list[dict], *, key: str) -> None:
     st.markdown(
-        f'<h3 class="game-heading">{escape(name)}\'s timeline</h3><div class="static-timeline">{card_faces}</div>',
+        f'<h3 class="game-heading">{escape(name)}\'s timeline</h3>',
         unsafe_allow_html=True,
+    )
+    _render_read_only_timeline(cards, key=key)
+
+
+def _render_read_only_timeline(cards: list[dict], *, key: str) -> None:
+    if not cards:
+        return
+    timeline_placement(
+        [_timeline_card(card) for card in cards],
+        None,
+        0,
+        key=f"read-only-{key}",
+        read_only=True,
     )
 
 
+def _timeline_card(card: dict) -> dict:
+    return {
+        "id": str(card["id"]),
+        "year": card["year"],
+        "title": card["title"],
+        "composer": card["composer"],
+        "year_note": card["year_note"],
+        "period": card.get("period", ""),
+        "genre": card.get("genre", ""),
+        "recording": card.get("spotify_recording", ""),
+        "qr_code": _qr_data_url(card),
+    }
+
+
+def _qr_image_bytes(card: dict) -> bytes | None:
+    track_url = spotify_track_url(card)
+    if not track_url:
+        return None
+    qr_image = BytesIO()
+    qrcode.make(track_url).save(qr_image, format="PNG")
+    return qr_image.getvalue()
+
+
+def _qr_data_url(card: dict) -> str | None:
+    qr_image = _qr_image_bytes(card)
+    if qr_image is None:
+        return None
+    return f"data:image/png;base64,{b64encode(qr_image).decode('ascii')}"
+
+
 def _render_all_timelines(game: GameState) -> None:
-    for seat in game.seats:
+    for index, seat in enumerate(game.seats):
         card_label = "card" if len(seat.cards) == 1 else "cards"
         st.markdown(f"### {seat.name}: {len(seat.cards)} {card_label}")
-        _render_full_timeline(seat.name, seat.cards)
+        _render_full_timeline(seat.name, seat.cards, key=f"final-seat-{index}")
 
 
 def _render_other_seats(game: GameState) -> None:

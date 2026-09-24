@@ -12,7 +12,7 @@
 - `chrono_groove/catalog.py` owns app-facing catalog loading, filtering, and export preparation.
 - `chrono_groove/cards.py` owns reusable card-face rendering; `chrono_groove/ui.py` owns Streamlit page composition.
 - Game rules and state belong in Python under `chrono_groove/`. Python is authoritative for turn progression, placement validation, scoring, and wins.
-- `chrono_groove/timeline_component/` owns only the interactive drag surface. It may return a proposed insertion index to Python; it must not decide whether a move is correct.
+- `chrono_groove/timeline_component/` owns the interactive timeline surface, including local flips between revealed card details and QR codes. It may return a proposed insertion index to Python; it must not decide whether a move is correct.
 - Keep the built timeline component in `chrono_groove/timeline_component/build/` so the Streamlit app can run without Node.js.
 
 ## Build and Test

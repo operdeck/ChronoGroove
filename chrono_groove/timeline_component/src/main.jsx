@@ -15,19 +15,54 @@ import { Streamlit, withStreamlitConnection } from "streamlit-component-lib";
 import "./style.css";
 
 function TimelineCard({ card, isNew = false, active = false, qrCode }) {
-  const cardContents = (
-    <>
-      <div className="timeline-card-year">{isNew ? "?" : card.year}</div>
-      {isNew && qrCode && <img className="new-card-qr" src={qrCode} alt="QR code for the new track" />}
-      <div className="timeline-card-title">{isNew ? "New track" : card.title}</div>
-      {!isNew && <div className="timeline-card-composer">{card.composer}</div>}
-      {!isNew && <div className="timeline-card-note">{card.year_note}</div>}
-    </>
-  );
+  const [isFlipped, setIsFlipped] = useState(false);
 
   if (!isNew) {
-    return <article className="timeline-card">{cardContents}</article>;
+    const flipCard = () => {
+      if (card.qr_code) setIsFlipped((flipped) => !flipped);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flipCard();
+      }
+    };
+
+    return (
+      <article
+        className={`timeline-card revealed-card${isFlipped ? " flipped" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-label={isFlipped ? `Show details for ${card.title}` : `Show QR code for ${card.title}`}
+        aria-pressed={isFlipped}
+        onClick={flipCard}
+        onKeyDown={handleKeyDown}
+      >
+        <div className="timeline-card-inner">
+          <div className="timeline-card-face">
+            <div className="timeline-card-meta">{card.period}{card.genre ? ` · ${card.genre}` : ""}</div>
+            <div className="timeline-card-year">{card.year}</div>
+            <div className="timeline-card-title">{card.title}</div>
+            <div className="timeline-card-composer">{card.composer}</div>
+            <div className="timeline-card-note">{card.year_note}</div>
+            {card.recording && <div className="timeline-card-recording">Listen to: {card.recording}</div>}
+          </div>
+          <div className="timeline-card-qr-face">
+            {card.qr_code && <img className="timeline-card-qr" src={card.qr_code} alt={`QR code for ${card.title}`} />}
+            <div className="timeline-card-qr-label">{card.title}</div>
+          </div>
+        </div>
+      </article>
+    );
   }
+
+  const cardContents = (
+    <>
+      <div className="timeline-card-year">?</div>
+      {qrCode && <img className="new-card-qr" src={qrCode} alt="QR code for the new track" />}
+      <div className="timeline-card-title">New track</div>
+    </>
+  );
 
   return <DraggableCard active={active}>{cardContents}</DraggableCard>;
 }
@@ -77,6 +112,7 @@ function InsertionSlot({ index, selected }) {
 
 function TimelinePlacement({ args }) {
   const cards = args.cards || [];
+  const isReadOnly = Boolean(args.read_only);
   const selectedIndex = Math.min(Math.max(args.selected_index || 0, 0), cards.length);
   const [localIndex, setLocalIndex] = useState(selectedIndex);
   const sensors = useSensors(
@@ -95,7 +131,7 @@ function TimelinePlacement({ args }) {
       const heightBasedCardWidth = Math.max(128, Math.floor(window.parent.innerHeight * 0.36));
       const cardWidth = Math.min(widthBasedCardWidth, heightBasedCardWidth);
       document.documentElement.style.setProperty("--timeline-card-width", `${cardWidth}px`);
-      Streamlit.setFrameHeight(Math.ceil(cardWidth * 1.4) + 78);
+      Streamlit.setFrameHeight(Math.ceil(cardWidth * 1.4) + (isReadOnly ? 30 : 78));
     }
 
     window.addEventListener("resize", updateFrameHeight);
@@ -105,7 +141,7 @@ function TimelinePlacement({ args }) {
       window.removeEventListener("resize", updateFrameHeight);
       window.parent.removeEventListener("resize", updateFrameHeight);
     };
-  }, [cards.length]);
+  }, [cards.length, isReadOnly]);
 
   function handleDragEnd(event) {
     const overId = String(event.over?.id || "");
@@ -121,15 +157,15 @@ function TimelinePlacement({ args }) {
       <div className="timeline-shell">
         <div className="timeline-scroll">
           <div className="timeline-row">
-            <InsertionSlot index={0} selected={localIndex === 0} />
+            {!isReadOnly && <InsertionSlot index={0} selected={localIndex === 0} />}
             {cards.map((card, index) => (
               <React.Fragment key={card.id}>
-                {index === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
+                {!isReadOnly && index === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
                 <TimelineCard card={card} />
-                <InsertionSlot index={index + 1} selected={localIndex === index + 1} />
+                {!isReadOnly && <InsertionSlot index={index + 1} selected={localIndex === index + 1} />}
               </React.Fragment>
             ))}
-            {cards.length === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
+            {!isReadOnly && cards.length === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
           </div>
         </div>
       </div>

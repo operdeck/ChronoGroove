@@ -14,17 +14,19 @@ _timeline_component = components.declare_component(
 
 def timeline_placement(
     cards: list[dict],
-    new_card: dict,
+    new_card: dict | None,
     selected_index: int,
     key: str,
     qr_code: str | None = None,
+    read_only: bool = False,
 ) -> int | None:
-    """Render a fixed timeline and return the selected drop position."""
+    """Render a timeline and return a proposed insertion position when editable."""
     return _timeline_component(
         cards=cards,
         new_card=new_card,
         selected_index=selected_index,
         qr_code=qr_code,
+        read_only=read_only,
         default=selected_index,
         key=key,
     )

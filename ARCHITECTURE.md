@@ -21,6 +21,7 @@ The timeline is an isolated Streamlit custom component implemented in React:
 - `chrono_groove/timeline_component/src/` contains editable frontend source.
 - Only the newly drawn card is draggable. Existing timeline cards are fixed; insertion slots are drop targets.
 - The component returns the selected insertion index through Streamlit's component API. Python validates and commits that proposal on reveal.
+- Clicking a revealed card flips it locally between its details and QR code; this presentation state does not alter game state.
 - `chrono_groove/timeline_component/build/` is the generated runtime bundle loaded by Python. Rebuild it after frontend source changes and keep it in sync with source.
 - `chrono_groove/timeline_component/package.json` and `package-lock.json` own frontend dependencies.
 
@@ -28,7 +29,7 @@ This keeps drag interaction responsive without moving the rest of the app out of
 
 ## Implemented Game Flow
 
-`chrono_groove/game.py` owns seat setup, selection and shuffling of verified playable cards, active turn, proposed insertion position, reveal result, target changes, restart, deck exhaustion, and end/win state. `advance_turn` can either rotate to the next seat or retain the current seat for a player-declared composer bonus turn. Streamlit stores one shared game's state in its session. `game_ui.py` displays the QR code, active timeline, opponent summaries, and game actions, including both turn-advance choices after multiplayer reveals. The React component receives the active timeline and hidden-card presentation data needed to render placement, then reports the proposed position.
+`chrono_groove/game.py` owns seat setup, selection and shuffling of verified playable cards, active turn, proposed insertion position, reveal result, target changes, restart, deck exhaustion, and end/win state. `advance_turn` can either rotate to the next seat or retain the current seat for a player-declared composer bonus turn. Streamlit stores one shared game's state in its session. `game_ui.py` displays the active card QR, flippable revealed timelines, opponent summaries, and game actions, including both turn-advance choices after multiplayer reveals. The React component locally flips a revealed card to its QR code and returns to the card details on the next click; Python remains authoritative for game state and placement.
 
 ## Validation
 

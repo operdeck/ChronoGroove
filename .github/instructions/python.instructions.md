@@ -5,7 +5,7 @@ applyTo: "**/*.py"
 # Python Boundaries
 - ALWAYS update relevant project documentation and agent instructions in the same change when code changes documented behavior, ownership, or workflows.
 
-- Keep game rules and state transitions in Python; the React component only proposes a timeline insertion index.
+- Keep game rules and state transitions in Python; the React component may handle drag interaction and local revealed-card flips, but only proposes insertion positions to Python.
 - Keep playlist ingestion and matching in `scripts/`; app-facing catalog operations belong in `chrono_groove/`.
 - Read `GAME_RULES.md` before changing game behavior and add focused tests for rule changes.
 - Use `uv` for dependency management and run `uv run pytest` for Python changes.
