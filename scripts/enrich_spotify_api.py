@@ -16,7 +16,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).parents[1]
 SPOTIFY_CREDENTIALS_PATH = ROOT / ".spotify_credentials.json"
-DATA_PATH = ROOT / "data" / "works.csv"
+TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
+DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 SEARCH_URL = "https://api.spotify.com/v1/search"
 

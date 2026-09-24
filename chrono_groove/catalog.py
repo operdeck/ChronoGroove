@@ -6,8 +6,8 @@ from pathlib import Path
 import polars as pl
 
 
-DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
 DEFAULT_TRACKLIST_ID = "npo_klassiek_top_400_2025"
+DATA_PATH = Path(__file__).parents[1] / "data" / DEFAULT_TRACKLIST_ID / "works.csv"
 QRSong_COLUMNS = ["rank", "composer", "title", "year", "spotify_url", "spotify_track_id", "recording"]
 
 

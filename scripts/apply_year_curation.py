@@ -5,8 +5,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[1]
-DATA_PATH = ROOT / "data" / "works.csv"
-CURATION_PATH = ROOT / "data" / "year_curation.csv"
+TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
+DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
+CURATION_PATH = TRACKLIST_DATA_DIR / "year_curation.csv"
 REQUIRED_FIELDS = ("id", "year", "year_basis", "source_url", "source_note")
 VALID_BASES = {"composition", "premiere"}
 

@@ -15,7 +15,8 @@ else:
 
 
 ROOT = Path(__file__).parents[1]
-DATA_PATH = ROOT / "data" / "works.csv"
+TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
+DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
 PLAYLIST_URL = "https://open.spotify.com/playlist/2xHnuckkKSSAskJ01Oh5sx"
 SPOTIFY_SOURCE = SpotifyPlaylistSource()
 

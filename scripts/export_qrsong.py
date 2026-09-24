@@ -5,7 +5,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[1]
-DATA_PATH = ROOT / "data" / "works.csv"
+TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
+DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
 DEFAULT_OUTPUT = ROOT / "exports" / "qrsong_tracks.csv"
 
 

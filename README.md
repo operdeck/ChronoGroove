@@ -45,8 +45,8 @@ Normal Spotify URLs, embed URLs, and `spotify:playlist:` URIs are accepted. The 
 - `AGENTS.md`: repository-wide guidance for coding agents
 - `ARCHITECTURE.md`: module ownership and application boundaries
 - `GAME_RULES.md`: current online game behavior
-- `data/works.csv`: 400 ranked works with provenance, metadata, and short card facts
-- `data/year_curation.csv`: design-time source manifest that must eventually cover all 400 works
+- `data/npo_klassiek_top_400_2025/works.csv`: 400 ranked works with provenance, metadata, and short card facts
+- `data/npo_klassiek_top_400_2025/year_curation.csv`: design-time source manifest that must eventually cover all 400 works
 - `app.py`: Streamlit launcher
 - `chrono_groove/catalog.py`: supported tracklist registry, catalog loading, filtering, and QRSong handoff data
 - `chrono_groove/cards.py`: reusable card-face rendering, separate from the UI layout
@@ -73,7 +73,7 @@ npm run build
 
 ### Date curation
 
-Card dates are curated during design and checked into `data/year_curation.csv`; they are not inferred at runtime. The playlist has 400 works, and all 400 must be curated before the catalog is complete. Each entry must identify a catalog ID, a single final composition or premiere year, an HTTPS source URL, and a short note explaining why the source applies to that work. A note may preserve a broader composition range, but the card prominently displays only the final year stored in the `year` field. Apply the reviewed entries with:
+Card dates are curated during design and checked into `data/npo_klassiek_top_400_2025/year_curation.csv`; they are not inferred at runtime. The playlist has 400 works, and all 400 must be curated before the catalog is complete. Each entry must identify a catalog ID, a single final composition or premiere year, an HTTPS source URL, and a short note explaining why the source applies to that work. A note may preserve a broader composition range, but the card prominently displays only the final year stored in the `year` field. Apply the reviewed entries with:
 
 ```bash
 uv run python scripts/apply_year_curation.py

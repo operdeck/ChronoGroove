@@ -22,7 +22,7 @@ from scripts.enrich_spotify_playlist import (
 from scripts.apply_year_curation import curated_years
 from scripts.playlist_sources import SpotifyPlaylistSource, source_for_playlist
 
-DATA_PATH = Path(__file__).parents[1] / "data" / "works.csv"
+DATA_PATH = catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].path
 
 
 def test_catalog_filtering_keeps_matching_records_and_sort_order():
@@ -44,6 +44,7 @@ def test_catalog_filtering_keeps_matching_records_and_sort_order():
 def test_tracklist_registry_includes_the_current_npo_list():
     assert catalog.DEFAULT_TRACKLIST_ID in catalog.TRACKLISTS
     assert catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].label == "NPO Klassiek Top 400 (2025)"
+    assert catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].path == DATA_PATH
 
 
 def test_catalog_loader_uses_the_selected_tracklist(monkeypatch, tmp_path):

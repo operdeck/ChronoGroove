@@ -8,7 +8,8 @@ from urllib.request import urlopen
 
 
 ROOT = Path(__file__).parents[1]
-DATA_PATH = ROOT / "data" / "works.csv"
+TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
+DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
 SOURCE_URL = "https://www.hitnoteringen.nl/hitlijsten/klassieke-top-400/2025"
 
 COMPOSER_PERIOD = {

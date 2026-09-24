@@ -10,8 +10,9 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).parents[1]
-DATA_PATH = ROOT / "data" / "works.csv"
-CACHE_PATH = ROOT / "data" / "wikidata_year_cache.json"
+TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
+DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
+CACHE_PATH = TRACKLIST_DATA_DIR / "wikidata_year_cache.json"
 API_URL = "https://www.wikidata.org/w/api.php"
 WIKIPEDIA_API_URL = "https://en.wikipedia.org/w/api.php"
 
@@ -160,6 +161,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     raise SystemExit(
-        "Automatic Wikidata lookup is disabled. Curate source-backed dates in data/year_curation.csv "
+        "Automatic Wikidata lookup is disabled. Curate source-backed dates in "
+        "data/npo_klassiek_top_400_2025/year_curation.csv "
         "and run scripts/apply_year_curation.py instead."
     )
