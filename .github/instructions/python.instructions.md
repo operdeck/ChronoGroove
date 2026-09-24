@@ -3,6 +3,7 @@ applyTo: "**/*.py"
 ---
 
 # Python Boundaries
+- ALWAYS update relevant project documentation and agent instructions in the same change when code changes documented behavior, ownership, or workflows.
 
 - Keep game rules and state transitions in Python; the React component only proposes a timeline insertion index.
 - Keep playlist ingestion and matching in `scripts/`; app-facing catalog operations belong in `chrono_groove/`.

@@ -3,6 +3,7 @@ applyTo: "chrono_groove/timeline_component/**/*.{js,jsx,css,html}"
 ---
 
 # Timeline Component Boundaries
+- ALWAYS update relevant project documentation and agent instructions in the same change when frontend changes alter documented behavior, ownership, or workflows.
 
 - Keep drag interaction in this component; keep game state, placement validation, scoring, and wins in Python.
 - Only the new card is draggable. Existing cards are fixed and insertion slots are the drop targets.

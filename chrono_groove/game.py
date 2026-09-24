@@ -125,7 +125,7 @@ def change_target(game: GameState, target: int) -> None:
     game.target = target
 
 
-def advance_turn(game: GameState) -> None:
+def advance_turn(game: GameState, *, same_seat: bool = False) -> None:
     if game.phase != "revealed":
         raise ValueError("The current card must be revealed before advancing")
     if not game.draw_pile:
@@ -133,7 +133,8 @@ def advance_turn(game: GameState) -> None:
         game.end_reason = "deck_exhausted"
         return
 
-    game.active_seat_index = (game.active_seat_index + 1) % len(game.seats)
+    if not same_seat:
+        game.active_seat_index = (game.active_seat_index + 1) % len(game.seats)
     game.active_card = game.draw_pile.pop()
     game.insertion_index = 0
     game.last_correct = None

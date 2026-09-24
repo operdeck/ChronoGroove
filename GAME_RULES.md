@@ -1,19 +1,19 @@
-# Online Game Rules (Draft)
+# Online Game Rules
 
 **Status:** Current product rules. Game code should follow this document; unresolved behavior should be clarified before implementation.
 
 ## Goal
 
-Build a browser-based timeline game built around music. Players listen to a track from its QR code, then place its hidden card in the correct chronological position in their collection.
+Play a shared-screen timeline game built around music. Players listen to a track from its QR code, then place its hidden card in the correct chronological position in their collection.
 
 ## Players and setup
 
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
-- Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' timelines remain visible at a smaller size.
+- Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in compact summaries.
 - Each seat starts with an empty timeline.
 - The target selector defaults to 8 cards, allows targets up to 15 cards, and remains available during the game.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
-- The game uses cards from the curated catalog. A card's curated year is the value used to judge its position.
+- The game uses cards from the curated catalog that have a verified year and a Spotify track ID. A card's curated year is the value used to judge its position.
 
 ## Turn flow
 
@@ -22,9 +22,10 @@ Build a browser-based timeline game built around music. Players listen to a trac
 3. The active seat selects **Reveal card**. The card's year and details appear, and the game checks the placement.
 4. If the placement is correct, the card is added to the seat's timeline in chronological order.
 5. If the placement is wrong, the revealed card is clearly marked as incorrect (for example, crossed out) and is not added. The existing timeline is unchanged.
-6. Unless the game has ended, **Next team** advances to the next seat and shows that seat's timeline in chronological order before its turn begins.
+6. Unless the game has ended, **Next team** advances to the next seat and shows that seat's timeline in chronological order before its turn begins. If no cards remain to draw, advancing ends the game without declaring a winner.
+After each reveal in a multiplayer game, **Same team plays again** keeps the active seat for the next card. The team may choose this when it has correctly named the composer. The app does not check the guess; players agree whether naming the piece is also required. Otherwise, choose **Next team**. In a one-seat game, **Next turn** already keeps the sole seat active.
 
-The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' timelines remain on screen but smaller. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
+The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' collections remain visible in compact summaries. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
 After reveal, show the card details already used in the catalog UI: year, composer, title, period, genre, fun note, and recording information where available. The year should be the most visually prominent detail.
 
@@ -34,7 +35,7 @@ After reveal, show the card details already used in the catalog UI: year, compos
 - The first card is always correctly placed because the timeline is empty.
 - Equal years are allowed. A card can be placed before or after another card with the same year.
 - A correct card increases that seat's collection by one. An incorrect card does not change its collection.
-- There are no steals, swaps, or penalties in this draft.
+- There are no steals, swaps, or penalties.
 
 ## Winning
 
@@ -50,17 +51,17 @@ After reveal, show the card details already used in the catalog UI: year, compos
 The interface should make the current state and available action clear:
 
 1. **Setup:** choose 1 to 5 seats; the target selector starts at 8 cards and has a maximum of 15.
-2. **Ready:** show the active seat and its prominent timeline, with the other timelines smaller; offer the new card's QR code to scan with a separate phone.
+2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in compact summaries; offer the new card's QR code to scan with a separate phone.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
 5. **Complete:** show the winning seat and final timelines.
-6. **Ended:** show the current timelines when the game is stopped with **End Game**, without naming a winner.
+6. **Ended:** show the current timelines when players choose **End Game** or the draw pile is exhausted, without naming a winner.
 
 ## Open design questions
 
-There are no blocking rules questions from this design pass. Technical details such as persistence, reconnection, and room management remain out of scope.
+There are no blocking rules questions. Technical details such as persistence, reconnection, and room management remain out of scope.
 
-## Explicitly out of scope for this design draft
+## Explicitly out of scope for the current implementation
 
 - Account management, invitations, and room codes.
 - Hosting, persistence, reconnection, and anti-cheat mechanisms.

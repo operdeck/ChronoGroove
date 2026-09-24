@@ -1,8 +1,9 @@
 # Chrono Groove
 
-A small Python project for curating classical-music timeline cards inspired by music guessing games.
+A Streamlit app for browsing classical-music timeline cards and playing a shared-screen timeline game inspired by music guessing games.
 
-## Run the catalog
+## Run the app
+Use the view selector to switch between **Catalog** and **Game**; Game supports 1 to 5 seats.
 
 ```bash
 uv sync
@@ -11,7 +12,7 @@ uv run streamlit run app.py
 
 The catalog contains all 400 works from the Dutch NPO Klassiek Klassieke Top 400 2025, as published by [NPO Klassiek](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst) and reproduced as a complete table by [Hitnoteringen](https://www.hitnoteringen.nl/hitlijsten/klassieke-top-400/2025). The importer is repeatable with `uv run python scripts/import_npo_top400.py`; the source ranking is always retained.
 
-The card workflow previews exact track links and renders standard QR codes for QRSong. The Streamlit app does not manage playlists or search for replacement recordings; it only displays the locally generated catalog.
+The card workflow previews exact track links and renders standard QR codes for QRSong. The Streamlit app does not manage playlists or search for replacement recordings; its catalog and game views use the locally generated catalog.
 
 The playlist matcher intentionally rejects uncertain matches. This means the catalog may temporarily contain pending rows rather than wrong recordings. Date curation is completed separately in the checked-in source manifest below.
 
@@ -41,7 +42,7 @@ Normal Spotify URLs, embed URLs, and `spotify:playlist:` URIs are accepted. The 
 
 - `AGENTS.md`: repository-wide guidance for coding agents
 - `ARCHITECTURE.md`: module ownership and application boundaries
-- `GAME_RULES.md`: current online game behavior draft
+- `GAME_RULES.md`: current online game behavior
 - `data/works.csv`: 400 ranked works with provenance, metadata, and short card facts
 - `data/year_curation.csv`: design-time source manifest that must eventually cover all 400 works
 - `app.py`: Streamlit launcher
@@ -56,7 +57,7 @@ Normal Spotify URLs, embed URLs, and `spotify:playlist:` URIs are accepted. The 
 - `scripts/playlist_sources.py` and `scripts/enrich_spotify_playlist.py`: playlist retrieval, grooming, and exact track-reference matching
 - `scripts/enrich_spotify_api.py`: automatically choose Spotify's top search result for remaining works
 - `scripts/export_qrsong.py`: export verified Spotify tracks for the QRSong handoff
-- `tests/`: data-quality checks
+- `tests/`: catalog data-quality and game-state/rule tests
 
 Playlist grooming stays in the command-line scripts. Python owns game rules and state; the React component handles only the drag interaction and reports a proposed position.
 

@@ -112,6 +112,19 @@ def test_end_game_has_no_winner_and_cannot_be_ended_twice():
         end_game(game)
 
 
+def test_same_team_replay_keeps_seat_and_draws_next_card():
+    game = game_with([GameSeat("A"), GameSeat("B")])
+    game.phase = "revealed"
+    game.last_correct = False
+
+    advance_turn(game, same_seat=True)
+
+    assert game.active_seat.name == "A"
+    assert game.active_card["id"] == "next"
+    assert game.turn_number == 2
+    assert game.phase == "playing"
+
+
 def test_restart_keeps_seats_and_target_but_resets_game_progress():
     seats = [GameSeat("A", [card("owned", 1700)]), GameSeat("B", [card("also-owned", 1800)])]
     game = game_with(seats, target=5)

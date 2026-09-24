@@ -25,6 +25,8 @@
 
 ## Change Conventions
 
+- Resolve unclear gameplay behavior in `GAME_RULES.md` before encoding assumptions in code.
+- ALWAYS keep agent guidance and project documentation in sync with the code. When behavior, ownership, or workflows change, update the relevant `AGENTS.md`, `ARCHITECTURE.md`, `GAME_RULES.md`, `README.md`, and applicable `.github/instructions/` files in the same change. Remove stale planned or draft wording when behavior is implemented.
 - Add focused tests for game rules and state transitions; keep browser-specific drag behavior in the component.
 - Update `ARCHITECTURE.md` when ownership or module boundaries change.
 - Keep dependency changes in the matching manifest and lockfile: `pyproject.toml`/`uv.lock` for Python and the component's `package.json`/`package-lock.json` for JavaScript.

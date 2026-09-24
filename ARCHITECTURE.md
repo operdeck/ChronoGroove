@@ -24,9 +24,9 @@ The timeline is an isolated Streamlit custom component implemented in React:
 
 This keeps drag interaction responsive without moving the rest of the app out of Streamlit. Revisit the framework choice only if the shared-screen requirements grow beyond what this embedded component can support.
 
-## Planned Game Flow
+## Implemented Game Flow
 
-`chrono_groove/game.py` owns seat setup, shuffled card selection, active turn, proposed insertion position, reveal result, target changes, restart, and end/win state. Streamlit stores one shared game's state in its session. `game_ui.py` displays the QR code, active and opponent timelines, and game actions, including restart confirmation. The React component receives only the active timeline and hidden-card presentation data needed to render placement, then reports the proposed position.
+`chrono_groove/game.py` owns seat setup, selection and shuffling of verified playable cards, active turn, proposed insertion position, reveal result, target changes, restart, deck exhaustion, and end/win state. `advance_turn` can either rotate to the next seat or retain the current seat for a player-declared composer bonus turn. Streamlit stores one shared game's state in its session. `game_ui.py` displays the QR code, active timeline, opponent summaries, and game actions, including both turn-advance choices after multiplayer reveals. The React component receives the active timeline and hidden-card presentation data needed to render placement, then reports the proposed position.
 
 ## Validation
 

@@ -160,7 +160,17 @@ def _render_revealed_turn(game: GameState) -> None:
 
     _render_full_timeline(seat.name, seat.cards)
     _render_other_seats(game)
-    if st.button("Next turn" if len(game.seats) == 1 else "Next team", type="primary"):
+    if len(game.seats) == 1:
+        if st.button("Next turn", type="primary"):
+            advance_turn(game)
+            st.rerun()
+        return
+
+    same_team_column, next_team_column = st.columns(2)
+    if same_team_column.button("Same team plays again"):
+        advance_turn(game, same_seat=True)
+        st.rerun()
+    if next_team_column.button("Next team", type="primary"):
         advance_turn(game)
         st.rerun()
 
