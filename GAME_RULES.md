@@ -22,11 +22,11 @@ Play a shared-screen music timeline game. Players listen to a track from its QR 
 2. The active seat listens to the track and drags the face-down card into its prominent timeline. The track is played by an external phone; players may replay it as often as they like, and the game neither controls nor tracks playback. With no cards in the timeline, there is only one possible position.
 3. The active seat selects **Reveal card**. The card's year and details appear, and the game checks the placement.
 4. If the placement is correct, the card is added to the seat's timeline in chronological order and is highlighted with a subtle green border.
-5. If the placement is wrong, the revealed card is clearly marked as incorrect (for example, crossed out) and is not added. The existing timeline is unchanged.
+5. If the placement is wrong, the revealed card is clearly marked as incorrect (for example, crossed out), outlined with a subtle red border, and is not added. The existing timeline is unchanged.
 6. Unless the game has ended, **Next team** advances to the next seat and shows that seat's timeline in chronological order before its turn begins. If no cards remain to draw, advancing ends the game without declaring a winner.
 After each reveal in a multiplayer game, **Same team plays again** keeps the active seat for the next card. The team may choose this when it has correctly named the composer. The app does not check the guess; players agree whether naming the piece is also required. Otherwise, choose **Next team**. In a one-seat game, **Next turn** already keeps the sole seat active.
 
-The green highlight on a correctly placed card remains while its reveal is showing and clears as soon as the next turn begins. If the correct reveal wins the game, the final card keeps the highlight on the completion screen.
+The green highlight on a correctly placed card remains while its reveal is showing and clears as soon as the next turn begins. A rejected card gets the same treatment with a subtle red border. If the correct reveal wins the game, the final card keeps the highlight on the completion screen.
 
 The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' collections remain visible in compact summaries. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 

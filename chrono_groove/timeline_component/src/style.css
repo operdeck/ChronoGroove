@@ -75,6 +75,12 @@ body {
   box-shadow: 0 0 0 1px #567958, 0 5px 18px rgba(86, 121, 88, 0.3);
 }
 
+.revealed-card.just-placed.just-placed-incorrect .timeline-card-face,
+.revealed-card.just-placed.just-placed-incorrect .timeline-card-qr-face {
+  border-color: #b34a37;
+  box-shadow: 0 0 0 1px #b34a37, 0 5px 18px rgba(179, 74, 55, 0.28);
+}
+
 .timeline-card-inner {
   position: absolute;
   inset: 0;

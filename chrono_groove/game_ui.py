@@ -142,7 +142,12 @@ def _render_revealed_turn(game: GameState) -> None:
             unsafe_allow_html=True,
         )
         st.markdown('<h3 class="game-heading">Revealed card</h3>', unsafe_allow_html=True)
-        _render_read_only_timeline([game.active_card], key=f"wrong-card-{game.turn_number}")
+        _render_read_only_timeline(
+            [game.active_card],
+            key=f"wrong-card-{game.turn_number}",
+            highlight_id=incorrect_reveal_highlight_id(game),
+            highlight_status="incorrect",
+        )
 
     _render_full_timeline(
         seat.name,
@@ -169,6 +174,13 @@ def _render_revealed_turn(game: GameState) -> None:
 def correct_reveal_highlight_id(game: GameState) -> str | None:
     """Return the card just added by a correct reveal while it should stand out."""
     if game.phase == "complete" or (game.phase == "revealed" and game.last_correct):
+        return str(game.active_card["id"])
+    return None
+
+
+def incorrect_reveal_highlight_id(game: GameState) -> str | None:
+    """Return the rejected card while its incorrect reveal is still showing."""
+    if game.phase == "revealed" and game.last_correct is False:
         return str(game.active_card["id"])
     return None
 
@@ -204,6 +216,7 @@ def _render_read_only_timeline(
     *,
     key: str,
     highlight_id: str | None = None,
+    highlight_status: str | None = None,
 ) -> None:
     if not cards:
         return
@@ -214,6 +227,7 @@ def _render_read_only_timeline(
         key=f"read-only-{key}",
         read_only=True,
         highlight_id=highlight_id,
+        highlight_status=highlight_status,
     )
 
 

@@ -18,6 +18,7 @@ from chrono_groove.game_ui import (
     _qr_data_url,
     _qr_image_bytes,
     correct_reveal_highlight_id,
+    incorrect_reveal_highlight_id,
     timeline_card_payload,
 )
 
@@ -119,6 +120,7 @@ def test_correct_reveal_highlights_the_placed_card_until_the_next_turn():
     assert reveal_card(game) is True
     assert game.phase == "revealed"
     assert correct_reveal_highlight_id(game) == "correct"
+    assert incorrect_reveal_highlight_id(game) is None
 
     advance_turn(game)
 
@@ -126,13 +128,19 @@ def test_correct_reveal_highlights_the_placed_card_until_the_next_turn():
     assert correct_reveal_highlight_id(game) is None
 
 
-def test_wrong_reveal_does_not_highlight_a_card():
+def test_wrong_reveal_marks_the_rejected_card_until_the_next_turn():
     game = game_with([GameSeat("A", [card("left", 1600)])])
     game.active_card = card("wrong", 1500)
     game.insertion_index = 1
 
     assert reveal_card(game) is False
     assert correct_reveal_highlight_id(game) is None
+    assert incorrect_reveal_highlight_id(game) == "wrong"
+
+    advance_turn(game)
+
+    assert game.phase == "playing"
+    assert incorrect_reveal_highlight_id(game) is None
 
 
 def test_winning_card_keeps_its_highlight_on_the_completion_screen():
@@ -143,6 +151,7 @@ def test_winning_card_keeps_its_highlight_on_the_completion_screen():
     assert reveal_card(game) is True
     assert game.phase == "complete"
     assert correct_reveal_highlight_id(game) == "winner"
+    assert incorrect_reveal_highlight_id(game) is None
 
 
 def test_target_must_be_above_all_current_scores_and_cannot_exceed_15():
