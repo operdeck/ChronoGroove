@@ -24,8 +24,9 @@ The app includes its built timeline component; Node.js is only needed when rebui
 1. Use the setup sidebar to choose 1 to 5 teams and a target score, name the teams, then start the game.
 2. Scan the new card's QR code with a separate phone and listen to the track.
 3. Place the hidden card in the timeline, then reveal it.
-4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card is outlined in red and does not join the timeline. The first team to reach the target wins.
-5. Accepted cards add notes to your team's staff score. When the game ends, results show every team's correct and missed cards with a practice suggestion.
+4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card stays in that team's timeline with a red cross and outline until the next turn, without joining the collection. The first team to reach the target wins.
+5. Accepted cards add notes to your team's staff score, and each score lists that team's won and lost cards. When the game ends, results show every team's correct and missed cards with a practice suggestion.
+6. The sidebar links the game and playlist management in both directions.
 
 The app does not play audio. Revealed cards can be flipped between their details and QR code, and the Catalog links to the exact Spotify recording used for each card.
 

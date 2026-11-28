@@ -10,7 +10,7 @@ Play a shared-screen music timeline game. Players listen to a track from its QR 
 
 - The app opens on game setup. Seat count and target live in the setup sidebar; team names are assigned on the setup page.
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
-- Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in compact summaries.
+- Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in their score cards.
 - Each seat starts with an empty timeline.
 - The setup sidebar defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and stays fixed for the game and its restarts.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
@@ -23,13 +23,13 @@ Play a shared-screen music timeline game. Players listen to a track from its QR 
 2. The active seat listens to the track and drags the face-down card into its prominent timeline. The track is played by an external phone; players may replay it as often as they like, and the game neither controls nor tracks playback. With no cards in the timeline, there is only one possible position.
 3. The active seat selects **Reveal card**. The card's year and details appear, and the game checks the placement.
 4. If the placement is correct, the card is added to the seat's timeline in chronological order and is highlighted with a subtle green border.
-5. If the placement is wrong, the revealed card is clearly marked as incorrect (for example, crossed out), outlined with a subtle red border, and is not added. The existing timeline is unchanged.
+5. If the placement is wrong, the attempted card stays in that seat's timeline at the chosen position with a subtle red outline and a red cross, but it is not added to the collection. Advancing to the next turn removes it; the accepted collection is unchanged.
 6. Unless the game has ended, **Next team** advances to the next seat and shows that seat's timeline in chronological order before its turn begins. If no cards remain to draw, advancing ends the game without declaring a winner.
 After each reveal in a multiplayer game, **Same team plays again** keeps the active seat for the next card. The team may choose this when it has correctly named the composer. The app does not check the guess; players agree whether naming the piece is also required. Otherwise, choose **Next team**. In a one-seat game, **Next turn** already keeps the sole seat active.
 
-The green highlight on a correctly placed card remains while its reveal is showing and clears as soon as the next turn begins. A rejected card gets the same treatment with a subtle red border. If the correct reveal wins the game, the final card keeps the highlight on the completion screen.
+The green highlight on a correctly placed card remains while its reveal is showing and clears as soon as the next turn begins. A rejected card stays in the timeline with a subtle red outline and red cross until the next turn begins. If the correct reveal wins the game, the final card keeps the highlight on the completion screen.
 
-The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' collections remain visible in compact summaries. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
+The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
 Click any revealed card on a visible timeline to flip it to its QR code. Click it again to return to the card details. This is a display-only action and does not change the card's place or game state. A wrongly placed revealed card can also be flipped to scan its QR code during that reveal.
 
@@ -54,7 +54,8 @@ After reveal, show the card details already used in the catalog UI: year, compos
 
 ## Scores and results
 
-- During play, show every seat's score together under the main action: name, accepted cards versus target, and a small treble-clef staff.
+- During play, show every seat's score together under the main action: name, accepted cards versus target, a small treble-clef staff, and compact won and lost card lists. Do not repeat the accepted count in the card lists.
+- Keep the won and lost card lists under the staff so they stay with their score indicator. Use fixed-height or single-line lists on shorter screens to limit page scrolling.
 - Each accepted card adds the next note in a fixed ascending C-major sequence, C4 to C6 for the 15-card maximum. Missed cards add no note. The notes are illustrative and imply no rhythm or audio.
 - Use columns on wider screens and stack the score cards on narrow screens. Mark the seat whose turn is active.
 - Record every reveal's seat, card, and correct or incorrect outcome, including rejected cards, so results can report both kinds of attempt.
@@ -67,7 +68,7 @@ After reveal, show the card details already used in the catalog UI: year, compos
 The interface should make the current state and available action clear:
 
 1. **Setup:** choose 1 to 5 seats and a target (default 8, maximum 15) in the sidebar, then assign team names on the setup page.
-2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in compact summaries; offer the new card's QR code to scan with a separate phone.
+2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in their score cards; offer the new card's QR code to scan with a separate phone.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
 5. **Complete:** show the winning seat and the results page.

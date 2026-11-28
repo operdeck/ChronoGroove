@@ -37,17 +37,11 @@ GAME_STYLES = """
 .turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
 .turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
 .game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: #17221f; }
-.opponent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .65rem; margin: .5rem 0 1.5rem; }
-.opponent-seat { min-width: 0; padding: .65rem .75rem; border-bottom: 2px solid #a5b49a; background: rgba(255, 253, 248, .6); }
-.opponent-name { color: #52605a; font-size: .78rem; font-weight: 700; text-transform: uppercase; }
-.opponent-score { color: #c95f3d; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
-.opponent-card { overflow: hidden; color: #52605a; font-size: .72rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-.opponent-card-composer { overflow: hidden; color: #66716b; font-size: .68rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .result-wrong { padding: .8rem 1rem; color: #7b3024; background: #f5dfd9; border-left: 4px solid #b34a37; }
 .result-correct { padding: .8rem 1rem; color: #29492f; background: #e4eadf; border-left: 4px solid #567958; }
 .scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: #52605a; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .scoreboard-heading span { color: #8a948d; font-size: .66rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
-.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .4rem; margin-bottom: .4rem; }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .4rem; margin-bottom: .4rem; }
 .score-team { min-width: 0; padding: .42rem .6rem .18rem; background: rgba(255, 253, 248, .72); border: 1px solid #ded4c7; border-radius: 8px; }
 .score-team.active { background: #fffaf3; border-color: #c95f3d; box-shadow: 0 0 0 1px rgba(201, 95, 61, .35); }
 .score-team-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
@@ -56,6 +50,13 @@ GAME_STYLES = """
 .score-count { color: #c95f3d; font-family: 'Playfair Display', serif; font-size: 1.12rem; line-height: 1; white-space: nowrap; }
 .score-target { color: #8a948d; font-family: 'DM Sans', sans-serif; font-size: .66rem; font-weight: 500; }
 .score-staff { display: block; width: 100%; max-width: 190px; height: auto; margin: .08rem auto 0; }
+.score-card-lists { display: grid; gap: .25rem; max-height: 4.4rem; margin-top: .25rem; padding-right: .15rem; overflow-y: auto; }
+.score-card-group { min-width: 0; }
+.score-card-label { color: #8a948d; font-size: .54rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.score-card-line { overflow: hidden; color: #52605a; font-size: .64rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.score-card-line strong { color: #17221f; }
+.score-card-line.lost { color: #8b4a3e; }
+.score-card-line.lost strong { color: #b34a37; }
 .score-staff line { stroke: #a5b49a; stroke-width: 1; }
 .score-staff .score-ledger { stroke: #8a948d; }
 .score-staff .score-stem { stroke: #52605a; stroke-width: 1.6; }
@@ -70,15 +71,19 @@ GAME_STYLES = """
 .result-missed-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: .92rem; font-weight: 700; line-height: 1.2; }
 .result-missed-meta { margin-top: .15rem; overflow: hidden; color: #66716b; font-size: .72rem; line-height: 1.3; text-overflow: ellipsis; }
 @media (max-height: 840px) {
-  [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 3.75rem; }
-  .game-hero { padding-bottom: .3rem; }
+  [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 3.5rem; }
+  .game-hero { padding-bottom: .2rem; }
   .game-hero .game-title { font-size: 1.45rem; }
-  .game-hero .eyebrow { font-size: .58rem; }
+  .game-hero .eyebrow { display: none; }
   .game-hero p { display: none; }
-  .scoreboard-heading { margin-top: .15rem; }
-  .score-staff { max-width: 140px; }
-  .score-team { padding-bottom: .12rem; }
-  .st-key-game_view [data-testid="stButton"] { margin-top: -.15rem; }
+  .scoreboard-heading { margin-top: .05rem; }
+  .score-staff { max-width: 125px; }
+  .score-card-lists { display: grid; gap: .1rem; max-height: none; overflow: visible; }
+  .score-card-group { display: flex; align-items: baseline; gap: .3rem; min-width: 0; overflow-x: auto; }
+  .score-card-label { flex: 0 0 auto; }
+  .score-card-line { flex: 0 0 auto; max-width: 12rem; }
+  .score-team { padding-top: .35rem; padding-bottom: .08rem; }
+  .st-key-game_view [data-testid="stButton"] { margin-top: -.4rem; }
 }
 """
 
@@ -131,6 +136,34 @@ def _score_staff_svg(count: int) -> str:
     return "".join(parts)
 
 
+def _score_card_lines(cards: list[dict], *, lost: bool = False) -> str:
+    class_name = "score-card-line lost" if lost else "score-card-line"
+    return "".join(
+        f'<div class="{class_name}" title="{escape(card["title"])}">'
+        f'<strong>{escape(str(card["year"]))}</strong> {escape(card["title"])}</div>'
+        for card in cards
+    )
+
+
+def _score_card_lists(game: GameState, seat_index: int) -> str:
+    won = game.seats[seat_index].cards
+    lost = [
+        attempt.card
+        for attempt in game.attempts
+        if attempt.seat_index == seat_index and not attempt.correct
+    ]
+    groups = []
+    if won:
+        groups.append(
+            f'<div class="score-card-group"><div class="score-card-label">Won</div>{_score_card_lines(won)}</div>'
+        )
+    if lost:
+        groups.append(
+            f'<div class="score-card-group"><div class="score-card-label">Lost</div>{_score_card_lines(lost, lost=True)}</div>'
+        )
+    return f'<div class="score-card-lists">{"".join(groups)}</div>' if groups else ""
+
+
 def render_team_scores(game: GameState) -> None:
     """Show every seat's accepted-card count as an ascending note sequence."""
     teams = []
@@ -142,7 +175,7 @@ def render_team_scores(game: GameState) -> None:
             f'<div class="score-team{" active" if active else ""}">'
             f'<div class="score-team-header"><div class="score-name">{escape(seat.name)}{badge}</div>'
             f'<div class="score-count">{count} <span class="score-target">/ {game.target}</span></div></div>'
-            f"{_score_staff_svg(count)}</div>"
+            f"{_score_staff_svg(count)}{_score_card_lists(game, index)}</div>"
         )
     st.markdown(
         '<div class="scoreboard"><div class="scoreboard-heading">Team scores '
@@ -249,7 +282,6 @@ def render_game_view() -> None:
 
         if game.phase in {"playing", "revealed"}:
             render_team_scores(game)
-            _render_other_seats(game)
 
         _render_game_controls(game)
 
@@ -329,24 +361,20 @@ def _render_revealed_turn(game: GameState) -> None:
             f'<div class="result-correct">Correct. {escape(seat.name)} collected the card.</div>',
             unsafe_allow_html=True,
         )
+        highlight_status = None
     else:
         st.markdown(
-            '<div class="result-wrong">Not quite. The card is revealed but was not added to the collection.</div>',
+            '<div class="result-wrong">Not quite. The card stays in the timeline with a red cross until the next turn.</div>',
             unsafe_allow_html=True,
         )
-        st.markdown('<h3 class="game-heading">Revealed card</h3>', unsafe_allow_html=True)
-        _render_read_only_timeline(
-            [game.active_card],
-            key=f"wrong-card-{game.turn_number}",
-            highlight_id=incorrect_reveal_highlight_id(game),
-            highlight_status="incorrect",
-        )
+        highlight_status = "incorrect"
 
     _render_full_timeline(
         seat.name,
-        seat.cards,
+        revealed_timeline_cards(game),
         key=f"revealed-seat-{game.active_seat_index}",
-        highlight_id=correct_reveal_highlight_id(game),
+        highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
+        highlight_status=highlight_status,
     )
     if len(game.seats) == 1:
         if st.button("Next turn", type="primary"):
@@ -377,6 +405,15 @@ def incorrect_reveal_highlight_id(game: GameState) -> str | None:
     return None
 
 
+def revealed_timeline_cards(game: GameState) -> list[dict]:
+    """Return the accepted timeline, plus the attempted card at its position after a miss."""
+    if game.phase != "revealed" or game.last_correct:
+        return game.active_seat.cards
+    cards = list(game.active_seat.cards)
+    cards.insert(game.insertion_index, game.active_card)
+    return cards
+
+
 def _render_complete_game(game: GameState) -> None:
     winner = game.seats[game.winner_index]
     card_label = "card" if len(winner.cards) == 1 else "cards"
@@ -398,12 +435,13 @@ def _render_full_timeline(
     *,
     key: str,
     highlight_id: str | None = None,
+    highlight_status: str | None = None,
 ) -> None:
     st.markdown(
         f'<h3 class="game-heading">{escape(name)}\'s timeline</h3>',
         unsafe_allow_html=True,
     )
-    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id)
+    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id, highlight_status=highlight_status)
 
 
 def _render_read_only_timeline(
@@ -454,26 +492,6 @@ def _qr_data_url(card: dict) -> str | None:
     if qr_image is None:
         return None
     return f"data:image/png;base64,{b64encode(qr_image).decode('ascii')}"
-
-
-def _render_other_seats(game: GameState) -> None:
-    other_seats = [seat for index, seat in enumerate(game.seats) if index != game.active_seat_index]
-    if not other_seats:
-        return
-
-    summaries = []
-    for seat in other_seats:
-        card_label = "card" if len(seat.cards) == 1 else "cards"
-        cards = "".join(
-            f'<div class="opponent-card"><strong>{escape(str(card["year"]))}</strong> {escape(card["title"])}</div>'
-            f'<div class="opponent-card-composer">{escape(card["composer"])}</div>'
-            for card in seat.cards
-        )
-        summaries.append(
-            f'<div class="opponent-seat"><div class="opponent-name">{escape(seat.name)}</div>'
-            f'<div class="opponent-score">{len(seat.cards)} {card_label}</div>{cards}</div>'
-        )
-    st.markdown("".join(summaries), unsafe_allow_html=True)
 
 
 def _render_game_controls(game: GameState) -> None:

@@ -17,10 +17,12 @@ from chrono_groove.game import (
 from chrono_groove.game_ui import (
     _qr_data_url,
     _qr_image_bytes,
+    _score_card_lists,
     _score_staff_svg,
     correct_reveal_highlight_id,
     incorrect_reveal_highlight_id,
     practice_suggestion,
+    revealed_timeline_cards,
     timeline_card_payload,
 )
 
@@ -101,11 +103,13 @@ def test_wrong_reveal_keeps_timeline_and_correct_reveal_can_win():
 
     assert reveal_card(game) is False
     assert [item["id"] for item in game.active_seat.cards] == ["left", "right"]
+    assert [item["id"] for item in revealed_timeline_cards(game)] == ["left", "wrong", "right"]
     assert game.phase == "revealed"
     advance_turn(game)
     assert game.active_seat.name == "B"
     assert game.active_card["id"] == "next"
     assert game.phase == "playing"
+    assert [item["id"] for item in revealed_timeline_cards(game)] == []
 
     game.target = 1
     game.active_card = card("winner", 1700)
@@ -216,6 +220,17 @@ def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
     assert practice_suggestion([{"period": "", "genre": ""}, {}]) == (
         "Keep the beat: practice a few more timeline placements."
     )
+
+
+def test_score_card_lists_show_won_and_lost_cards_without_repeating_counts():
+    game = game_with([GameSeat("A", [{**card("won", 1700), "title": "Won work"}])])
+    game.attempts = [GameAttempt(0, {**card("lost", 1600), "title": "Lost work"}, False, 1)]
+
+    markup = _score_card_lists(game, 0)
+
+    assert "Won" in markup and "1700" in markup and "Won work" in markup
+    assert "Lost" in markup and "1600" in markup and "Lost work" in markup
+    assert "1 card" not in markup and "0 cards" not in markup
 
 
 def test_end_game_has_no_winner_and_cannot_be_ended_twice():

@@ -81,6 +81,38 @@ body {
   box-shadow: 0 0 0 1px #b34a37, 0 5px 18px rgba(179, 74, 55, 0.28);
 }
 
+.revealed-card.just-placed-incorrect:focus-visible {
+  outline-color: #b34a37;
+}
+
+.incorrect-cross {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.incorrect-cross::before,
+.incorrect-cross::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180%;
+  height: 3px;
+  background: rgba(179, 74, 55, 0.55);
+  content: "";
+}
+
+.incorrect-cross::before {
+  transform: translate(-50%, -50%) rotate(54deg);
+}
+
+.incorrect-cross::after {
+  transform: translate(-50%, -50%) rotate(-54deg);
+}
+
 .timeline-card-inner {
   position: absolute;
   inset: 0;

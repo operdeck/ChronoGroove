@@ -55,6 +55,7 @@ function TimelineCard({ card, isNew = false, active = false, qrCode, highlight =
             <div className="timeline-card-qr-label">{card.title}</div>
           </div>
         </div>
+        {highlight === "incorrect" && <span className="incorrect-cross" aria-hidden="true" />}
       </article>
     );
   }

@@ -22,10 +22,36 @@ p, label, .stMarkdown, .stCaption { font-family: 'DM Sans', sans-serif; }
 """
 
 
+def _set_view(view: str) -> None:
+    st.session_state.app_view = view
+
+
+def _render_navigation_sidebar() -> None:
+    with st.sidebar:
+        st.caption("Navigation")
+        if st.session_state.get("app_view", "Game") == "Game":
+            st.button(
+                "Open playlist management",
+                on_click=_set_view,
+                args=("Catalog",),
+                use_container_width=True,
+            )
+        else:
+            game = st.session_state.get("game_state")
+            st.button(
+                "Back to the game" if game else "Back to game setup",
+                on_click=_set_view,
+                args=("Game",),
+                use_container_width=True,
+            )
+        st.divider()
+
+
 def render_app() -> None:
     st.set_page_config(page_title="Chrono Groove", page_icon="|", layout="wide")
     st.markdown(f"<style>{APP_STYLES}{CARD_STYLES}</style>", unsafe_allow_html=True)
-    view = st.radio("View", ["Game", "Catalog"], horizontal=True, label_visibility="collapsed")
+    _render_navigation_sidebar()
+    view = st.radio("View", ["Game", "Catalog"], key="app_view", horizontal=True, label_visibility="collapsed")
     if view == "Game":
         render_game_view()
         return
