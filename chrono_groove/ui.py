@@ -25,7 +25,7 @@ p, label, .stMarkdown, .stCaption { font-family: 'DM Sans', sans-serif; }
 def render_app() -> None:
     st.set_page_config(page_title="Chrono Groove", page_icon="|", layout="wide")
     st.markdown(f"<style>{APP_STYLES}{CARD_STYLES}</style>", unsafe_allow_html=True)
-    view = st.radio("View", ["Catalog", "Game"], horizontal=True, label_visibility="collapsed")
+    view = st.radio("View", ["Game", "Catalog"], horizontal=True, label_visibility="collapsed")
     if view == "Game":
         render_game_view()
         return

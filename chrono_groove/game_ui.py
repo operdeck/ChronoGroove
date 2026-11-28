@@ -15,7 +15,6 @@ from .game import (
     MAX_TARGET,
     GameState,
     advance_turn,
-    change_target,
     create_game,
     end_game,
     reveal_card,
@@ -27,14 +26,13 @@ from .timeline_placement import timeline_placement
 
 GAME_STYLES = """
 .st-key-game_view [data-testid="stVerticalBlock"] { gap: .4rem; }
-[data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 1.25rem; padding-bottom: 2rem; }
+[data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 4rem; padding-bottom: 2rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) > [data-testid="stVerticalBlock"] { gap: .5rem; }
 .st-key-game_view [data-testid="stButton"] button { min-height: 2.4rem; padding-top: .3rem; padding-bottom: .3rem; }
 .game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid #d8cbbb; }
 .game-hero .game-title { margin: .05rem 0 0; color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
 .game-hero p { max-width: 520px; margin: 0; color: #52605a; font-size: .82rem; line-height: 1.3; }
 .game-hero .eyebrow { font-size: .64rem; }
-.target-label { color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .turn-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; }
 .turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
 .turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
@@ -72,7 +70,7 @@ GAME_STYLES = """
 .result-missed-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: .92rem; font-weight: 700; line-height: 1.2; }
 .result-missed-meta { margin-top: .15rem; overflow: hidden; color: #66716b; font-size: .72rem; line-height: 1.3; text-overflow: ellipsis; }
 @media (max-height: 840px) {
-  [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: .25rem; }
+  [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 3.75rem; }
   .game-hero { padding-bottom: .3rem; }
   .game-hero .game-title { font-size: 1.45rem; }
   .game-hero .eyebrow { font-size: .58rem; }
@@ -236,11 +234,9 @@ def render_game_view() -> None:
         )
         game: GameState | None = st.session_state.get("game_state")
         if game is None:
-            _render_setup()
+            seat_count, target = _render_setup_sidebar()
+            _render_setup(seat_count, target)
             return
-
-        if game.phase in {"playing", "revealed"}:
-            _render_target_selector(game)
 
         if game.phase == "playing":
             _render_active_turn(game)
@@ -258,12 +254,30 @@ def render_game_view() -> None:
         _render_game_controls(game)
 
 
-def _render_setup() -> None:
-    st.subheader("Set up a game")
-    seat_count = st.selectbox("Players or teams", range(1, MAX_SEATS + 1), index=1, key="setup_seat_count")
+def _render_setup_sidebar() -> tuple[int, int]:
+    with st.sidebar:
+        st.header("Game setup")
+        seat_count = st.selectbox(
+            "Teams",
+            range(1, MAX_SEATS + 1),
+            index=1,
+            key="setup_seat_count",
+        )
+        target = st.select_slider(
+            "Cards to win",
+            options=range(1, MAX_TARGET + 1),
+            value=8,
+            key="setup_target",
+        )
+        st.caption("Team names are assigned on the setup page.")
+    return seat_count, target
+
+
+def _render_setup(seat_count: int, target: int) -> None:
+    st.subheader("Team names")
+    st.caption(f"{seat_count} teams · target {target} cards")
     with st.form("game_setup"):
         names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
-        target = st.select_slider("Cards to win", options=range(1, MAX_TARGET + 1), value=8, key="setup_target")
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
         tracklist_id = st.session_state.get("selected_tracklist_id", DEFAULT_TRACKLIST_ID)
@@ -276,27 +290,7 @@ def _render_setup() -> None:
         st.session_state.game_state = game
         st.session_state.game_tracklist_id = tracklist_id
         st.session_state.end_game_confirmation = False
-        st.session_state.pop("live_target", None)
         st.rerun()
-
-
-def _render_target_selector(game: GameState) -> None:
-    highest_score = max(len(seat.cards) for seat in game.seats)
-    minimum_target = max(1, highest_score + 1)
-    options = tuple(range(minimum_target, MAX_TARGET + 1))
-    label_column, slider_column = st.columns([1, 4], vertical_alignment="center")
-    with label_column:
-        st.markdown('<div class="target-label">Target</div>', unsafe_allow_html=True)
-    with slider_column:
-        target = st.select_slider(
-            "Cards to win",
-            options=options,
-            value=game.target,
-            key="live_target",
-            label_visibility="collapsed",
-        )
-    if target != game.target:
-        change_target(game, target)
 
 
 def _render_active_turn(game: GameState) -> None:
@@ -506,7 +500,6 @@ def _render_game_controls(game: GameState) -> None:
                 list(load_catalog(tracklist_id).iter_rows(named=True)),
             )
             st.session_state.pop("game_confirmation", None)
-            st.session_state.pop("live_target", None)
             st.rerun()
         if cancel.button("Keep playing"):
             st.session_state.pop("game_confirmation", None)
@@ -531,6 +524,5 @@ def _render_game_controls(game: GameState) -> None:
         st.session_state.game_state = None
         st.session_state.pop("game_tracklist_id", None)
         st.session_state.pop("game_confirmation", None)
-        st.session_state.pop("live_target", None)
         st.session_state.pop("setup_target", None)
         st.rerun()

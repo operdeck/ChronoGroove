@@ -8,10 +8,11 @@ Play a shared-screen music timeline game. Players listen to a track from its QR 
 
 ## Players and setup
 
+- The app opens on game setup. Seat count and target live in the setup sidebar; team names are assigned on the setup page.
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
 - Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in compact summaries.
 - Each seat starts with an empty timeline.
-- The target selector defaults to 8 cards, allows targets up to 15 cards, and remains available during the game.
+- The setup sidebar defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and stays fixed for the game and its restarts.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
 - The game uses cards from the tracklist selected in Catalog when the game starts. The selected tracklist stays fixed for that game and its restarts, even if the Catalog selection later changes.
 - Cards must have a verified year and a Spotify track ID. A card's curated year is the value used to judge its position.
@@ -46,7 +47,7 @@ After reveal, show the card details already used in the catalog UI: year, compos
 
 - The first seat to reach the selected target wins immediately after a correct reveal.
 - No further turn is started after a winner is declared.
-- The target can be changed at any time during the game. The selector allows values up to 15 and must not allow a target equal to or below the highest current collection count; its minimum is one more than the current leader's score. This prevents a target change from making a seat an immediate winner.
+- The target is fixed for the game and its restarts; it cannot change during play.
 - In a one-seat game, the same rules form a solo challenge. Reaching the target is the only success condition; there is no turn or card limit. The turn-advance control should read **Next turn** instead of **Next team**.
 - An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the results page. This also covers a player or team choosing to abandon the game.
 - A **Restart Game** button is available during play and after the game ends. After confirmation, it starts a fresh shuffled game with the same seats and current target, clears all collections, scores, and attempt history, and randomly selects a new starting seat.
@@ -65,7 +66,7 @@ After reveal, show the card details already used in the catalog UI: year, compos
 
 The interface should make the current state and available action clear:
 
-1. **Setup:** choose 1 to 5 seats; the target selector starts at 8 cards and has a maximum of 15.
+1. **Setup:** choose 1 to 5 seats and a target (default 8, maximum 15) in the sidebar, then assign team names on the setup page.
 2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in compact summaries; offer the new card's QR code to scan with a separate phone.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.

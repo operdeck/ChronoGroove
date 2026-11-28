@@ -131,17 +131,6 @@ def reveal_card(game: GameState) -> bool:
     return is_correct
 
 
-def change_target(game: GameState, target: int) -> None:
-    if game.phase not in ACTIVE_PHASES:
-        raise ValueError("The target can only change during an active game")
-    if not MIN_TARGET <= target <= MAX_TARGET:
-        raise ValueError(f"The target must be between {MIN_TARGET} and {MAX_TARGET}")
-    highest_score = max(len(seat.cards) for seat in game.seats)
-    if target <= highest_score:
-        raise ValueError("The target must be higher than every current collection")
-    game.target = target
-
-
 def advance_turn(game: GameState, *, same_seat: bool = False) -> None:
     if game.phase != "revealed":
         raise ValueError("The current card must be revealed before advancing")

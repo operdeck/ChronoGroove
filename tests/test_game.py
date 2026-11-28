@@ -7,7 +7,6 @@ from chrono_groove.game import (
     GameSeat,
     GameState,
     advance_turn,
-    change_target,
     create_game,
     end_game,
     placement_is_correct,
@@ -217,17 +216,6 @@ def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
     assert practice_suggestion([{"period": "", "genre": ""}, {}]) == (
         "Keep the beat: practice a few more timeline placements."
     )
-
-
-def test_target_must_be_above_all_current_scores_and_cannot_exceed_15():
-    game = game_with([GameSeat("A", [card("one", 1700), card("two", 1800)]), GameSeat("B")])
-
-    with pytest.raises(ValueError):
-        change_target(game, 2)
-    with pytest.raises(ValueError):
-        change_target(game, 16)
-    change_target(game, 3)
-    assert game.target == 3
 
 
 def test_end_game_has_no_winner_and_cannot_be_ended_twice():
