@@ -14,7 +14,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Streamlit, withStreamlitConnection } from "streamlit-component-lib";
 import "./style.css";
 
-function TimelineCard({ card, isNew = false, active = false, qrCode }) {
+function TimelineCard({ card, isNew = false, active = false, qrCode, highlight = null }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   if (!isNew) {
@@ -27,13 +27,16 @@ function TimelineCard({ card, isNew = false, active = false, qrCode }) {
         flipCard();
       }
     };
+    const actionLabel = isFlipped ? `Show details for ${card.title}` : `Show QR code for ${card.title}`;
+    const highlightClass = highlight === "correct" ? " just-placed" : highlight === "incorrect" ? " just-placed just-placed-incorrect" : "";
+    const resultLabel = highlight === "incorrect" ? "Placed incorrectly" : "Just placed correctly";
 
     return (
       <article
-        className={`timeline-card revealed-card${isFlipped ? " flipped" : ""}`}
+        className={`timeline-card revealed-card${isFlipped ? " flipped" : ""}${highlightClass}`}
         role="button"
         tabIndex={0}
-        aria-label={isFlipped ? `Show details for ${card.title}` : `Show QR code for ${card.title}`}
+        aria-label={highlight ? `${resultLabel}. ${actionLabel}` : actionLabel}
         aria-pressed={isFlipped}
         onClick={flipCard}
         onKeyDown={handleKeyDown}
@@ -113,6 +116,8 @@ function InsertionSlot({ index, selected }) {
 function TimelinePlacement({ args }) {
   const cards = args.cards || [];
   const isReadOnly = Boolean(args.read_only);
+  const highlightId = args.highlight_id == null ? null : String(args.highlight_id);
+  const highlightStatus = args.highlight_status === "incorrect" ? "incorrect" : "correct";
   const selectedIndex = Math.min(Math.max(args.selected_index || 0, 0), cards.length);
   const [localIndex, setLocalIndex] = useState(selectedIndex);
   const sensors = useSensors(
@@ -161,7 +166,7 @@ function TimelinePlacement({ args }) {
             {cards.map((card, index) => (
               <React.Fragment key={card.id}>
                 {!isReadOnly && index === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
-                <TimelineCard card={card} />
+                <TimelineCard card={card} highlight={highlightId !== null && String(card.id) === highlightId ? highlightStatus : null} />
                 {!isReadOnly && <InsertionSlot index={index + 1} selected={localIndex === index + 1} />}
               </React.Fragment>
             ))}

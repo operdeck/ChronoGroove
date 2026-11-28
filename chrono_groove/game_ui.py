@@ -142,9 +142,19 @@ def _render_revealed_turn(game: GameState) -> None:
             unsafe_allow_html=True,
         )
         st.markdown('<h3 class="game-heading">Revealed card</h3>', unsafe_allow_html=True)
-        _render_read_only_timeline([game.active_card], key=f"wrong-card-{game.turn_number}")
+        _render_read_only_timeline(
+            [game.active_card],
+            key=f"wrong-card-{game.turn_number}",
+            highlight_id=incorrect_reveal_highlight_id(game),
+            highlight_status="incorrect",
+        )
 
-    _render_full_timeline(seat.name, seat.cards, key=f"revealed-seat-{game.active_seat_index}")
+    _render_full_timeline(
+        seat.name,
+        seat.cards,
+        key=f"revealed-seat-{game.active_seat_index}",
+        highlight_id=correct_reveal_highlight_id(game),
+    )
     _render_other_seats(game)
     if len(game.seats) == 1:
         if st.button("Next turn", type="primary"):
@@ -161,11 +171,25 @@ def _render_revealed_turn(game: GameState) -> None:
         st.rerun()
 
 
+def correct_reveal_highlight_id(game: GameState) -> str | None:
+    """Return the card just added by a correct reveal while it should stand out."""
+    if game.phase == "complete" or (game.phase == "revealed" and game.last_correct):
+        return str(game.active_card["id"])
+    return None
+
+
+def incorrect_reveal_highlight_id(game: GameState) -> str | None:
+    """Return the rejected card while its incorrect reveal is still showing."""
+    if game.phase == "revealed" and game.last_correct is False:
+        return str(game.active_card["id"])
+    return None
+
+
 def _render_complete_game(game: GameState) -> None:
     winner = game.seats[game.winner_index]
     card_label = "card" if len(winner.cards) == 1 else "cards"
     st.success(f"{winner.name} wins with {len(winner.cards)} {card_label}!")
-    _render_all_timelines(game)
+    _render_all_timelines(game, highlight_id=correct_reveal_highlight_id(game))
 
 
 def _render_ended_game(game: GameState) -> None:
@@ -173,15 +197,27 @@ def _render_ended_game(game: GameState) -> None:
     _render_all_timelines(game)
 
 
-def _render_full_timeline(name: str, cards: list[dict], *, key: str) -> None:
+def _render_full_timeline(
+    name: str,
+    cards: list[dict],
+    *,
+    key: str,
+    highlight_id: str | None = None,
+) -> None:
     st.markdown(
         f'<h3 class="game-heading">{escape(name)}\'s timeline</h3>',
         unsafe_allow_html=True,
     )
-    _render_read_only_timeline(cards, key=key)
+    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id)
 
 
-def _render_read_only_timeline(cards: list[dict], *, key: str) -> None:
+def _render_read_only_timeline(
+    cards: list[dict],
+    *,
+    key: str,
+    highlight_id: str | None = None,
+    highlight_status: str | None = None,
+) -> None:
     if not cards:
         return
     timeline_placement(
@@ -190,6 +226,8 @@ def _render_read_only_timeline(cards: list[dict], *, key: str) -> None:
         0,
         key=f"read-only-{key}",
         read_only=True,
+        highlight_id=highlight_id,
+        highlight_status=highlight_status,
     )
 
 
@@ -223,11 +261,11 @@ def _qr_data_url(card: dict) -> str | None:
     return f"data:image/png;base64,{b64encode(qr_image).decode('ascii')}"
 
 
-def _render_all_timelines(game: GameState) -> None:
+def _render_all_timelines(game: GameState, *, highlight_id: str | None = None) -> None:
     for index, seat in enumerate(game.seats):
         card_label = "card" if len(seat.cards) == 1 else "cards"
         st.markdown(f"### {seat.name}: {len(seat.cards)} {card_label}")
-        _render_full_timeline(seat.name, seat.cards, key=f"final-seat-{index}")
+        _render_full_timeline(seat.name, seat.cards, key=f"final-seat-{index}", highlight_id=highlight_id)
 
 
 def _render_other_seats(game: GameState) -> None:
