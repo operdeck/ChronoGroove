@@ -6,3 +6,5 @@ __pycache__/
 exports/
 .spotify_credentials.json
 node_modules/
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
