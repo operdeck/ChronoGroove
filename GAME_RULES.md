@@ -48,8 +48,18 @@ After reveal, show the card details already used in the catalog UI: year, compos
 - No further turn is started after a winner is declared.
 - The target can be changed at any time during the game. The selector allows values up to 15 and must not allow a target equal to or below the highest current collection count; its minimum is one more than the current leader's score. This prevents a target change from making a seat an immediate winner.
 - In a one-seat game, the same rules form a solo challenge. Reaching the target is the only success condition; there is no turn or card limit. The turn-advance control should read **Next turn** instead of **Next team**.
-- An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the current collections. This also covers a player or team choosing to abandon the game.
-- A **Restart Game** button is available during play and after the game ends. After confirmation, it starts a fresh shuffled game with the same seats and current target, clears all collections and results, and randomly selects a new starting seat.
+- An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the results page. This also covers a player or team choosing to abandon the game.
+- A **Restart Game** button is available during play and after the game ends. After confirmation, it starts a fresh shuffled game with the same seats and current target, clears all collections, scores, and attempt history, and randomly selects a new starting seat.
+
+## Scores and results
+
+- During play, show every seat's score together under the main action: name, accepted cards versus target, and a small treble-clef staff.
+- Each accepted card adds the next note in a fixed ascending C-major sequence, C4 to C6 for the 15-card maximum. Missed cards add no note. The notes are illustrative and imply no rhythm or audio.
+- Use columns on wider screens and stack the score cards on narrow screens. Mark the seat whose turn is active.
+- Record every reveal's seat, card, and correct or incorrect outcome, including rejected cards, so results can report both kinds of attempt.
+- Every terminal outcome—a win, players ending the game, or the draw pile running out—shows a results page. For every seat, show the correct and missed counts, the final flippable timeline of correct cards, and the missed cards with year, title, composer, and available period or genre.
+- Practice suggestions use the most common missed-card period, then genre. When there are no misses or no useful metadata, show general encouragement instead.
+- Restart clears the score notes and attempt history along with the collections.
 
 ## Game states
 
@@ -59,8 +69,8 @@ The interface should make the current state and available action clear:
 2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in compact summaries; offer the new card's QR code to scan with a separate phone.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
-5. **Complete:** show the winning seat and final timelines.
-6. **Ended:** show the current timelines when players choose **End Game** or the draw pile is exhausted, without naming a winner.
+5. **Complete:** show the winning seat and the results page.
+6. **Ended:** show the results page when players choose **End Game** or the draw pile is exhausted, without naming a winner.
 
 ## Open design questions
 

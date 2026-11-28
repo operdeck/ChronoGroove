@@ -3,6 +3,7 @@ from random import Random
 import pytest
 
 from chrono_groove.game import (
+    GameAttempt,
     GameSeat,
     GameState,
     advance_turn,
@@ -17,8 +18,10 @@ from chrono_groove.game import (
 from chrono_groove.game_ui import (
     _qr_data_url,
     _qr_image_bytes,
+    _score_staff_svg,
     correct_reveal_highlight_id,
     incorrect_reveal_highlight_id,
+    practice_suggestion,
     timeline_card_payload,
 )
 
@@ -47,6 +50,7 @@ def test_create_game_randomizes_start_and_draws_only_verified_playable_cards():
     assert game.active_card["id"] == "one"
     assert game.draw_pile == []
     assert all(seat.cards == [] for seat in game.seats)
+    assert game.attempts == []
 
 
 def test_create_game_validates_seats_target_and_names():
@@ -152,6 +156,67 @@ def test_winning_card_keeps_its_highlight_on_the_completion_screen():
     assert game.phase == "complete"
     assert correct_reveal_highlight_id(game) == "winner"
     assert incorrect_reveal_highlight_id(game) is None
+
+
+def test_restart_clears_attempt_history_and_scores():
+    game = game_with([GameSeat("A")], target=5)
+    game.active_card = card("placed", 1700)
+    game.insertion_index = 0
+    assert reveal_card(game) is True
+    assert len(game.attempts) == 1
+
+    restarted = restart_game(game, [card("fresh", 1800)], rng=Random(1))
+
+    assert restarted.attempts == []
+    assert restarted.seats[0].cards == []
+
+
+def test_reveal_records_correct_and_incorrect_attempts_for_results():
+    game = game_with([GameSeat("A"), GameSeat("B")])
+    game.active_card = card("good", 1700)
+    game.insertion_index = 0
+
+    assert reveal_card(game) is True
+    assert len(game.attempts) == 1
+    first = game.attempts[0]
+    assert isinstance(first, GameAttempt)
+    assert first.seat_index == 0
+    assert first.card["id"] == "good"
+    assert first.correct is True
+    assert first.turn_number == 1
+
+    advance_turn(game, same_seat=True)
+    game.active_card = card("bad", 1600)
+    game.insertion_index = 1
+    assert reveal_card(game) is False
+    assert len(game.attempts) == 2
+    second = game.attempts[1]
+    assert second.seat_index == 0
+    assert second.card["id"] == "bad"
+    assert second.correct is False
+    assert second.turn_number == 2
+
+
+def test_score_staff_draws_one_note_per_accepted_card_up_to_15():
+    assert _score_staff_svg(0).count("<ellipse") == 0
+    assert _score_staff_svg(1).count("<ellipse") == 1
+    assert _score_staff_svg(15).count("<ellipse") == 15
+    assert _score_staff_svg(99).count("<ellipse") == 15
+
+
+def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
+    romantic = {"period": "Romantic", "genre": "Orchestral"}
+    modern = {"period": "Modern/Contemporary", "genre": "Chamber"}
+
+    assert practice_suggestion([]) == "No missed cards—keep the groove going!"
+    assert practice_suggestion([romantic, romantic, modern]) == "Practice placing Romantic-era tracks."
+    assert practice_suggestion([modern]) == "Practice placing Modern/Contemporary tracks."
+    assert practice_suggestion([{"period": "", "genre": "Chamber"}, {"genre": "Chamber"}]) == (
+        "Practice placing Chamber tracks."
+    )
+    assert practice_suggestion([{"period": "", "genre": ""}, {}]) == (
+        "Keep the beat: practice a few more timeline placements."
+    )
 
 
 def test_target_must_be_above_all_current_scores_and_cannot_exceed_15():
