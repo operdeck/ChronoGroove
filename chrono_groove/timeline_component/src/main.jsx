@@ -14,7 +14,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Streamlit, withStreamlitConnection } from "streamlit-component-lib";
 import "./style.css";
 
-function TimelineCard({ card, isNew = false, active = false, qrCode }) {
+function TimelineCard({ card, isNew = false, active = false, qrCode, justPlaced = false }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   if (!isNew) {
@@ -27,13 +27,14 @@ function TimelineCard({ card, isNew = false, active = false, qrCode }) {
         flipCard();
       }
     };
+    const actionLabel = isFlipped ? `Show details for ${card.title}` : `Show QR code for ${card.title}`;
 
     return (
       <article
-        className={`timeline-card revealed-card${isFlipped ? " flipped" : ""}`}
+        className={`timeline-card revealed-card${isFlipped ? " flipped" : ""}${justPlaced ? " just-placed" : ""}`}
         role="button"
         tabIndex={0}
-        aria-label={isFlipped ? `Show details for ${card.title}` : `Show QR code for ${card.title}`}
+        aria-label={justPlaced ? `Just placed correctly. ${actionLabel}` : actionLabel}
         aria-pressed={isFlipped}
         onClick={flipCard}
         onKeyDown={handleKeyDown}
@@ -113,6 +114,7 @@ function InsertionSlot({ index, selected }) {
 function TimelinePlacement({ args }) {
   const cards = args.cards || [];
   const isReadOnly = Boolean(args.read_only);
+  const highlightId = args.highlight_id == null ? null : String(args.highlight_id);
   const selectedIndex = Math.min(Math.max(args.selected_index || 0, 0), cards.length);
   const [localIndex, setLocalIndex] = useState(selectedIndex);
   const sensors = useSensors(
@@ -161,7 +163,7 @@ function TimelinePlacement({ args }) {
             {cards.map((card, index) => (
               <React.Fragment key={card.id}>
                 {!isReadOnly && index === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
-                <TimelineCard card={card} />
+                <TimelineCard card={card} justPlaced={highlightId !== null && String(card.id) === highlightId} />
                 {!isReadOnly && <InsertionSlot index={index + 1} selected={localIndex === index + 1} />}
               </React.Fragment>
             ))}

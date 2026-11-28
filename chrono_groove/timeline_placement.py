@@ -19,6 +19,7 @@ def timeline_placement(
     key: str,
     qr_code: str | None = None,
     read_only: bool = False,
+    highlight_id: str | None = None,
 ) -> int | None:
     """Render a timeline and return a proposed insertion position when editable."""
     return _timeline_component(
@@ -27,6 +28,7 @@ def timeline_placement(
         selected_index=selected_index,
         qr_code=qr_code,
         read_only=read_only,
+        highlight_id=highlight_id,
         default=selected_index,
         key=key,
     )
