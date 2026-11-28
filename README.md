@@ -47,4 +47,4 @@ npm ci
 npm run build
 ```
 
-Python owns game state and placement rules; the React component handles card dragging and local card flips. See [game rules](GAME_RULES.md), [architecture](ARCHITECTURE.md), and the [year-curation workflow](data/npo_klassiek_top_400_2025/year_curation.csv).
+Python owns game state and placement rules; the React component handles card dragging and local card flips. See [game rules](GAME_RULES.md), [architecture](ARCHITECTURE.md), and the [year-curation workflow](docs/year-curation.md).
