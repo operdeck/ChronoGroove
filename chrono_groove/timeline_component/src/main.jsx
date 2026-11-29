@@ -137,7 +137,7 @@ function TimelinePlacement({ args }) {
       const heightBasedCardWidth = Math.max(128, Math.floor(window.parent.innerHeight * 0.36));
       const cardWidth = Math.min(widthBasedCardWidth, heightBasedCardWidth);
       document.documentElement.style.setProperty("--timeline-card-width", `${cardWidth}px`);
-      Streamlit.setFrameHeight(Math.ceil(cardWidth * 1.4) + (isReadOnly ? 24 : 40));
+      Streamlit.setFrameHeight(Math.ceil(cardWidth * 1.4) + 40);
     }
 
     window.addEventListener("resize", updateFrameHeight);

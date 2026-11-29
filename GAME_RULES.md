@@ -35,6 +35,8 @@ Click any revealed card on a visible timeline to flip it to its QR code. Click i
 
 After reveal, show the card details already used in the catalog UI: year, composer, title, period, genre, fun note, and recording information where available. The year should be the most visually prominent detail.
 
+Keep the scan instruction and reveal result in one persistent status area above the active timeline. The status should always occupy the same space so the primary action buttons do not move between playing and revealed states.
+
 ## Placement and scoring
 
 - A placement is correct when the new card's year is between the years of its immediate neighbors in the chosen position.
