@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    branches:
+      - rebrand/chrono-groove
   pull_request:
   workflow_dispatch:
 
