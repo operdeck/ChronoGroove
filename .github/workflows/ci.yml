@@ -1,11 +1,11 @@
 name: CI
 
 on:
-  # Run on every branch push (this includes merges into the default branch,
-  # whatever it is named) and on every pull request against any base branch.
+  # Validate every pull request against any base branch and every push to the
+  # default branch, so a merge into main is always checked.
   push:
     branches:
-      - "**"
+      - main
   pull_request:
   workflow_dispatch:
 
