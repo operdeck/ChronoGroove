@@ -1,6 +1,7 @@
 """Shared-screen Streamlit interface for starting and playing a game."""
 
 from base64 import b64encode
+from collections import Counter
 from html import escape
 from io import BytesIO
 
@@ -14,7 +15,6 @@ from .game import (
     MAX_TARGET,
     GameState,
     advance_turn,
-    change_target,
     create_game,
     end_game,
     reveal_card,
@@ -25,51 +25,318 @@ from .timeline_placement import timeline_placement
 
 
 GAME_STYLES = """
+.st-key-game_view [data-testid="stVerticalBlock"] { gap: .4rem; }
+[data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 4rem; padding-bottom: 2rem; }
+[data-testid="stMainBlockContainer"]:has(.st-key-game_view) > [data-testid="stVerticalBlock"] { gap: .5rem; }
+.st-key-game_view [data-testid="stButton"] button { min-height: 2.4rem; padding-top: .3rem; padding-bottom: .3rem; }
+.game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid #d8cbbb; }
+.game-hero .game-title { margin: .05rem 0 0; color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
+.game-hero .eyebrow { font-size: .64rem; }
+.game-status { display: flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; color: #52605a; background: rgba(255, 253, 248, .72); border-left: 4px solid #a5b49a; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+.game-status.correct { color: #29492f; background: #e4eadf; border-left-color: #567958; }
+.game-status.wrong { color: #7b3024; background: #f5dfd9; border-left-color: #b34a37; }
+.game-status.ended { color: #52605a; background: #eef1e6; border-left-color: #8a948d; }
+.turn-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; }
+.turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
+.turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
 .game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: #17221f; }
-.game-summary { color: #52605a; font-weight: 700; }
-.opponent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .65rem; margin: .5rem 0 1.5rem; }
-.opponent-seat { min-width: 0; padding: .65rem .75rem; border-bottom: 2px solid #a5b49a; background: rgba(255, 253, 248, .6); }
-.opponent-name { color: #52605a; font-size: .78rem; font-weight: 700; text-transform: uppercase; }
-.opponent-score { color: #c95f3d; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
-.opponent-card { overflow: hidden; color: #52605a; font-size: .72rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-.opponent-card-composer { overflow: hidden; color: #66716b; font-size: .68rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-.result-wrong { padding: .8rem 1rem; color: #7b3024; background: #f5dfd9; border-left: 4px solid #b34a37; }
-.result-correct { padding: .8rem 1rem; color: #29492f; background: #e4eadf; border-left: 4px solid #567958; }
+.scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: #52605a; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.scoreboard-heading span { color: #8a948d; font-size: .66rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .4rem; margin-bottom: .4rem; }
+.score-team { min-width: 0; padding: .42rem .6rem .18rem; background: rgba(255, 253, 248, .72); border: 1px solid #ded4c7; border-radius: 8px; }
+.score-team.active { background: #fffaf3; border-color: #c95f3d; box-shadow: 0 0 0 1px rgba(201, 95, 61, .35); }
+.score-team-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.score-name { color: #17221f; font-size: .8rem; font-weight: 700; }
+.score-playing { margin-left: .35rem; padding: .06rem .3rem; border-radius: 999px; color: #fffdf8; background: #c95f3d; font-size: .56rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: .12rem; }
+.score-count { color: #c95f3d; font-family: 'Playfair Display', serif; font-size: 1.12rem; line-height: 1; white-space: nowrap; }
+.score-target { color: #8a948d; font-family: 'DM Sans', sans-serif; font-size: .66rem; font-weight: 500; }
+.score-staff { display: block; width: 100%; max-width: 190px; height: auto; margin: .08rem auto 0; }
+.score-card-lists { display: grid; gap: .25rem; max-height: 4.4rem; margin-top: .25rem; padding-right: .15rem; overflow-y: auto; }
+.score-card-group { min-width: 0; }
+.score-card-label { color: #8a948d; font-size: .54rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.score-card-line { overflow: hidden; color: #52605a; font-size: .64rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.score-card-line strong { color: #17221f; }
+.score-card-line.lost { color: #8b4a3e; }
+.score-card-line.lost strong { color: #b34a37; }
+.score-staff line { stroke: #a5b49a; stroke-width: 1; }
+.score-staff .score-ledger { stroke: #8a948d; }
+.score-staff .score-stem { stroke: #52605a; stroke-width: 1.6; }
+.score-staff .score-note { fill: #c95f3d; }
+.score-staff .score-clef { fill: #52605a; font-family: 'Noto Music', 'Bravura', 'Apple Symbols', 'Arial Unicode MS', serif; font-size: 56px; }
+.practice-tip { display: flex; gap: .45rem; align-items: flex-start; margin: .35rem 0 .8rem; padding: .6rem .8rem; color: #3e5143; background: #eef1e6; border-left: 4px solid #9cae91; font-weight: 700; }
+.practice-note { color: #c95f3d; font-size: 1.1rem; line-height: 1.2; }
+.result-section-label { margin: .9rem 0 .4rem; color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.result-missed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; margin-bottom: .9rem; }
+.result-missed-card { display: flex; gap: .7rem; align-items: flex-start; min-width: 0; padding: .55rem .7rem; background: #fbf1ee; border-left: 3px solid #b34a37; border-radius: 4px; }
+.result-missed-year { color: #b34a37; font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1; }
+.result-missed-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: .92rem; font-weight: 700; line-height: 1.2; }
+.result-missed-meta { margin-top: .15rem; overflow: hidden; color: #66716b; font-size: .72rem; line-height: 1.3; text-overflow: ellipsis; }
+@media (max-height: 840px) {
+  [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 3.5rem; }
+  .game-hero { padding-bottom: .2rem; }
+  .game-hero .game-title { font-size: 1.45rem; }
+  .game-hero .eyebrow { display: none; }
+  .scoreboard-heading { margin-top: .05rem; }
+  .score-staff { max-width: 125px; }
+  .score-card-lists { display: grid; gap: .1rem; max-height: none; overflow: visible; }
+  .score-card-group { display: flex; align-items: baseline; gap: .3rem; min-width: 0; overflow-x: auto; }
+  .score-card-label { flex: 0 0 auto; }
+  .score-card-line { flex: 0 0 auto; max-width: 12rem; }
+  .score-team { padding-top: .35rem; padding-bottom: .08rem; }
+  .st-key-game_view [data-testid="stButton"] { margin-top: -.4rem; }
+}
+@media (max-width: 600px) {
+  .game-status { min-height: 4.6rem; align-items: flex-start; }
+}
 """
+
+
+_C_MAJOR_NOTES = (
+    ("C4", 74),
+    ("D4", 69),
+    ("E4", 64),
+    ("F4", 59),
+    ("G4", 54),
+    ("A4", 49),
+    ("B4", 44),
+    ("C5", 39),
+    ("D5", 34),
+    ("E5", 29),
+    ("F5", 24),
+    ("G5", 19),
+    ("A5", 14),
+    ("B5", 9),
+    ("C6", 4),
+)
+
+
+def _score_staff_svg(count: int) -> str:
+    """Draw one fixed ascending C-major note per accepted card, C4 to C6."""
+    shown = max(0, min(count, len(_C_MAJOR_NOTES)))
+    width = 260
+    staff_y = (24, 34, 44, 54, 64)
+    x_start, x_end = 64, 242
+    x_step = (x_end - x_start) / (len(_C_MAJOR_NOTES) - 1)
+    note_label = "note" if shown == 1 else "notes"
+    parts = [
+        f'<svg class="score-staff" viewBox="0 0 {width} 84" role="img" aria-label="{shown} {note_label} on a treble staff">',
+        f"<title>{shown} of {len(_C_MAJOR_NOTES)} notes</title>",
+    ]
+    parts.extend(f'<line x1="14" y1="{y}" x2="246" y2="{y}" />' for y in staff_y)
+    parts.append('<text class="score-clef" x="16" y="69" aria-hidden="true">\U0001D11E</text>')
+    for index, (name, y) in enumerate(_C_MAJOR_NOTES[:shown]):
+        x = x_start + index * x_step
+        if name in {"C4", "C6"}:
+            parts.append(f'<line class="score-ledger" x1="{x - 9:.1f}" y1="{y}" x2="{x + 9:.1f}" y2="{y}" />')
+        stem_end = y - 25 if y >= 44 else y + 25
+        parts.append(
+            f'<line class="score-stem" x1="{x + 4.6:.1f}" y1="{y}" x2="{x + 4.6:.1f}" y2="{stem_end}" />'
+        )
+        parts.append(
+            f'<ellipse class="score-note" cx="{x:.1f}" cy="{y}" rx="5.2" ry="3.6" transform="rotate(-20 {x:.1f} {y})" />'
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _score_card_lines(cards: list[dict], *, lost: bool = False) -> str:
+    class_name = "score-card-line lost" if lost else "score-card-line"
+    return "".join(
+        f'<div class="{class_name}" title="{escape(card["title"])}">'
+        f'<strong>{escape(str(card["year"]))}</strong> {escape(card["title"])}</div>'
+        for card in cards
+    )
+
+
+def _score_card_lists(game: GameState, seat_index: int) -> str:
+    won = game.seats[seat_index].cards
+    lost = [
+        attempt.card
+        for attempt in game.attempts
+        if attempt.seat_index == seat_index and not attempt.correct
+    ]
+    groups = []
+    if won:
+        groups.append(
+            f'<div class="score-card-group"><div class="score-card-label">Won</div>{_score_card_lines(won)}</div>'
+        )
+    if lost:
+        groups.append(
+            f'<div class="score-card-group"><div class="score-card-label">Lost</div>{_score_card_lines(lost, lost=True)}</div>'
+        )
+    return f'<div class="score-card-lists">{"".join(groups)}</div>' if groups else ""
+
+
+def render_team_scores(game: GameState) -> None:
+    """Show every seat's accepted-card count as an ascending note sequence."""
+    teams = []
+    for index, seat in enumerate(game.seats):
+        count = len(seat.cards)
+        active = index == game.active_seat_index
+        badge = '<span class="score-playing">Up now</span>' if active else ""
+        teams.append(
+            f'<div class="score-team{" active" if active else ""}">'
+            f'<div class="score-team-header"><div class="score-name">{escape(seat.name)}{badge}</div>'
+            f'<div class="score-count">{count} <span class="score-target">/ {game.target}</span></div></div>'
+            f"{_score_staff_svg(count)}{_score_card_lists(game, index)}</div>"
+        )
+    st.markdown(
+        '<div class="scoreboard"><div class="scoreboard-heading">Team scores '
+        '<span>One note per accepted card · C4 to C6</span></div>'
+        f'<div class="score-grid">{"".join(teams)}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _top_category(values) -> str | None:
+    counts = Counter(value.strip() for value in values if value and value.strip())
+    if not counts:
+        return None
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))[0][0]
+
+
+def _period_label(period: str) -> str:
+    lowered = period.lower()
+    if "/" in period or lowered.endswith("era") or lowered.endswith("century"):
+        return period
+    return f"{period}-era"
+
+
+def practice_suggestion(missed_cards: list[dict]) -> str:
+    """Suggest practice from missed-card metadata, with a playful fallback."""
+    if not missed_cards:
+        return "No missed cards—keep the groove going!"
+    period = _top_category(card.get("period") for card in missed_cards)
+    if period:
+        return f"Practice placing {_period_label(period)} tracks."
+    genre = _top_category(card.get("genre") for card in missed_cards)
+    if genre:
+        return f"Practice placing {genre} tracks."
+    return "Keep the beat: practice a few more timeline placements."
+
+
+def _missed_cards_markup(cards: list[dict]) -> str:
+    rows = []
+    for card in cards:
+        meta = " · ".join(
+            value for value in (card.get("composer", ""), card.get("period", ""), card.get("genre", "")) if value
+        )
+        rows.append(
+            f'<div class="result-missed-card"><div class="result-missed-year">{escape(str(card["year"]))}</div>'
+            f'<div><div class="result-missed-title">{escape(card["title"])}</div>'
+            f'<div class="result-missed-meta">{escape(meta)}</div></div></div>'
+        )
+    return f'<div class="result-missed-grid">{"".join(rows)}</div>'
+
+
+def _render_results(game: GameState) -> None:
+    st.markdown('<h2 class="game-heading">Results</h2>', unsafe_allow_html=True)
+    for index, seat in enumerate(game.seats):
+        attempts = [attempt for attempt in game.attempts if attempt.seat_index == index]
+        missed = [attempt.card for attempt in attempts if not attempt.correct]
+        card_label = "card" if len(seat.cards) == 1 else "cards"
+        miss_label = "miss" if len(missed) == 1 else "misses"
+        st.markdown(f'<h3 class="game-heading">{escape(seat.name)}</h3>', unsafe_allow_html=True)
+        st.caption(f"{len(seat.cards)} correct {card_label} · {len(missed)} {miss_label}")
+        st.markdown(
+            f'<div class="practice-tip"><span class="practice-note" aria-hidden="true">♪</span> '
+            f"{escape(practice_suggestion(missed))}</div>",
+            unsafe_allow_html=True,
+        )
+        st.markdown('<div class="result-section-label">Correct cards</div>', unsafe_allow_html=True)
+        if seat.cards:
+            _render_read_only_timeline(
+                seat.cards,
+                key=f"final-seat-{index}",
+                highlight_id=correct_reveal_highlight_id(game) if index == game.winner_index else None,
+            )
+        else:
+            st.caption("No correct cards.")
+        st.markdown('<div class="result-section-label">Missed cards</div>', unsafe_allow_html=True)
+        if missed:
+            st.markdown(_missed_cards_markup(missed), unsafe_allow_html=True)
+        else:
+            st.caption("No missed cards.")
+
+
+def _render_game_status(game: GameState | None) -> None:
+    """Render the persistent instruction/result line above the active timeline."""
+    if game is None:
+        text, tone = "Choose teams and target in the sidebar, then start the game.", ""
+    elif game.phase == "playing":
+        text, tone = "Scan the track with a separate phone, place the hidden card, then reveal its year.", ""
+    elif game.phase == "revealed":
+        if game.last_correct:
+            text, tone = f"Correct. {game.active_seat.name} collected the card.", " correct"
+        else:
+            text, tone = "Not quite. The card stays in the timeline with a red cross until the next turn.", " wrong"
+    elif game.phase == "complete":
+        winner = game.seats[game.winner_index]
+        card_label = "card" if len(winner.cards) == 1 else "cards"
+        text, tone = f"{winner.name} wins with {len(winner.cards)} {card_label}!", " correct"
+    else:
+        if game.end_reason == "deck_exhausted":
+            text = "The draw pile is empty. The game ended without a winner."
+        else:
+            text = "Game ended by the players. No winner was declared."
+        tone = " ended"
+    st.markdown(f'<div class="game-status{tone}">{escape(text)}</div>', unsafe_allow_html=True)
 
 
 def render_game_view() -> None:
     st.markdown(f"<style>{GAME_STYLES}</style>", unsafe_allow_html=True)
-    st.markdown(
-        '<div class="hero"><div class="eyebrow">Shared-screen game</div><h1>Build the timeline</h1><p>Scan the track with a separate phone, place the hidden card, then reveal its year.</p></div>',
-        unsafe_allow_html=True,
-    )
-    game: GameState | None = st.session_state.get("game_state")
-    if game is None:
-        _render_setup()
-        return
+    with st.container(key="game_view", gap="small"):
+        st.markdown(
+            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game</div>'
+            '<div class="game-title" role="heading" aria-level="1">Build the timeline</div></div></div>',
+            unsafe_allow_html=True,
+        )
+        game: GameState | None = st.session_state.get("game_state")
+        _render_game_status(game)
+        if game is None:
+            seat_count, target = _render_setup_sidebar()
+            _render_setup(seat_count, target)
+            return
 
-    if game.phase in {"playing", "revealed"}:
-        _render_target_selector(game)
+        if game.phase == "playing":
+            _render_active_turn(game)
+        elif game.phase == "revealed":
+            _render_revealed_turn(game)
+        elif game.phase == "complete":
+            _render_complete_game(game)
+        else:
+            _render_ended_game(game)
 
-    if game.phase == "playing":
-        _render_active_turn(game)
-    elif game.phase == "revealed":
-        _render_revealed_turn(game)
-    elif game.phase == "complete":
-        _render_complete_game(game)
-    else:
-        _render_ended_game(game)
+        if game.phase in {"playing", "revealed"}:
+            render_team_scores(game)
 
-    _render_game_controls(game)
+        _render_game_controls(game)
 
 
-def _render_setup() -> None:
-    st.subheader("Set up a game")
-    seat_count = st.selectbox("Players or teams", range(1, MAX_SEATS + 1), index=1, key="setup_seat_count")
+def _render_setup_sidebar() -> tuple[int, int]:
+    with st.sidebar:
+        st.header("Game setup")
+        seat_count = st.selectbox(
+            "Teams",
+            range(1, MAX_SEATS + 1),
+            index=1,
+            key="setup_seat_count",
+        )
+        target = st.select_slider(
+            "Cards to win",
+            options=range(1, MAX_TARGET + 1),
+            value=8,
+            key="setup_target",
+        )
+        st.caption("Team names are assigned on the setup page.")
+    return seat_count, target
+
+
+def _render_setup(seat_count: int, target: int) -> None:
+    st.subheader("Team names")
+    st.caption(f"{seat_count} teams · target {target} cards")
     with st.form("game_setup"):
         names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
-        target = st.select_slider("Cards to win", options=range(1, MAX_TARGET + 1), value=8, key="setup_target")
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
         tracklist_id = st.session_state.get("selected_tracklist_id", DEFAULT_TRACKLIST_ID)
@@ -82,29 +349,21 @@ def _render_setup() -> None:
         st.session_state.game_state = game
         st.session_state.game_tracklist_id = tracklist_id
         st.session_state.end_game_confirmation = False
-        st.session_state.pop("live_target", None)
         st.rerun()
 
 
-def _render_target_selector(game: GameState) -> None:
-    highest_score = max(len(seat.cards) for seat in game.seats)
-    minimum_target = max(1, highest_score + 1)
-    options = tuple(range(minimum_target, MAX_TARGET + 1))
-    st.markdown(f'<div class="game-summary">Target: {game.target} cards</div>', unsafe_allow_html=True)
-    target = st.select_slider(
-        "Cards to win",
-        options=options,
-        value=game.target,
-        key="live_target",
+def _render_turn_heading(game: GameState) -> None:
+    seat = game.active_seat
+    st.markdown(
+        f'<div class="turn-heading"><div class="turn-title" role="heading" aria-level="2">{escape(seat.name)}’s turn</div>'
+        f"<span>{len(seat.cards)} / {game.target} cards</span></div>",
+        unsafe_allow_html=True,
     )
-    if target != game.target:
-        change_target(game, target)
 
 
 def _render_active_turn(game: GameState) -> None:
+    _render_turn_heading(game)
     seat = game.active_seat
-    st.markdown(f'<h2 class="game-heading">{escape(seat.name)}\'s turn</h2>', unsafe_allow_html=True)
-    st.caption(f"Collection: {len(seat.cards)} / {game.target}")
 
     qr_data_url = _qr_data_url(game.active_card)
 
@@ -116,7 +375,7 @@ def _render_active_turn(game: GameState) -> None:
         timeline_cards,
         {"id": str(game.active_card["id"])},
         game.insertion_index,
-        key=f"timeline-placement-{game.turn_number}",
+        key="active-timeline",
         qr_code=qr_data_url,
     )
     if isinstance(proposed_index, int) and not isinstance(proposed_index, bool):
@@ -126,36 +385,17 @@ def _render_active_turn(game: GameState) -> None:
         reveal_card(game)
         st.rerun()
 
-    _render_other_seats(game)
-
 
 def _render_revealed_turn(game: GameState) -> None:
-    seat = game.active_seat
-    if game.last_correct:
-        st.markdown(
-            f'<div class="result-correct">Correct. {escape(seat.name)} collected the card.</div>',
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown(
-            '<div class="result-wrong">Not quite. The card is revealed but was not added to the collection.</div>',
-            unsafe_allow_html=True,
-        )
-        st.markdown('<h3 class="game-heading">Revealed card</h3>', unsafe_allow_html=True)
-        _render_read_only_timeline(
-            [game.active_card],
-            key=f"wrong-card-{game.turn_number}",
-            highlight_id=incorrect_reveal_highlight_id(game),
-            highlight_status="incorrect",
-        )
+    _render_turn_heading(game)
+    highlight_status = None if game.last_correct else "incorrect"
 
     _render_full_timeline(
-        seat.name,
-        seat.cards,
-        key=f"revealed-seat-{game.active_seat_index}",
-        highlight_id=correct_reveal_highlight_id(game),
+        revealed_timeline_cards(game),
+        key="active-timeline",
+        highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
+        highlight_status=highlight_status,
     )
-    _render_other_seats(game)
     if len(game.seats) == 1:
         if st.button("Next turn", type="primary"):
             advance_turn(game)
@@ -185,30 +425,31 @@ def incorrect_reveal_highlight_id(game: GameState) -> str | None:
     return None
 
 
+def revealed_timeline_cards(game: GameState) -> list[dict]:
+    """Return the accepted timeline, plus the attempted card at its position after a miss."""
+    if game.phase != "revealed" or game.last_correct:
+        return game.active_seat.cards
+    cards = list(game.active_seat.cards)
+    cards.insert(game.insertion_index, game.active_card)
+    return cards
+
+
 def _render_complete_game(game: GameState) -> None:
-    winner = game.seats[game.winner_index]
-    card_label = "card" if len(winner.cards) == 1 else "cards"
-    st.success(f"{winner.name} wins with {len(winner.cards)} {card_label}!")
-    _render_all_timelines(game, highlight_id=correct_reveal_highlight_id(game))
+    _render_results(game)
 
 
 def _render_ended_game(game: GameState) -> None:
-    st.info("Game ended. No winner was declared.")
-    _render_all_timelines(game)
+    _render_results(game)
 
 
 def _render_full_timeline(
-    name: str,
     cards: list[dict],
     *,
     key: str,
     highlight_id: str | None = None,
+    highlight_status: str | None = None,
 ) -> None:
-    st.markdown(
-        f'<h3 class="game-heading">{escape(name)}\'s timeline</h3>',
-        unsafe_allow_html=True,
-    )
-    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id)
+    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id, highlight_status=highlight_status)
 
 
 def _render_read_only_timeline(
@@ -224,7 +465,7 @@ def _render_read_only_timeline(
         [timeline_card_payload(card) for card in cards],
         None,
         0,
-        key=f"read-only-{key}",
+        key=key,
         read_only=True,
         highlight_id=highlight_id,
         highlight_status=highlight_status,
@@ -261,33 +502,6 @@ def _qr_data_url(card: dict) -> str | None:
     return f"data:image/png;base64,{b64encode(qr_image).decode('ascii')}"
 
 
-def _render_all_timelines(game: GameState, *, highlight_id: str | None = None) -> None:
-    for index, seat in enumerate(game.seats):
-        card_label = "card" if len(seat.cards) == 1 else "cards"
-        st.markdown(f"### {seat.name}: {len(seat.cards)} {card_label}")
-        _render_full_timeline(seat.name, seat.cards, key=f"final-seat-{index}", highlight_id=highlight_id)
-
-
-def _render_other_seats(game: GameState) -> None:
-    other_seats = [seat for index, seat in enumerate(game.seats) if index != game.active_seat_index]
-    if not other_seats:
-        return
-
-    summaries = []
-    for seat in other_seats:
-        card_label = "card" if len(seat.cards) == 1 else "cards"
-        cards = "".join(
-            f'<div class="opponent-card"><strong>{escape(str(card["year"]))}</strong> {escape(card["title"])}</div>'
-            f'<div class="opponent-card-composer">{escape(card["composer"])}</div>'
-            for card in seat.cards
-        )
-        summaries.append(
-            f'<div class="opponent-seat"><div class="opponent-name">{escape(seat.name)}</div>'
-            f'<div class="opponent-score">{len(seat.cards)} {card_label}</div>{cards}</div>'
-        )
-    st.markdown("".join(summaries), unsafe_allow_html=True)
-
-
 def _render_game_controls(game: GameState) -> None:
     confirmation = st.session_state.get("game_confirmation")
     if confirmation == "end":
@@ -312,7 +526,6 @@ def _render_game_controls(game: GameState) -> None:
                 list(load_catalog(tracklist_id).iter_rows(named=True)),
             )
             st.session_state.pop("game_confirmation", None)
-            st.session_state.pop("live_target", None)
             st.rerun()
         if cancel.button("Keep playing"):
             st.session_state.pop("game_confirmation", None)
@@ -337,6 +550,5 @@ def _render_game_controls(game: GameState) -> None:
         st.session_state.game_state = None
         st.session_state.pop("game_tracklist_id", None)
         st.session_state.pop("game_confirmation", None)
-        st.session_state.pop("live_target", None)
         st.session_state.pop("setup_target", None)
         st.rerun()

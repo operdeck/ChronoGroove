@@ -17,6 +17,14 @@ class GameSeat:
 
 
 @dataclass
+class GameAttempt:
+    seat_index: int
+    card: dict
+    correct: bool
+    turn_number: int
+
+
+@dataclass
 class GameState:
     seats: list[GameSeat]
     target: int
@@ -29,6 +37,7 @@ class GameState:
     winner_index: int | None = None
     end_reason: str | None = None
     turn_number: int = 1
+    attempts: list[GameAttempt] = field(default_factory=list)
 
     @property
     def active_seat(self) -> GameSeat:
@@ -104,6 +113,14 @@ def reveal_card(game: GameState) -> bool:
 
     is_correct = placement_is_correct(game.active_seat.cards, game.active_card, game.insertion_index)
     game.last_correct = is_correct
+    game.attempts.append(
+        GameAttempt(
+            seat_index=game.active_seat_index,
+            card=dict(game.active_card),
+            correct=is_correct,
+            turn_number=game.turn_number,
+        )
+    )
     if is_correct:
         game.active_seat.cards.insert(game.insertion_index, game.active_card)
         if len(game.active_seat.cards) >= game.target:
@@ -112,17 +129,6 @@ def reveal_card(game: GameState) -> bool:
             return True
     game.phase = "revealed"
     return is_correct
-
-
-def change_target(game: GameState, target: int) -> None:
-    if game.phase not in ACTIVE_PHASES:
-        raise ValueError("The target can only change during an active game")
-    if not MIN_TARGET <= target <= MAX_TARGET:
-        raise ValueError(f"The target must be between {MIN_TARGET} and {MAX_TARGET}")
-    highest_score = max(len(seat.cards) for seat in game.seats)
-    if target <= highest_score:
-        raise ValueError("The target must be higher than every current collection")
-    game.target = target
 
 
 def advance_turn(game: GameState, *, same_seat: bool = False) -> None:

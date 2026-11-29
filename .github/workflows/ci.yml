@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - rebrand/chrono-groove
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python 3.13 tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python 3.13
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen --python 3.13
+
+      - name: Run Python tests
+        run: uv run --python 3.13 pytest
+
+  timeline-component:
+    name: Timeline component rebuild
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chrono_groove/timeline_component/package-lock.json
+
+      - name: Install component dependencies
+        working-directory: chrono_groove/timeline_component
+        run: npm ci
+
+      - name: Rebuild the timeline component
+        working-directory: chrono_groove/timeline_component
+        run: npm run build
+
+      - name: Test that the checked-in build is current
+        run: |
+          if [ -n "$(git status --porcelain -- chrono_groove/timeline_component/build)" ]; then
+            git status --short -- chrono_groove/timeline_component/build
+            echo "::error::Timeline component build is stale. Run npm run build and commit chrono_groove/timeline_component/build."
+            exit 1
+          fi

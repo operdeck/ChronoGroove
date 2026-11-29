@@ -3,10 +3,10 @@ from random import Random
 import pytest
 
 from chrono_groove.game import (
+    GameAttempt,
     GameSeat,
     GameState,
     advance_turn,
-    change_target,
     create_game,
     end_game,
     placement_is_correct,
@@ -17,8 +17,12 @@ from chrono_groove.game import (
 from chrono_groove.game_ui import (
     _qr_data_url,
     _qr_image_bytes,
+    _score_card_lists,
+    _score_staff_svg,
     correct_reveal_highlight_id,
     incorrect_reveal_highlight_id,
+    practice_suggestion,
+    revealed_timeline_cards,
     timeline_card_payload,
 )
 
@@ -47,6 +51,7 @@ def test_create_game_randomizes_start_and_draws_only_verified_playable_cards():
     assert game.active_card["id"] == "one"
     assert game.draw_pile == []
     assert all(seat.cards == [] for seat in game.seats)
+    assert game.attempts == []
 
 
 def test_create_game_validates_seats_target_and_names():
@@ -98,11 +103,13 @@ def test_wrong_reveal_keeps_timeline_and_correct_reveal_can_win():
 
     assert reveal_card(game) is False
     assert [item["id"] for item in game.active_seat.cards] == ["left", "right"]
+    assert [item["id"] for item in revealed_timeline_cards(game)] == ["left", "wrong", "right"]
     assert game.phase == "revealed"
     advance_turn(game)
     assert game.active_seat.name == "B"
     assert game.active_card["id"] == "next"
     assert game.phase == "playing"
+    assert [item["id"] for item in revealed_timeline_cards(game)] == []
 
     game.target = 1
     game.active_card = card("winner", 1700)
@@ -154,15 +161,76 @@ def test_winning_card_keeps_its_highlight_on_the_completion_screen():
     assert incorrect_reveal_highlight_id(game) is None
 
 
-def test_target_must_be_above_all_current_scores_and_cannot_exceed_15():
-    game = game_with([GameSeat("A", [card("one", 1700), card("two", 1800)]), GameSeat("B")])
+def test_restart_clears_attempt_history_and_scores():
+    game = game_with([GameSeat("A")], target=5)
+    game.active_card = card("placed", 1700)
+    game.insertion_index = 0
+    assert reveal_card(game) is True
+    assert len(game.attempts) == 1
 
-    with pytest.raises(ValueError):
-        change_target(game, 2)
-    with pytest.raises(ValueError):
-        change_target(game, 16)
-    change_target(game, 3)
-    assert game.target == 3
+    restarted = restart_game(game, [card("fresh", 1800)], rng=Random(1))
+
+    assert restarted.attempts == []
+    assert restarted.seats[0].cards == []
+
+
+def test_reveal_records_correct_and_incorrect_attempts_for_results():
+    game = game_with([GameSeat("A"), GameSeat("B")])
+    game.active_card = card("good", 1700)
+    game.insertion_index = 0
+
+    assert reveal_card(game) is True
+    assert len(game.attempts) == 1
+    first = game.attempts[0]
+    assert isinstance(first, GameAttempt)
+    assert first.seat_index == 0
+    assert first.card["id"] == "good"
+    assert first.correct is True
+    assert first.turn_number == 1
+
+    advance_turn(game, same_seat=True)
+    game.active_card = card("bad", 1600)
+    game.insertion_index = 1
+    assert reveal_card(game) is False
+    assert len(game.attempts) == 2
+    second = game.attempts[1]
+    assert second.seat_index == 0
+    assert second.card["id"] == "bad"
+    assert second.correct is False
+    assert second.turn_number == 2
+
+
+def test_score_staff_draws_one_note_per_accepted_card_up_to_15():
+    assert _score_staff_svg(0).count("<ellipse") == 0
+    assert _score_staff_svg(1).count("<ellipse") == 1
+    assert _score_staff_svg(15).count("<ellipse") == 15
+    assert _score_staff_svg(99).count("<ellipse") == 15
+
+
+def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
+    romantic = {"period": "Romantic", "genre": "Orchestral"}
+    modern = {"period": "Modern/Contemporary", "genre": "Chamber"}
+
+    assert practice_suggestion([]) == "No missed cards—keep the groove going!"
+    assert practice_suggestion([romantic, romantic, modern]) == "Practice placing Romantic-era tracks."
+    assert practice_suggestion([modern]) == "Practice placing Modern/Contemporary tracks."
+    assert practice_suggestion([{"period": "", "genre": "Chamber"}, {"genre": "Chamber"}]) == (
+        "Practice placing Chamber tracks."
+    )
+    assert practice_suggestion([{"period": "", "genre": ""}, {}]) == (
+        "Keep the beat: practice a few more timeline placements."
+    )
+
+
+def test_score_card_lists_show_won_and_lost_cards_without_repeating_counts():
+    game = game_with([GameSeat("A", [{**card("won", 1700), "title": "Won work"}])])
+    game.attempts = [GameAttempt(0, {**card("lost", 1600), "title": "Lost work"}, False, 1)]
+
+    markup = _score_card_lists(game, 0)
+
+    assert "Won" in markup and "1700" in markup and "Won work" in markup
+    assert "Lost" in markup and "1600" in markup and "Lost work" in markup
+    assert "1 card" not in markup and "0 cards" not in markup
 
 
 def test_end_game_has_no_winner_and_cannot_be_ended_twice():
