@@ -22,6 +22,7 @@
 - Run the app: `uv run streamlit run app.py`
 - Build the drag component: `cd chrono_groove/timeline_component && npm ci && npm run build`
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
+- CI (`.github/workflows/ci.yml`) runs on every pull request and every branch push, so merges into the default branch are always validated. Do not narrow it to a single branch name.
 
 ## Change Conventions
 - Use feature branches; do not commit directly to the default or shared branch. The configured GitHub remote is `git@github.com:operdeck/ChronoGroove.git`.

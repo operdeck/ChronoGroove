@@ -1,14 +1,20 @@
 name: CI
 
 on:
+  # Run on every branch push (this includes merges into the default branch,
+  # whatever it is named) and on every pull request against any base branch.
   push:
     branches:
-      - rebrand/chrono-groove
+      - "**"
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   python:
