@@ -1,10 +1,11 @@
 """Choose one Spotify track automatically for every unresolved work.
 
 Requires SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in the environment.
-Spotify's search ranking supplies the default recording choice; the NPO
-playlist IDs remain preferred when already present.
+Spotify's search ranking supplies the default recording choice; playlist IDs
+already present remain preferred.
 """
 
+import argparse
 import base64
 import csv
 import json
@@ -50,9 +51,9 @@ def search_track(token: str, composer: str, title: str) -> dict | None:
     return items[0] if items else None
 
 
-def main() -> None:
+def main(data_path: Path = DATA_PATH) -> None:
     token = spotify_token()
-    with DATA_PATH.open(newline="", encoding="utf-8") as handle:
+    with data_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
     selected = 0
@@ -66,7 +67,7 @@ def main() -> None:
             row["spotify_recording"] = f"{track['artists'][0]['name']} - {track['name']}"
             selected += 1
 
-    with DATA_PATH.open("w", newline="", encoding="utf-8") as handle:
+    with data_path.open("w", newline="", encoding="utf-8") as handle:
         fieldnames = list(rows[0].keys())
         for field in ("spotify_track_id", "spotify_source", "spotify_recording"):
             if field not in fieldnames:
@@ -78,4 +79,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Fill missing Spotify track IDs through Spotify search.")
+    parser.add_argument(
+        "--data-path",
+        type=Path,
+        default=DATA_PATH,
+        help="Catalog works.csv to enrich (default: bundled NPO Klassiek Top 400 2025)",
+    )
+    arguments = parser.parse_args()
+    main(arguments.data_path)
