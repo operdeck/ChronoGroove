@@ -22,7 +22,7 @@ The app includes its built timeline component; Node.js is only needed when rebui
 ## How a turn works
 
 1. Use the setup sidebar to choose 1 to 5 teams and a target score, name the teams, then start the game.
-2. Scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), the Spotify QR player, and listen to the track.
+2. Scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), a Spotify QR player, and listen to the track.
 3. Place the hidden card in the timeline, then reveal it.
 4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card stays in that team's timeline with a red cross and outline until the next turn, without joining the collection. The first team to reach the target wins.
 5. The scan instruction and reveal result share one fixed status area, so the action buttons stay in place between playing and revealed states.
