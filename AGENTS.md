@@ -22,10 +22,10 @@
 - Run the app: `uv run streamlit run app.py`
 - Build the drag component: `cd chrono_groove/timeline_component && npm ci && npm run build`
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
-- CI (`.github/workflows/ci.yml`) runs on every pull request and every branch push, so merges into the default branch are always validated. Do not narrow it to a single branch name.
+- CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
 
 ## Change Conventions
-- Use feature branches; do not commit directly to the default or shared branch. The configured GitHub remote is `git@github.com:operdeck/ChronoGroove.git`.
+- The default branch is `main`. Use feature branches and open a pull request against `main`; do not commit directly to `main`. The configured GitHub remote is `origin` (`https://github.com/operdeck/ChronoGroove.git`).
 - Commit each completed coherent change after its focused validation passes; do not defer finished work. Keep commits small and focused, group only related code, tests, documentation, and generated artifacts, and keep unrelated or pre-existing work out of the commit.
 - Never commit `.spotify_credentials.json`, API keys, tokens, or other credentials. Keep credentials in ignored local configuration or environment variables.
 
