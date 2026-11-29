@@ -1,4 +1,4 @@
-"""Attach exact Spotify track IDs from the published NPO Top 400 playlist."""
+"""Attach exact Spotify track IDs from a public playlist to a tracklist catalog."""
 
 import argparse
 import csv
@@ -287,30 +287,39 @@ def matching_tracks_unique(rows: list[dict], tracks: list[dict]) -> list[dict]:
     return [tracks[track_index] for track_index in assignment]
 
 
-def apply_track_overrides(rows: list[dict], tracks: list[dict]) -> list[dict]:
+def apply_track_overrides(rows: list[dict], tracks: list[dict], *, enabled: bool = True) -> list[dict]:
+    if not enabled:
+        return tracks
     return [TRACK_OVERRIDES.get(row["id"], track) for row, track in zip(rows, tracks, strict=True)]
 
 
-def main(playlist_url: str = PLAYLIST_URL, tracks_json: Path | None = None) -> None:
+def main(playlist_url: str = PLAYLIST_URL, tracks_json: Path | None = None, data_path: Path = DATA_PATH) -> None:
     if tracks_json:
         with tracks_json.open(encoding="utf-8") as handle:
             tracks = json.load(handle)
     else:
         tracks = fetch_tracks(playlist_url)
-    with DATA_PATH.open(newline="", encoding="utf-8") as handle:
+    with data_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
-    matched_tracks = apply_track_overrides(rows, matching_tracks_unique(rows, tracks))
+    bundled_tracklist = data_path.resolve() == DATA_PATH.resolve()
+    matched_tracks = apply_track_overrides(
+        rows,
+        matching_tracks_unique(rows, tracks),
+        enabled=bundled_tracklist,
+    )
+    source_label = "NPO Klassiek Top 400 2025 playlist" if bundled_tracklist else "Spotify playlist"
     for row, track in zip(rows, matched_tracks, strict=True):
         track_id = track["uri"].rsplit(":", 1)[-1] if track else ""
         row["spotify_track_id"] = track_id
-        row["spotify_source"] = track.get("source", "NPO Klassiek Top 400 2025 playlist, unique title/composer match")
+        row["spotify_source"] = track.get("source", f"{source_label}, unique title/composer match")
         row["spotify_recording"] = f"{track['subtitle']} - {track['title']}" if track else ""
 
-    with DATA_PATH.open("w", newline="", encoding="utf-8") as handle:
+    with data_path.open("w", newline="", encoding="utf-8") as handle:
         fieldnames = list(rows[0].keys())
-        if "spotify_track_id" not in fieldnames:
-            fieldnames.extend(["spotify_track_id", "spotify_source"])
+        for field in ("spotify_track_id", "spotify_source", "spotify_recording"):
+            if field not in fieldnames:
+                fieldnames.append(field)
         writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -321,5 +330,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Attach Spotify tracks from a public playlist.")
     parser.add_argument("--playlist-url", default=PLAYLIST_URL, help="Spotify playlist URL or spotify:playlist URI")
     parser.add_argument("--tracks-json", type=Path, help="Use a previously fetched playlist track snapshot")
+    parser.add_argument(
+        "--data-path",
+        type=Path,
+        default=DATA_PATH,
+        help="Catalog works.csv to enrich (default: bundled NPO Klassiek Top 400 2025)",
+    )
     arguments = parser.parse_args()
-    main(arguments.playlist_url, arguments.tracks_json)
+    main(arguments.playlist_url, arguments.tracks_json, arguments.data_path)

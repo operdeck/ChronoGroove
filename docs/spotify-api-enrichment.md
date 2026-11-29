@@ -1,6 +1,6 @@
 # Optional Spotify API enrichment
 
-Running the app does not require Spotify credentials. The enrichment scripts use Spotify's Client Credentials flow to fetch playlist tracks and to fill missing exact track links in `data/npo_klassiek_top_400_2025/works.csv`.
+Running the app does not require Spotify credentials. The enrichment scripts use Spotify's Client Credentials flow to fetch playlist tracks and to fill missing exact track links. By default they target the bundled tracklist at `data/npo_klassiek_top_400_2025/works.csv`; use `--data-path` to enrich another tracklist's `works.csv`.
 
 ## Create Spotify credentials
 
@@ -29,13 +29,23 @@ Running the app does not require Spotify credentials. The enrichment scripts use
 
 ## Run enrichment
 
-From the repository root:
+From the repository root, run the bundled NPO Klassiek Top 400 tracklist:
 
 ```bash
 uv run python scripts/enrich_spotify_playlist.py
 uv run python scripts/enrich_spotify_api.py
 ```
 
-The playlist script attaches exact tracks from the bundled NPO Klassiek Top 400 playlist. The API script searches Spotify for works that still have no `spotify_track_id` and records the top result.
+For another tracklist, pass its `works.csv` and playlist URL:
 
-Both scripts rewrite `works.csv`. The Streamlit app only reads that file, so restart the app after enrichment to pick up newly linked tracks. The running app itself never reads Spotify credentials or calls the Spotify API.
+```bash
+uv run python scripts/enrich_spotify_playlist.py \
+  --data-path data/<tracklist>/works.csv \
+  --playlist-url https://open.spotify.com/playlist/<playlist-id>
+
+uv run python scripts/enrich_spotify_api.py --data-path data/<tracklist>/works.csv
+```
+
+The playlist script attaches exact tracks from the configured playlist. The API script searches Spotify for works that still have no `spotify_track_id` and records the top result. The bundled NPO tracklist also applies its curated track overrides; other tracklists use title/composer matching only.
+
+Both scripts rewrite the selected `works.csv`. The Streamlit app only reads that file, so restart the app after enrichment to pick up newly linked tracks. The running app itself never reads Spotify credentials or calls the Spotify API.
