@@ -50,8 +50,10 @@ def _render_navigation_sidebar() -> None:
 def render_app() -> None:
     st.set_page_config(page_title="Chrono Groove", page_icon="|", layout="wide")
     st.markdown(f"<style>{APP_STYLES}{CARD_STYLES}</style>", unsafe_allow_html=True)
+    if "app_view" not in st.session_state:
+        st.session_state.app_view = "Game"
     _render_navigation_sidebar()
-    view = st.radio("View", ["Game", "Catalog"], key="app_view", horizontal=True, label_visibility="collapsed")
+    view = st.session_state.app_view
     if view == "Game":
         render_game_view()
         return

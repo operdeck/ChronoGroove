@@ -8,7 +8,7 @@ Play a shared-screen music timeline game. Players listen to a track from its QR 
 
 ## Players and setup
 
-- The app opens on game setup. Seat count and target live in the setup sidebar; team names are assigned on the setup page.
+- The app opens on game setup. Seat count and target live in the setup sidebar; team names are assigned on the setup page. The sidebar also navigates to playlist management.
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
 - Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in their score cards.
 - Each seat starts with an empty timeline.

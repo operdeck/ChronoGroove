@@ -2,7 +2,7 @@
 
 ## Current Application
 
-The product remains one Streamlit application launched by `app.py`. It opens in Game mode; setup puts seat count and target in the sidebar and team names on the setup page. The top navigation and sidebar links switch between game and catalog views, and Streamlit owns the shared-screen session state.
+The product remains one Streamlit application launched by `app.py`. It opens in Game mode; setup puts seat count and target in the sidebar and team names on the setup page. Sidebar links switch between game and catalog views, and Streamlit owns the shared-screen session state.
 
 - `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, and exporting QRSong handoffs.
 - `chrono_groove/catalog.py` registers supported tracklists, loads and filters the selected app-facing catalog, and prepares the QRSong download.
