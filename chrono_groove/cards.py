@@ -11,6 +11,14 @@ def spotify_track_url(row: dict) -> str | None:
     return f"https://open.spotify.com/track/{track_id}" if track_id else None
 
 
+def spotify_code_url(row: dict) -> str | None:
+    """Return the scannable Spotify Code image for the card's track."""
+    track_id = row.get("spotify_track_id")
+    if not track_id:
+        return None
+    return f"https://scannables.scdn.co/uri/plain/png/FFFFFF/black/640/spotify:track:{track_id}"
+
+
 def qr_image_bytes(url: str | None) -> bytes | None:
     """Render a QR code for any link, or nothing when there is no link."""
     if not url:

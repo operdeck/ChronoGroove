@@ -5,7 +5,7 @@ from html import escape
 
 import streamlit as st
 
-from .cards import qr_data_url, spotify_track_url
+from .cards import qr_data_url, spotify_code_url, spotify_track_url
 from .catalog import DECKS, DEFAULT_DECK_ID, load_deck
 from .flags import append_flag, unflagged_cards
 from .game import (
@@ -590,6 +590,7 @@ def timeline_card_payload(card: dict) -> dict:
             "qr_code": qr_data_url(card.get("source_url")),
             "qr_face": "reveal",
             "qr_label": card.get("source_title", ""),
+            "spotify_code": None,
         }
     return {
         "id": str(card["id"]),
@@ -604,6 +605,7 @@ def timeline_card_payload(card: dict) -> dict:
         "qr_code": qr_data_url(spotify_track_url(card)),
         "qr_face": "question",
         "qr_label": card.get("title", ""),
+        "spotify_code": spotify_code_url(card),
     }
 
 
