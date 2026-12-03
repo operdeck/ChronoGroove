@@ -6,6 +6,7 @@ import pytest
 from chrono_groove import catalog
 from scripts import import_spotify_playlist as importer
 from scripts.export_qrsong import verified_tracks
+from scripts.apply_year_curation import apply_curation, curated_years, main as apply_year_curation_main
 from scripts.import_works_manifest import (
     DEFAULT_DATA_PATH as CLASSICAL_DATA_PATH,
     DEFAULT_MANIFEST as CLASSICAL_MANIFEST,
@@ -221,6 +222,64 @@ def test_works_rows_map_release_metadata_to_the_catalog_schema():
             "year_note": "First released on Leprosy (1988-11-16).",
         }
     ]
+
+
+def test_year_curation_targets_another_deck_and_rejects_foreign_bases(tmp_path):
+    data_path = tmp_path / "works.csv"
+    data_path.write_text(
+        "id,year,year_status,year_basis,year_source,year_note\n"
+        "001,,,,,\n"
+        "002,1999,verified,release,https://example.org/old,Old note\n",
+        encoding="utf-8",
+    )
+    curation_path = tmp_path / "year_curation.csv"
+    curation_path.write_text(
+        "id,year,year_basis,source_url,source_note\n"
+        "001,1720,composition,https://example.org/source,Composed then.\n",
+        encoding="utf-8",
+    )
+
+    assert apply_curation(data_path, curation_path) == 1
+
+    rows = {row["id"]: row for row in read_works_csv(data_path)}
+    assert rows["001"]["year"] == "1720"
+    assert rows["001"]["year_status"] == "verified"
+    assert rows["001"]["year_basis"] == "composition"
+    assert rows["001"]["year_source"] == "https://example.org/source"
+    assert rows["002"]["year_status"] == "pending"
+    assert rows["002"]["year"] == ""
+    assert rows["002"]["year_basis"] == ""
+
+    with pytest.raises(ValueError, match="Invalid year basis"):
+        curated_years(curation_path, allowed_bases=("premiere",))
+
+
+def test_year_curation_cli_accepts_another_deck(tmp_path):
+    data_path = tmp_path / "works.csv"
+    data_path.write_text(
+        "id,year,year_status,year_basis,year_source,year_note\n001,,,,,\n",
+        encoding="utf-8",
+    )
+    curation_path = tmp_path / "year_curation.csv"
+    curation_path.write_text(
+        "id,year,year_basis,source_url,source_note\n"
+        "001,1720,composition,https://example.org/source,Composed then.\n",
+        encoding="utf-8",
+    )
+
+    exit_code = apply_year_curation_main(
+        [
+            "--data-path",
+            str(data_path),
+            "--curation-path",
+            str(curation_path),
+            "--allowed-bases",
+            "composition",
+        ]
+    )
+
+    assert exit_code == 0
+    assert read_works_csv(data_path)[0]["year"] == "1720"
 
 
 def test_classical_manifest_round_trips_the_curated_catalog():

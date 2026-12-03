@@ -25,6 +25,7 @@
 - Audit news sources and reveal links: `uv run python scripts/verify_news_deck.py`; fix broken links or wrong years in `data/historie_1970_2026/review_overrides.csv`, then republish. The checked-in `source_check.csv` report must stay free of broken links.
 - Import a public Spotify playlist as a popular-music deck: `uv run python scripts/import_spotify_playlist.py --playlist-url "<url>" --genre "<genre>"`; review the printed pending rows before treating the deck as release-quality. A checked-in `playlist_tracks.json` snapshot keeps reruns offline and reproducible.
 - Rebuild a classical deck's pending rows from its committed list: `uv run python scripts/import_works_manifest.py --manifest data/<deck>/source_works.csv --data-path data/<deck>/works.csv`; curated years and Spotify links are preserved.
+- Apply curated classical years: `uv run python scripts/apply_year_curation.py --data-path data/<deck>/works.csv --curation-path data/<deck>/year_curation.csv --allowed-bases composition,premiere` (defaults target the bundled NPO deck).
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 - CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
 
