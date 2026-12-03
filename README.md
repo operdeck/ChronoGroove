@@ -29,7 +29,7 @@ The app includes its built timeline component; Node.js is only needed when rebui
 6. Accepted cards add notes to your team's staff score, and each score lists that team's won and lost cards. When the game ends, results show every team's correct and missed cards with a practice suggestion.
 7. If a revealed card looks wrong, choose **Flag this card**, enter a brief reason in the dialog, and save. The flag is recorded and the card is excluded from future games until it is groomed.
 
-The app does not play audio. Revealed cards flip between their details and a QR code: the Spotify track for music cards, and the primary source for news cards.
+The app does not play audio. Before reveal, a music card shows the QRSong QR code. After reveal it shows the track's Spotify Code; revealed news cards flip between details and their primary-source QR code.
 
 ## Decks
 

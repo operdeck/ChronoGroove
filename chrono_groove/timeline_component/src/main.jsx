@@ -18,8 +18,9 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null })
   const [isFlipped, setIsFlipped] = useState(false);
 
   if (!isNew) {
+    const canFlip = card.qr_face === "reveal" && Boolean(card.qr_code);
     const flipCard = () => {
-      if (card.qr_code) setIsFlipped((flipped) => !flipped);
+      if (canFlip) setIsFlipped((flipped) => !flipped);
     };
     const handleKeyDown = (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -27,20 +28,26 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null })
         flipCard();
       }
     };
-    const qrLabel = card.qr_face === "reveal" ? "source QR code" : "QR code";
-    const actionLabel = isFlipped ? `Show details for ${card.title}` : `Show ${qrLabel} for ${card.title}`;
+    const actionLabel = isFlipped
+      ? `Show details for ${card.title}`
+      : `Show source QR code for ${card.title}`;
     const highlightClass = highlight === "correct" ? " just-placed" : highlight === "incorrect" ? " just-placed just-placed-incorrect" : "";
     const resultLabel = highlight === "incorrect" ? "Placed incorrectly" : "Just placed correctly";
+    const interactiveProps = canFlip
+      ? {
+          role: "button",
+          tabIndex: 0,
+          "aria-label": highlight ? `${resultLabel}. ${actionLabel}` : actionLabel,
+          "aria-pressed": isFlipped,
+          onClick: flipCard,
+          onKeyDown: handleKeyDown,
+        }
+      : {};
 
     return (
       <article
-        className={`timeline-card revealed-card${isFlipped ? " flipped" : ""}${highlightClass}`}
-        role="button"
-        tabIndex={0}
-        aria-label={highlight ? `${resultLabel}. ${actionLabel}` : actionLabel}
-        aria-pressed={isFlipped}
-        onClick={flipCard}
-        onKeyDown={handleKeyDown}
+        className={`timeline-card revealed-card${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}`}
+        {...interactiveProps}
       >
         <div className="timeline-card-inner">
           <div className="timeline-card-face">
@@ -50,11 +57,20 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null })
             {card.composer && <div className="timeline-card-composer">{card.composer}</div>}
             <div className="timeline-card-note">{card.note}</div>
             {card.recording && <div className="timeline-card-recording">Listen to: {card.recording}</div>}
+            {card.spotify_code && (
+              <img
+                className="timeline-card-spotify-code"
+                src={card.spotify_code}
+                alt={`Spotify code for ${card.title}`}
+              />
+            )}
           </div>
-          <div className="timeline-card-qr-face">
-            {card.qr_code && <img className="timeline-card-qr" src={card.qr_code} alt={`QR code for ${card.title}`} />}
-            <div className="timeline-card-qr-label">{card.qr_label || card.title}</div>
-          </div>
+          {canFlip && (
+            <div className="timeline-card-qr-face">
+              {card.qr_code && <img className="timeline-card-qr" src={card.qr_code} alt={`QR code for ${card.title}`} />}
+              <div className="timeline-card-qr-label">{card.qr_label || card.title}</div>
+            </div>
+          )}
         </div>
         {highlight === "incorrect" && <span className="incorrect-cross" aria-hidden="true" />}
       </article>

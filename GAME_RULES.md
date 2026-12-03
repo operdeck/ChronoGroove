@@ -34,11 +34,11 @@ The green highlight on a correctly placed card remains while its reveal is showi
 
 The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
-Click any revealed card on a visible timeline to flip it. A music card flips to its track QR code; a news card flips to the QR code of its primary source. Click it again to return to the card details. This is a display-only action and does not change the card's place or game state. A wrongly placed revealed card can also be flipped to scan its code during that reveal.
+Click any revealed news card on a visible timeline to flip it to the QR code of its primary source; click it again to return to the details. The revealed face of a music card shows its scannable Spotify Code instead, so it does not flip. These are display-only actions and never change the card's place or game state. A wrongly placed revealed news card can also be flipped to scan its source during that reveal.
 
 After a reveal, any player who disagrees with the card can choose **Flag this card** and enter a brief reason in a dialog. The app records the deck, card, year, reveal outcome, reason, and timestamp in `data/card_flags.csv`. An open flag excludes the card from new games and restarts until the flag is cleared during design-time grooming; the current game's timeline and score are unchanged.
 
-After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, and recording information where available. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck.
+After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, recording information where available, and the track's Spotify Code for scanning in the Spotify app. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck. Before reveal, a music card's question side shows the QRSong QR code; news cards show their question and no code.
 
 Keep the instruction and reveal result in one persistent status area above the active timeline. The instruction reads "Scan the track…" for music and "Read the question…" for news. The status should always occupy the same space so the primary action buttons do not move between playing and revealed states.
 

@@ -69,6 +69,10 @@ body {
   outline-offset: 3px;
 }
 
+.revealed-card.static-card {
+  cursor: default;
+}
+
 .revealed-card.just-placed .timeline-card-face,
 .revealed-card.just-placed .timeline-card-qr-face {
   border-color: #567958;
@@ -200,6 +204,15 @@ body {
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.timeline-card-spotify-code {
+  display: block;
+  flex: 0 0 auto;
+  width: min(100%, 130px);
+  height: auto;
+  margin: 7px auto 0;
+  object-fit: contain;
 }
 
 .timeline-card-qr-face {

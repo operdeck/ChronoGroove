@@ -30,7 +30,7 @@ The timeline is an isolated Streamlit custom component implemented in React:
 
 - `chrono_groove/timeline_component/src/` contains editable frontend source.
 - Only the newly drawn card is draggable. Existing timeline cards are fixed; insertion slots are drop targets.
-- The component receives a neutral card payload: `title`, `year`, `meta`, `note`, optional `question`, and a `qr_code` with a `qr_face` marker. Music cards show their QR on the question side before reveal; news cards show their question instead and put the primary-source QR on the revealed card's flip side.
+- The component receives a neutral card payload: `title`, `year`, `meta`, `note`, optional `question`, `qr_code` with a `qr_face` marker, and an optional `spotify_code` image. Music cards show their QRSong QR on the question side and the Spotify Code on the revealed face; news cards show their question instead and put the primary-source QR on the revealed card's flip side.
 - The component returns the selected insertion index through Streamlit's component API. Python validates and commits that proposal on reveal.
 - Clicking a revealed card flips it locally between its details and QR code; this presentation state does not alter game state.
 - `chrono_groove/timeline_component/build/` is the generated runtime bundle loaded by Python. Rebuild it after frontend source changes and keep it in sync with source.

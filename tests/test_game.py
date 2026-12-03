@@ -2,7 +2,7 @@ from random import Random
 
 import pytest
 
-from chrono_groove.cards import qr_data_url, qr_image_bytes
+from chrono_groove.cards import qr_data_url, qr_image_bytes, spotify_code_url
 from chrono_groove.catalog import DEATH_METAL_DECK_ID, DEFAULT_DECK_ID, NEWS_DECK_ID
 from chrono_groove.game import (
     GameAttempt,
@@ -139,6 +139,9 @@ def test_music_payload_scans_on_the_question_side_and_news_payload_on_reveal():
     assert music_payload["qr_code"].startswith("data:image/png;base64,")
     assert music_payload["meta"] == "Baroque · Orchestral"
     assert music_payload["note"] == "A fact"
+    assert music_payload["spotify_code"] == spotify_code_url(music)
+    assert music_payload["spotify_code"].startswith("https://scannables.scdn.co/")
+    assert spotify_code_url({}) is None
 
     news_payload = timeline_card_payload(news_card("event", 1980))
 
@@ -146,6 +149,7 @@ def test_music_payload_scans_on_the_question_side_and_news_payload_on_reveal():
     assert news_payload["question"] == "When was event event?"
     assert news_payload["qr_face"] == "reveal"
     assert news_payload["qr_code"].startswith("data:image/png;base64,")
+    assert news_payload["spotify_code"] is None
     assert news_payload["title"] == "Event event"
     assert news_payload["note"] == "Background for event."
     assert news_payload["meta"] == "Nederland · Politiek en bestuur"
