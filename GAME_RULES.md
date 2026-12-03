@@ -18,7 +18,7 @@ Play a shared-screen timeline game with one of the supported decks. Each deck is
 - The setup sidebar defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and stays fixed for the game and its restarts.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
 - The game uses the deck selected in **Browse the decks** when the game starts. The supported decks are the bundled Spotify playlist and the news collection. That selection is captured in the game and stays fixed for that game and its restarts, even if the deck selection later changes.
-- Music cards must have a verified year and a direct Spotify track. News cards must have a verified year and a verified review status; they need no Spotify fields. A card's curated year is the value used to judge its position in every deck. Each music deck defines its own year anchor: the classical catalog uses composition or premiere years, while playlist decks such as Death Metal Top 100 use the track's first release.
+- Music cards must have a verified year and a direct Spotify track. News cards must have a verified year and a verified review status; they need no Spotify fields. A card's curated year is the value used to judge its position in every deck. Each deck declares a family that fixes its year anchor: news cards use the event year, classical cards composition or premiere, and popular-music cards the track's first release. The loader rejects a playable card whose year basis does not match its deck.
 
 ## Turn flow
 

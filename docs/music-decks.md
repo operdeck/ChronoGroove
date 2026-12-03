@@ -1,15 +1,30 @@
-# Music decks: adding a Spotify playlist
+# Music decks: classical and popular
 
-Music decks are registered in `chrono_groove/catalog.py` with kind `music` and load `data/<deck-id>/works.csv`. The bundled NPO Klassiek Top 400 uses the classical catalog workflow ([year curation](year-curation.md)); any other public Spotify playlist can be bootstrapped with `scripts/import_spotify_playlist.py`. The newest example is **Death Metal Top 100**.
+Music decks load `data/<deck-id>/works.csv` and declare a **family** in `chrono_groove/catalog.py`:
 
-## Two import paths, one manifest
+- `classical` — the year means composition or premiere, so years are curated;
+- `popular` — the year means first release, so playlist metadata can supply it.
 
-Both importers write the shared `works.csv` schema from `scripts/works_manifest.py`, so the app never needs to know which importer produced a deck. They answer different questions, and neither replaces the other:
+The deck also declares its allowed `year_bases`; `catalog.load_deck()` rejects a playable card whose basis does not match, so a release year can never silently enter a classical deck (or a composition year a popular one).
 
-- `scripts/import_npo_top400.py` is a **ranked-source adapter**. It scrapes a ranked works list (composer + work title), keeps already curated `period`, `genre`, and `fact`, and seeds estimated years. Those rows stay unplayable until `year_curation.csv` supplies source-backed composition or premiere years. Use this path for classical repertoire where the work, not the recording, is the card.
-- `scripts/import_spotify_playlist.py` is a **playlist importer**. It reads tracks and release metadata, so it can produce playable cards for any public playlist where the release year is the right anchor. It cannot recover a work-level ranking or composition years.
+## Two source paths, one manifest
 
-A new ranked site or catalog needs a small adapter that emits the shared manifest; do not bend either importer to cover the other's source shape.
+Both paths write the shared `works.csv` schema from `scripts/works_manifest.py`:
+
+- **Classical**: a committed `data/<deck-id>/source_works.csv` lists composer, title, period, genre, and fact. `scripts/import_works_manifest.py` turns it into catalog rows, preserving any curated years and Spotify links; `year_curation.csv` then supplies source-backed composition or premiere years. The source list is data, not a scraper.
+- **Popular**: `scripts/import_spotify_playlist.py` reads a public playlist and resolves first-release years through MusicBrainz, with a Spotify album-year fallback for non-reissue albums.
+
+Adding another classical list means authoring a manifest and curation file, not writing a scraper. Ranking from an external chart is deliberately not part of the schema; `source_rank` only keeps stable ids and display order.
+
+## Add a classical list
+
+1. Create `data/<deck-id>/source_works.csv` with `source_rank,composer,title,period,genre,fact`.
+2. Build pending catalog rows: `uv run python scripts/import_works_manifest.py --manifest data/<deck-id>/source_works.csv --data-path data/<deck-id>/works.csv`.
+3. Curate years in `data/<deck-id>/year_curation.csv` and apply them with `scripts/apply_year_curation.py` (see [year curation](year-curation.md)).
+4. Attach Spotify tracks with `scripts/enrich_spotify_playlist.py --data-path ... --playlist-url ...`.
+5. Register the deck with `family=FAMILY_CLASSICAL` and `year_bases=("composition", "premiere")`.
+
+The bundled NPO Klassiek catalog is exactly this workflow: `source_works.csv` plus `year_curation.csv` reproduce the current `works.csv` field for field.
 
 ## Add a playlist deck
 
@@ -31,9 +46,14 @@ Use `--deck-id` to pin a directory name, `--genre` for the card genre label (req
 
 ## Year rules
 
-Placement uses the year only, so the year anchor must be the same thing players are guessing.
+Placement uses the year only, so the year anchor must be the same thing players are guessing. The deck family decides what that is:
 
-- `year_basis` is `release` for playlist decks. The classical catalog uses `composition` or `premiere` instead.
+| Family | Year basis | Source of truth |
+| --- | --- | --- |
+| `classical` | `composition` or `premiere` | `year_curation.csv`, one source-backed entry per work |
+| `popular` | `release` | MusicBrainz release group first-release date, Spotify album year only for non-reissue albums |
+| `news` | `event` | the cited event source and `date_basis` |
+
 - When MusicBrainz has a release-group match, `year_source` points at it and `year_note` says "First released on …".
 - For an album without a reissue marker, Spotify's album year is used when MusicBrainz has no match.
 - If Spotify lists the track on a reissue or remaster and MusicBrainz has no match, the row is written as `year_status=pending` and excluded from the game until someone curates it. Never let a reissue year become the card's answer.
@@ -49,7 +69,12 @@ DEATH_METAL_DECK_ID: Deck(
     "Death Metal Top 100",
     MUSIC_KIND,
     DATA_ROOT / DEATH_METAL_DECK_ID / "works.csv",
+    FAMILY_POPULAR,
     "100 death metal tracks from the True Metal Playlists collection, anchored to first release.",
+    item_noun="tracks",
+    category_fields=("period", "genre"),
+    display_fields=("composer", "period", "genre"),
+    year_bases=("release",),
 ),
 ```
 
