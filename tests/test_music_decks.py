@@ -4,8 +4,10 @@ import polars as pl
 import pytest
 
 from chrono_groove import catalog
+from scripts import import_npo_top400 as npo
 from scripts import import_spotify_playlist as importer
 from scripts.export_qrsong import verified_tracks
+from scripts.works_manifest import WORKS_COLUMNS, read_works_csv, write_works_csv
 
 
 PLAYLIST_ID = "3Wu5a8j0WzMtxHGsa8vOKa"
@@ -214,6 +216,117 @@ def test_works_rows_map_release_metadata_to_the_catalog_schema():
             "year_note": "First released on Leprosy (1988-11-16).",
         }
     ]
+
+
+def test_ranked_source_adapter_parses_and_cleans_ranked_rows():
+    page = (
+        '<div><span class="position rounded"> 2 </span>'
+        '<span class="artiest ">B &amp; C</span>'
+        '<span class="titel">Tweede &amp; werk</span></div>'
+        '<div><span class="position rounded"> 1 </span>'
+        '<span class="artiest">A</span>'
+        '<span class="titel">Eerste</span></div>'
+    )
+
+    assert npo.parse_ranked_works(page, expected_ranks=2) == [
+        (1, "A", "Eerste"),
+        (2, "B & C", "Tweede & werk"),
+    ]
+    with pytest.raises(RuntimeError, match="Expected 400 unique ranks"):
+        npo.parse_ranked_works(page)
+
+
+def test_ranked_source_rows_keep_curated_metadata_and_flag_estimates():
+    previous = {
+        ("Johann Sebastian Bach", "Toccata"): {
+            "composer": "Johann Sebastian Bach",
+            "title": "Toccata",
+            "year": "1720",
+            "year_status": "verified",
+            "period": "Baroque",
+            "genre": "Keyboard",
+            "fact": "Curated fact",
+        }
+    }
+
+    rows = npo.build_rows(
+        [(1, "Johann Sebastian Bach", "Toccata"), (2, "Unknown", "Mystery")],
+        previous,
+    )
+
+    curated, new_work = rows
+    assert curated["year"] == 1720
+    assert curated["year_status"] == "exact"
+    assert curated["period"] == "Baroque"
+    assert curated["genre"] == "Keyboard"
+    assert curated["fact"] == "Curated fact"
+
+    assert new_work["year_status"] == "estimated"
+    assert new_work["year"] == 1900
+    assert new_work["genre"] == "Vocal/Orchestral"
+
+
+def test_ranked_source_cli_writes_the_shared_manifest(tmp_path):
+    page = tmp_path / "source.html"
+    page.write_text(
+        '<span class="position rounded">1</span>'
+        '<span class="artiest">A</span><span class="titel">Eerste</span>'
+        '<span class="position rounded">2</span>'
+        '<span class="artiest">B</span><span class="titel">Tweede</span>',
+        encoding="utf-8",
+    )
+    output = tmp_path / "works.csv"
+
+    exit_code = npo.main(
+        [
+            "--source-url",
+            page.as_uri(),
+            "--data-path",
+            str(output),
+            "--expected-ranks",
+            "2",
+        ]
+    )
+
+    assert exit_code == 0
+    rows = read_works_csv(output)
+    assert [row["title"] for row in rows] == ["Eerste", "Tweede"]
+    assert all(row["year_status"] == "estimated" for row in rows)
+    assert output.read_text(encoding="utf-8").splitlines()[0] == ",".join(WORKS_COLUMNS)
+
+
+def test_bundled_music_manifests_use_the_shared_columns():
+    for deck_id in (catalog.DEFAULT_DECK_ID, catalog.DEATH_METAL_DECK_ID):
+        header = catalog.DECKS[deck_id].path.read_text(encoding="utf-8").splitlines()[0]
+        assert header == ",".join(WORKS_COLUMNS)
+
+
+def test_both_importers_write_the_shared_music_manifest(tmp_path):
+    assert importer.WORKS_COLUMNS is WORKS_COLUMNS
+    row = {
+        "id": "001",
+        "source_rank": 1,
+        "composer": "A",
+        "year": 2000,
+        "year_status": "verified",
+        "title": "T",
+        "period": "2000s",
+        "genre": "G",
+        "fact": "F",
+        "spotify_track_id": "x",
+        "spotify_source": "s",
+        "spotify_recording": "r",
+        "year_basis": "release",
+        "year_source": "https://example.org/source",
+        "year_note": "n",
+    }
+    path = tmp_path / "works.csv"
+
+    write_works_csv([row], path)
+
+    assert path.read_text(encoding="utf-8").splitlines()[0] == ",".join(WORKS_COLUMNS)
+    assert read_works_csv(path) == [{column: str(row[column]) for column in WORKS_COLUMNS}]
+    assert read_works_csv(tmp_path / "missing.csv") == []
 
 
 def test_death_metal_deck_exports_qrsong_handoff_rows():

@@ -7,7 +7,6 @@ the card's year anchor.
 """
 
 import argparse
-import csv
 import json
 import re
 import sys
@@ -18,6 +17,11 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
+
+if __package__:
+    from .works_manifest import WORKS_COLUMNS, write_works_csv
+else:
+    from works_manifest import WORKS_COLUMNS, write_works_csv
 
 
 ROOT = Path(__file__).parents[1]
@@ -41,23 +45,6 @@ CLEANUP_MARKERS = REISSUE_MARKERS + (
     "collector",
     "bonus track",
 )
-WORKS_COLUMNS = [
-    "id",
-    "source_rank",
-    "composer",
-    "year",
-    "year_status",
-    "title",
-    "period",
-    "genre",
-    "fact",
-    "spotify_track_id",
-    "spotify_source",
-    "spotify_recording",
-    "year_basis",
-    "year_source",
-    "year_note",
-]
 
 
 def playlist_id_from_url(value: str) -> str:
@@ -349,14 +336,6 @@ def works_rows(
     if not rows:
         raise ValueError("The playlist contained no playable tracks with metadata")
     return rows
-
-
-def write_works_csv(rows: list[dict], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=WORKS_COLUMNS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 

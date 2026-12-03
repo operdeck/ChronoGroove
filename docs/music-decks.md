@@ -2,6 +2,15 @@
 
 Music decks are registered in `chrono_groove/catalog.py` with kind `music` and load `data/<deck-id>/works.csv`. The bundled NPO Klassiek Top 400 uses the classical catalog workflow ([year curation](year-curation.md)); any other public Spotify playlist can be bootstrapped with `scripts/import_spotify_playlist.py`. The newest example is **Death Metal Top 100**.
 
+## Two import paths, one manifest
+
+Both importers write the shared `works.csv` schema from `scripts/works_manifest.py`, so the app never needs to know which importer produced a deck. They answer different questions, and neither replaces the other:
+
+- `scripts/import_npo_top400.py` is a **ranked-source adapter**. It scrapes a ranked works list (composer + work title), keeps already curated `period`, `genre`, and `fact`, and seeds estimated years. Those rows stay unplayable until `year_curation.csv` supplies source-backed composition or premiere years. Use this path for classical repertoire where the work, not the recording, is the card.
+- `scripts/import_spotify_playlist.py` is a **playlist importer**. It reads tracks and release metadata, so it can produce playable cards for any public playlist where the release year is the right anchor. It cannot recover a work-level ranking or composition years.
+
+A new ranked site or catalog needs a small adapter that emits the shared manifest; do not bend either importer to cover the other's source shape.
+
 ## Add a playlist deck
 
 ```bash
