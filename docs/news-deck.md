@@ -63,7 +63,40 @@ The published deck currently comes straight from the candidate issues. Issue #12
 - The publish command uses `--accept-unreviewed` until the review closes.
 - Once the gate closes, verify the staging rows, re-run `publish_news_deck.py` without the flag, and update this section.
 
+An automated grooming round has already checked all 202 source links and years against the cited pages, cross-checked bot-blocked sources on Wikipedia, and fixed the broken links it found. That evidence is in `source_check.csv` and the fixes in `review_overrides.csv`, but it does not close the gate: a human still needs to read contested sources, and the independent model review has not happened.
+
 Do not present these cards as source-verified until that work is done.
+
+## Source and reveal-link check
+
+`scripts/verify_news_deck.py` audits every published card against its cited source:
+
+```bash
+uv run python scripts/verify_news_deck.py
+```
+
+For each card it records the HTTP status, whether the link is `reachable`, `blocked`, or `broken`, whether the card's year appears on the page, and how many event-title terms appear there. Bot-protected sources such as Encyclopaedia Britannica return `403` to scripted requests; those are marked `blocked`, not broken, and the year is cross-checked on an English Wikipedia page derived from the source title. The result is written to `data/historie_1970_2026/source_check.csv` with one of these verdicts:
+
+- `ok` — the year and event terms appear on the cited page;
+- `cross_checked` — the cited page was blocked or inconclusive, but an independent page supports the year;
+- anything else must be fixed before publishing.
+
+The committed report is part of the deck: a test requires every card to have a report row with no `broken` link and an `ok` or `cross_checked` verdict. This is an automated audit, not a substitute for reading the source; the human review gate stays as described above.
+
+## Editorial fixes
+
+Do not hand-edit the generated `events.csv`. Corrections go in `data/historie_1970_2026/review_overrides.csv`, keyed by card id:
+
+```csv
+id,source_url,source_title,source_kind
+historie-072,https://en.wikipedia.org/wiki/Star_Wars_(film),,
+```
+
+Any non-empty column replaces the imported value; empty cells keep it. Unknown ids fail publishing. `scripts/publish_news_deck.py` applies the overrides before validating and writing the published deck, so importer reruns stay repeatable and every correction is reviewable in version control.
+
+## Reveal QR
+
+The QR on a revealed news card encodes exactly the card's `source_url`. Tests assert that the card payload's QR image is generated from that URL, that the QR sits on the reveal side, and that published links are canonical: `https`, no whitespace, no query string or fragment, and balanced parentheses (a markdown parsing bug once truncated links such as `Star_Wars_(film)`).
 
 ## Adding cards
 

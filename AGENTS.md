@@ -22,6 +22,7 @@
 - Run the app: `uv run streamlit run app.py`
 - Build the drag component: `cd chrono_groove/timeline_component && npm ci && npm run build`
 - Refresh the news deck: `uv run python scripts/import_news_candidates.py && uv run python scripts/publish_news_deck.py --accept-unreviewed` (drop the flag once the review gate closes)
+- Audit news sources and reveal links: `uv run python scripts/verify_news_deck.py`; fix broken links or wrong years in `data/historie_1970_2026/review_overrides.csv`, then republish. The checked-in `source_check.csv` report must stay free of broken links.
 - Import a public Spotify playlist as a music deck: `uv run python scripts/import_spotify_playlist.py --playlist-url "<url>" --genre "<genre>"`; review the printed pending rows before treating the deck as release-quality. A checked-in `playlist_tracks.json` snapshot keeps reruns offline and reproducible.
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 - CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
