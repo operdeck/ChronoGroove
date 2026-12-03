@@ -66,7 +66,7 @@ Keep the instruction and reveal result in one persistent status area above the a
 - Use columns on wider screens and stack the score cards on narrow screens. Mark the seat whose turn is active.
 - Record every reveal's seat, card, and correct or incorrect outcome, including rejected cards, so results can report both kinds of attempt.
 - Every terminal outcome—a win, players ending the game, or the draw pile running out—shows a results page. For every seat, show the correct and missed counts, the final flippable timeline of correct cards, and the missed cards with year, title, and the metadata that deck provides: composer with period or genre for music, region with category for news.
-- Practice suggestions use the most common missed-card period, then the most common missed-card category, then genre. When there are no misses or no useful metadata, show general encouragement instead.
+- Each deck declares its result categories in priority order and the noun for its items ("tracks" or "events"). Practice suggestions use the most common missed value of the first declared category that has one — period then genre for the music decks, category then region for the news deck — and fall back to general encouragement when there are no misses or no useful metadata.
 - Restart clears the score notes and attempt history along with the collections.
 
 ## Game states
