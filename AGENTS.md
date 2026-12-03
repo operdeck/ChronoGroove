@@ -8,9 +8,9 @@
 
 ## Architecture Boundaries
 
-- `scripts/` owns catalog import, playlist grooming, source adapters, and data enrichment.
-- `chrono_groove/catalog.py` owns app-facing catalog loading, filtering, and export preparation.
-- `chrono_groove/cards.py` owns reusable card-face rendering; `chrono_groove/ui.py` owns Streamlit page composition.
+- `scripts/` owns catalog import, playlist grooming, source adapters, data enrichment, news candidate staging, and news deck publication.
+- `chrono_groove/catalog.py` owns deck registration plus app-facing loading, filtering, and export preparation. `chrono_groove/news.py` owns the typed news schema, validation, and coverage summaries.
+- `chrono_groove/cards.py` owns reusable card-face rendering and QR helpers; `chrono_groove/ui.py` owns Streamlit page composition.
 - Game rules and state belong in Python under `chrono_groove/`. Python is authoritative for turn progression, placement validation, scoring, and wins.
 - `chrono_groove/timeline_component/` owns the interactive timeline surface, including local flips between revealed card details and QR codes. It may return a proposed insertion index to Python; it must not decide whether a move is correct.
 - Keep the built timeline component in `chrono_groove/timeline_component/build/` so the Streamlit app can run without Node.js.
@@ -21,6 +21,7 @@
 - Python tests: `uv run pytest`
 - Run the app: `uv run streamlit run app.py`
 - Build the drag component: `cd chrono_groove/timeline_component && npm ci && npm run build`
+- Refresh the news deck: `uv run python scripts/import_news_candidates.py && uv run python scripts/publish_news_deck.py --accept-unreviewed` (drop the flag once the review gate closes)
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 - CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
 
@@ -28,9 +29,12 @@
 - The default branch is `main`. Use feature branches and open a pull request against `main`; do not commit directly to `main`. The configured GitHub remote is `origin` (`https://github.com/operdeck/ChronoGroove.git`).
 - Commit each completed coherent change after its focused validation passes; do not defer finished work. Keep commits small and focused, group only related code, tests, documentation, and generated artifacts, and keep unrelated or pre-existing work out of the commit.
 - Never commit `.spotify_credentials.json`, API keys, tokens, or other credentials. Keep credentials in ignored local configuration or environment variables.
-
 - Resolve unclear gameplay behavior in `GAME_RULES.md` before encoding assumptions in code.
-- ALWAYS keep agent guidance and project documentation in sync with the code. When behavior, ownership, or workflows change, update the relevant `AGENTS.md`, `ARCHITECTURE.md`, `GAME_RULES.md`, `README.md`, and applicable `.github/instructions/` files in the same change. Remove stale planned or draft wording when behavior is implemented.
+- Register a new card source as a `Deck` in `chrono_groove/catalog.py` and keep shared game code deck-agnostic: game rows expose `id`, `year`, `kind`, `playable`, and a display title. Never gate the shared game flow on Spotify fields; only rows a deck marks playable may enter a game.
+- Edit news cards in `data/historie_1970_2026/candidates.csv` and republish with `scripts/publish_news_deck.py`; do not hand-edit the generated `events.csv`. Keep `review_status` honest, and use `--accept-unreviewed` only while the review gate documented in `docs/news-deck.md` is still open.
+- Keep news card content Dutch: questions, event titles, backgrounds, and source titles stay in Dutch even though the Streamlit interface and code identifiers are English. Do not translate card data to match the UI.
+- Automation may import candidates and propose metadata, but only human editorial review plus the independent model review may set a news card's `review_status` to `verified`. Never let a script or model claim that review happened.
+- ALWAYS keep agent guidance and project documentation in sync with the code. When behavior, ownership, or workflows change, update the relevant `AGENTS.md`, `ARCHITECTURE.md`, `GAME_RULES.md`, `README.md`, `docs/`, and applicable `.github/instructions/` files in the same change. Remove stale planned or draft wording when behavior is implemented.
 - Add focused tests for game rules and state transitions; keep browser-specific drag behavior in the component.
 - Update `ARCHITECTURE.md` when ownership or module boundaries change.
 - Keep dependency changes in the matching manifest and lockfile: `pyproject.toml`/`uv.lock` for Python and the component's `package.json`/`package-lock.json` for JavaScript.

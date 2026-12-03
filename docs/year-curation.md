@@ -56,4 +56,4 @@ uv run pytest
 
 Automatic Wikidata year inference is retired. `scripts/enrich_years_wikidata.py` is intentionally disabled; curate source-backed dates in the manifest and apply them with `scripts/apply_year_curation.py` instead.
 
-Recording links are curated separately with the Spotify playlist workflow (`scripts/enrich_spotify_playlist.py`). A card is playable only when its year is verified and it has a Spotify track ID.
+Recording links are curated separately with the Spotify playlist workflow (`scripts/enrich_spotify_playlist.py`). A music card is playable only when its year is verified and it has a Spotify track ID. Other decks define their own playability: the news deck requires a verified review status and a valid year, and shared game code only checks each row's `playable` flag.
