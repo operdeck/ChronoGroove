@@ -7,6 +7,7 @@ applyTo: "chrono_groove/timeline_component/**/*.{js,jsx,css,html}"
 
 - Keep drag interaction in this component; keep game state, placement validation, scoring, and wins in Python.
 - Revealed cards may flip locally between card details and QR presentation; this must not change Python game state.
+- Render faces from the neutral payload only: `title`, `year`, `meta`, `note`, optional `question`, and `qr_code` with `qr_face`. Music cards scan on the question side; news cards show their question there and put the source QR on the revealed card's flip side.
 - Apply the green (correct) or red (incorrect) just-placed highlight only to the card ID and outcome passed by Python. The highlight is presentation state and must never influence placement validation or correctness.
 - Only the new card is draggable. Existing cards are fixed and insertion slots are the drop targets.
 - Send the chosen insertion index to Python with the Streamlit component API.

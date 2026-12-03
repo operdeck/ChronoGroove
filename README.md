@@ -1,6 +1,6 @@
 # Chrono Groove
 
-**Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen music game: scan a track, listen, place its hidden card in time, and reveal the year.
+**Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen timeline game with two supported decks. In the music deck you scan a track, listen, and place its hidden card in time. In the news deck you read a question about a historical event and place the hidden event card in time. Either way, you reveal the year to see whether the placement was right.
 
 <p align="center">
   <img src="docs/images/chrono-groove-game.png" alt="Six revealed classical tracks in chronological order, with a seventh unrevealed card showing its question mark and QR code" width="100%">
@@ -21,26 +21,40 @@ The app includes its built timeline component; Node.js is only needed when rebui
 
 ## How a turn works
 
-1. Use the setup sidebar to choose 1 to 5 teams and a target score, name the teams, then start the game.
-2. Scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), a Spotify QR player, and listen to the track.
+1. Use the setup sidebar to choose 1 to 5 teams and a target score. The setup page shows which deck the game will use; pick a playlist or the news collection under **Browse the decks**. Then name the teams and start the game.
+2. For a music deck, scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), a Spotify QR player, and listen to the track. For the news deck, read the question on the shared screen; there is no audio and no QR before reveal.
 3. Place the hidden card in the timeline, then reveal it.
 4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card stays in that team's timeline with a red cross and outline until the next turn, without joining the collection. The first team to reach the target wins.
-5. The scan instruction and reveal result share one fixed status area, so the action buttons stay in place between playing and revealed states.
+5. The instruction and reveal result share one fixed status area, so the action buttons stay in place between playing and revealed states.
 6. Accepted cards add notes to your team's staff score, and each score lists that team's won and lost cards. When the game ends, results show every team's correct and missed cards with a practice suggestion.
-7. The sidebar links the game and playlist management in both directions.
+7. The sidebar links the game and deck browsing in both directions.
 
-The app does not play audio. Revealed cards can be flipped between their details and QR code, and the Catalog links to the exact Spotify recording used for each card.
+The app does not play audio. Revealed cards flip between their details and a QR code: the Spotify track for music cards, and the primary source for news cards. The Catalog links to the exact Spotify recording for each music card and to the source for each news card.
 
-## Music catalog
+## Decks
 
-The game is separate from its music data, but the current release bundles one supported tracklist: the 2025 [NPO Klassiek Top 400](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst), with 400 classical works. Additional tracklists are not bundled yet. The source ranking and per-track provenance are retained in the catalog data.
+The game is separate from its data. Both bundled decks live under `data/` and are registered in `chrono_groove/catalog.py`.
+
+### Music catalog
+
+The current music release bundles one supported tracklist: the 2025 [NPO Klassiek Top 400](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst), with 400 classical works. The source ranking and per-track provenance are retained in the catalog data.
 
 Dates and recordings are curated rather than guessed. Uncertain or incomplete rows stay pending and are excluded from games and QRSong exports until verified. The playlist importer accepts a public Spotify playlist URL and only matches exact track references; it does not replace recordings with search results. Optional [Spotify API enrichment](docs/spotify-api-enrichment.md) is documented separately.
+
+### News deck
+
+**Historische gebeurtenissen 1970–2026** holds 202 source-linked events, selected from a Dutch perspective with international coverage. Each card has a Dutch question front, a year, an event title, a short background, and a source reference. Cards are Dutch even when the interface is English.
+
+The candidate issues are the source of the staging dataset. `scripts/import_news_candidates.py` harvests them into `data/historie_1970_2026/candidates.csv`, and `scripts/publish_news_deck.py` validates and publishes `data/historie_1970_2026/events.csv`, which the app loads. Only `verified` records become playable cards; a `candidate`, `hold`, or `needs_review` record cannot enter a game, and invalid years, missing date bases, questions, backgrounds, or sources fail the publish check.
+
+The published cards are imported from the review issues without editorial source-by-source verification yet. Every row records its issue provenance and a review note that names the deferred review gate, so later curation can tighten the data in place. See [news deck](docs/news-deck.md) for the schema and workflow.
 
 ## Development
 
 ```bash
 uv run pytest
+uv run python scripts/import_news_candidates.py
+uv run python scripts/publish_news_deck.py --accept-unreviewed
 cd chrono_groove/timeline_component
 npm ci
 npm run build
