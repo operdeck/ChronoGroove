@@ -37,9 +37,16 @@ The game is separate from its data. Both bundled decks live under `data/` and ar
 
 ### Music catalog
 
-The current music release bundles one supported tracklist: the 2025 [NPO Klassiek Top 400](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst), with 400 classical works. The source ranking and per-track provenance are retained in the catalog data.
+The current music release bundles two tracklists:
 
-Dates and recordings are curated rather than guessed. Uncertain or incomplete rows stay pending and are excluded from games and QRSong exports until verified. The playlist importer accepts a public Spotify playlist URL and only matches exact track references; it does not replace recordings with search results. Optional [Spotify API enrichment](docs/spotify-api-enrichment.md) is documented separately.
+- the 2025 [NPO Klassiek Top 400](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst), with 400 classical works, ranked and curated by composition or premiere year;
+- **Death Metal Top 100**, 100 tracks from the [True Metal Playlists](https://open.spotify.com/playlist/3Wu5a8j0WzMtxHGsa8vOKa) collection, anchored to each track's first release.
+
+The source ranking and per-track provenance are retained in the catalog data.
+
+Dates and recordings are curated rather than guessed. Uncertain or incomplete rows stay pending and are excluded from games and QRSong exports until verified. The NPO playlist importer accepts a public Spotify playlist URL and only matches exact track references; it does not replace recordings with search results. Optional [Spotify API enrichment](docs/spotify-api-enrichment.md) is documented separately.
+
+For a new public playlist, `scripts/import_spotify_playlist.py` builds the deck from playlist order, Spotify track metadata, and MusicBrainz first-release dates; reissue years without an independent match stay pending. See [music decks](docs/music-decks.md).
 
 ### News deck
 

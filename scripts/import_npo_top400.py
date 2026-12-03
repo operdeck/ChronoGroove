@@ -1,16 +1,22 @@
-"""Import the 2025 Dutch NPO Klassiek Top 400 into the card catalog."""
+"""Import the ranked NPO Klassiek Top 400 works list into the music manifest."""
 
-import csv
+import argparse
 import html
 import re
 from pathlib import Path
 from urllib.request import urlopen
+
+if __package__:
+    from .works_manifest import read_works_csv, write_works_csv
+else:
+    from works_manifest import read_works_csv, write_works_csv
 
 
 ROOT = Path(__file__).parents[1]
 TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
 DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
 SOURCE_URL = "https://www.hitnoteringen.nl/hitlijsten/klassieke-top-400/2025"
+EXPECTED_RANKS = 400
 
 COMPOSER_PERIOD = {
     "Johann Sebastian Bach": "Baroque",
@@ -81,8 +87,8 @@ def genre_for(title: str) -> str:
     return "Vocal/Orchestral"
 
 
-def fetch_ranked_works() -> list[tuple[int, str, str]]:
-    page = urlopen(SOURCE_URL).read().decode("utf-8")
+def parse_ranked_works(page: str, expected_ranks: int = EXPECTED_RANKS) -> list[tuple[int, str, str]]:
+    """Parse the ranked composer and work rows from the source page."""
     pattern = re.compile(
         r'<span class="position rounded">\s*(\d+)\s*</span>.*?'
         r'<span class="artiest[^>]*>\s*(.*?)\s*</span>.*?'
@@ -91,18 +97,25 @@ def fetch_ranked_works() -> list[tuple[int, str, str]]:
     )
     rows = [(int(rank), clean(composer), clean(title)) for rank, composer, title in pattern.findall(page)]
     unique = {rank: (composer, title) for rank, composer, title in rows}
-    if len(unique) != 400:
-        raise RuntimeError(f"Expected 400 unique ranks, found {len(unique)}")
+    if len(unique) != expected_ranks:
+        raise RuntimeError(f"Expected {expected_ranks} unique ranks, found {len(unique)}")
     return [(rank, composer, title) for rank, (composer, title) in sorted(unique.items())]
 
 
-def main() -> None:
-    with DATA_PATH.open(newline="", encoding="utf-8") as handle:
-        previous = {(row["composer"], row["title"]): row for row in csv.DictReader(handle)}
+def fetch_ranked_works(source_url: str = SOURCE_URL, expected_ranks: int = EXPECTED_RANKS) -> list[tuple[int, str, str]]:
+    """Fetch and parse the ranked works list from the configured source."""
+    page = urlopen(source_url).read().decode("utf-8")
+    return parse_ranked_works(page, expected_ranks)
 
+
+def build_rows(
+    ranked: list[tuple[int, str, str]],
+    previous_by_work: dict[tuple[str, str], dict],
+) -> list[dict]:
+    """Build manifest rows, keeping already curated metadata and flagging estimated years."""
     output = []
-    for rank, composer, title in fetch_ranked_works():
-        old = previous.get((composer, title))
+    for rank, composer, title in ranked:
+        old = previous_by_work.get((composer, title))
         exact_year = old and old.get("year")
         year = int(exact_year) if exact_year else COMPOSER_YEAR.get(composer, 1900)
         output.append(
@@ -118,13 +131,24 @@ def main() -> None:
                 "fact": old["fact"] if old else f"Ranked #{rank} in the Dutch NPO Klassiek Top 400 (2025).",
             }
         )
+    return output
 
-    with DATA_PATH.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=output[0].keys(), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(output)
-    print(f"Imported {len(output)} titles from {SOURCE_URL}")
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Import a ranked classical works list into a music deck manifest.")
+    parser.add_argument("--source-url", default=SOURCE_URL, help="ranked list page to import")
+    parser.add_argument("--data-path", type=Path, default=DATA_PATH, help="works.csv to write")
+    parser.add_argument("--expected-ranks", type=int, default=EXPECTED_RANKS, help="number of unique ranks to require")
+    args = parser.parse_args(argv)
+
+    previous = read_works_csv(args.data_path)
+    previous_by_work = {(row["composer"], row["title"]): row for row in previous}
+    rows = build_rows(fetch_ranked_works(args.source_url, args.expected_ranks), previous_by_work)
+    write_works_csv(rows, args.data_path)
+    print(f"Imported {len(rows)} ranked works from {args.source_url} into {args.data_path}")
+    print("Estimated years stay unplayable until year_curation.csv supplies source-backed years.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
