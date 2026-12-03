@@ -20,7 +20,7 @@ Adding another classical list means authoring a manifest and curation file, not 
 
 1. Create `data/<deck-id>/source_works.csv` with `source_rank,composer,title,period,genre,fact`.
 2. Build pending catalog rows: `uv run python scripts/import_works_manifest.py --manifest data/<deck-id>/source_works.csv --data-path data/<deck-id>/works.csv`.
-3. Curate years in `data/<deck-id>/year_curation.csv` and apply them with `scripts/apply_year_curation.py` (see [year curation](year-curation.md)).
+3. Curate years in `data/<deck-id>/year_curation.csv` and apply them with `scripts/apply_year_curation.py --data-path data/<deck-id>/works.csv --curation-path data/<deck-id>/year_curation.csv --allowed-bases composition,premiere` (see [year curation](year-curation.md)).
 4. Attach Spotify tracks with `scripts/enrich_spotify_playlist.py --data-path ... --playlist-url ...`.
 5. Register the deck with `family=FAMILY_CLASSICAL` and `year_bases=("composition", "premiere")`.
 
