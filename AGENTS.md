@@ -10,7 +10,7 @@
 
 - `scripts/` owns catalog import, playlist grooming, source adapters, data enrichment, news candidate staging, and news deck publication.
 - `chrono_groove/catalog.py` owns deck registration plus app-facing loading, filtering, and export preparation. `chrono_groove/news.py` owns the typed news schema, validation, and coverage summaries.
-- `chrono_groove/cards.py` owns reusable card-face rendering and QR helpers; `chrono_groove/ui.py` owns Streamlit page composition.
+- `chrono_groove/cards.py` owns the link and QR helpers used by game cards; `chrono_groove/ui.py` owns the game-only Streamlit shell. `chrono_groove/flags.py` owns player-reported card flags.
 - Game rules and state belong in Python under `chrono_groove/`. Python is authoritative for turn progression, placement validation, scoring, and wins.
 - `chrono_groove/timeline_component/` owns the interactive timeline surface, including local flips between revealed card details and QR codes. It may return a proposed insertion index to Python; it must not decide whether a move is correct.
 - Keep the built timeline component in `chrono_groove/timeline_component/build/` so the Streamlit app can run without Node.js.
@@ -26,6 +26,7 @@
 - Import a public Spotify playlist as a popular-music deck: `uv run python scripts/import_spotify_playlist.py --playlist-url "<url>" --genre "<genre>"`; review the printed pending rows before treating the deck as release-quality. A checked-in `playlist_tracks.json` snapshot keeps reruns offline and reproducible.
 - Rebuild a classical deck's pending rows from its committed list: `uv run python scripts/import_works_manifest.py --manifest data/<deck>/source_works.csv --data-path data/<deck>/works.csv`; curated years and Spotify links are preserved.
 - Apply curated classical years: `uv run python scripts/apply_year_curation.py --data-path data/<deck>/works.csv --curation-path data/<deck>/year_curation.csv --allowed-bases composition,premiere` (defaults target the bundled NPO deck).
+- Card flags: `uv run python scripts/review_card_flags.py` lists open player flags; clear a groomed card with `--clear DECK_ID:CARD_ID --resolution "..."`.
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 - CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
 
@@ -37,6 +38,7 @@
 - Register a new card source as a `Deck` in `chrono_groove/catalog.py` and keep shared game code deck-agnostic: game rows expose `id`, `year`, `kind`, `playable`, and a display title. Never gate the shared game flow on Spotify fields; only rows a deck marks playable may enter a game. Declare `item_noun`, `category_fields`, and `display_fields` on the deck, and drive results and practice advice from those instead of deck-specific keys.
 - For a popular-music playlist deck, generate `works.csv` with `scripts/import_spotify_playlist.py` instead of hand-writing rows. Keep the shared music schema, set `year_basis=release`, record a source in `year_source`, and leave unmatched reissue years as `pending` rather than guessing; then register the deck and document it. Classical repertoire uses a committed `source_works.csv` plus `scripts/import_works_manifest.py` and `year_curation.csv`. Both paths write the shared manifest in `scripts/works_manifest.py`; do not add a site scraper for a ranked chart.
 - Declare every deck's `family` (`news`, `classical`, `popular`) and allowed `year_bases`; loaders reject a playable card whose year basis does not match the family, so composition years cannot leak into popular decks or release years into classical ones.
+- Keep the app game-only: source browsing and card grooming are design-time activities. Player flags live in `data/card_flags.csv`; open flags exclude a card from new games and restarts, and grooming clears them with `scripts/review_card_flags.py`. Do not add a grooming UI.
 - Edit news cards in `data/historie_1970_2026/candidates.csv` and republish with `scripts/publish_news_deck.py`; do not hand-edit the generated `events.csv`. Keep `review_status` honest, and use `--accept-unreviewed` only while the review gate documented in `docs/news-deck.md` is still open.
 - Keep news card content Dutch: questions, event titles, backgrounds, and source titles stay in Dutch even though the Streamlit interface and code identifiers are English. Do not translate card data to match the UI.
 - Automation may import candidates and propose metadata, but only human editorial review plus the independent model review may set a news card's `review_status` to `verified`. Never let a script or model claim that review happened.
