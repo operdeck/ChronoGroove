@@ -2,13 +2,14 @@
 
 ## Current Application
 
-The product remains one Streamlit application launched by `app.py`. It opens in Game mode; setup puts seat count and target in the sidebar and team names on the setup page. Sidebar links switch between game and catalog views, and Streamlit owns the shared-screen session state.
+The product is one Streamlit application launched by `app.py`. It is game-only: setup puts seat count and target in the sidebar and the source plus team names on the setup page. Streamlit owns the shared-screen session state.
 
-- `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, bootstrapping playlist decks, exporting QRSong handoffs, and staging and publishing the news deck.
-- `chrono_groove/catalog.py` registers the supported decks, loads the selected deck's playable cards, and filters each deck for browsing.
+- `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, bootstrapping playlist decks, exporting QRSong handoffs, staging and publishing the news deck, and reviewing player-flagged cards.
+- `chrono_groove/catalog.py` registers the supported decks and loads the selected deck's playable cards.
 - `chrono_groove/news.py` owns the typed news-card schema, review-status validation, and coverage summaries.
-- `chrono_groove/cards.py` renders reusable card faces and QR helpers independently of page layout.
-- `chrono_groove/ui.py` composes deck browsing and delegates card work to the card module.
+- `chrono_groove/cards.py` owns the link and QR helpers used by game cards.
+- `chrono_groove/flags.py` owns player-reported card flags and the exclusion of still-flagged cards.
+- `chrono_groove/ui.py` composes the game-only Streamlit shell and delegates to the game UI.
 - `chrono_groove/game_ui.py` composes the shared-screen game flow; `chrono_groove/timeline_placement.py` bridges the React drag component into Streamlit.
 
 ## Game Boundaries
@@ -21,7 +22,7 @@ Decks also declare how their cards are grouped and shown: `item_noun` ("tracks" 
 
 Every deck declares a **family** that fixes what its year means: `news` (event year), `classical` (composition or premiere) or `popular` (first release). The family determines the row kind and the allowed `year_bases`, and `load_deck()` rejects a playable card whose basis does not match. Classical source lists live in a committed `source_works.csv` and are imported with `scripts/import_works_manifest.py`; popular playlists use `scripts/import_spotify_playlist.py`; neither path scrapes a chart, and ranking is not part of the schema.
 
-The Catalog sidebar selects a deck. A game captures that selection in `GameState.deck_id` when it starts and reloads the same deck on restart, independent of later browsing. Adding another source means registering another `Deck` and teaching `cards.py` and `game_ui.py` how to present its faces; game rules, placement validation, scoring, and wins stay unchanged.
+The game setup page selects a deck. A game captures that selection in `GameState.deck_id` when it starts and reloads the same deck on restart. Adding another source means registering another `Deck` and presenting its rows through `game_ui.py`; game rules, placement validation, scoring, and wins stay unchanged.
 
 Each music deck declares its own year anchor. The classical catalog uses composition or premiere years from `year_curation.csv`; playlist decks use first release. `scripts/import_spotify_playlist.py` bootstraps a playlist deck from a public Spotify playlist, reads track metadata from public track pages, and takes first-release dates from MusicBrainz release groups, falling back to Spotify's album year only when the album is not a reissue. Unmatched reissue rows stay `pending` and are not playable.
 
@@ -39,9 +40,17 @@ This keeps drag interaction responsive without moving the rest of the app out of
 
 ## Implemented Game Flow
 
-`chrono_groove/game.py` owns seat setup, selection and shuffling of the active deck's playable cards, active turn, proposed insertion position, reveal result, the fixed target, restart, deck exhaustion, end/win state, and the per-reveal attempt history used by results. `advance_turn` can either rotate to the next seat or retain the current seat for a player-declared composer or event bonus turn. Streamlit stores one shared game's state in its session. `game_ui.py` provides the neutral timeline-card payload used by both the Catalog preview and game; it also displays the active card's question or QR, a persistent instruction/result status line, flippable revealed timelines, live note-staff team scores with compact won and lost card lists, an end-of-game results page with correct and missed cards plus practice suggestions, and game actions, including both turn-advance choices after multiplayer reveals. The instruction reads "Scan the track…" for music decks and "Read the question…" for the news deck, and the reveal, score lists, results, and practice suggestions read each card's own metadata instead of assuming music fields. The active timeline component is reused between playing and revealed with a fixed frame height, so the primary controls do not shift. A rejected card is shown inline in the seat's timeline at its attempted position with a red outline and cross until the next turn; it never enters the collection. When a reveal is judged, Python also passes the card's ID and outcome to the timeline component for a presentation-only green or red highlight; the component renders that highlight without deciding correctness. The Catalog preview lazily mounts the same read-only React card when opened. The React component locally flips a revealed card to its QR code and returns to the card details on the next click; Python remains authoritative for game state and placement.
+`chrono_groove/game.py` owns seat setup, selection and shuffling of the active deck's playable cards, active turn, proposed insertion position, reveal result, the fixed target, restart, deck exhaustion, end/win state, and the per-reveal attempt history used by results. `advance_turn` can either rotate to the next seat or retain the current seat for a player-declared composer or event bonus turn. Streamlit stores one shared game's state in its session. `game_ui.py` provides the neutral timeline-card payload used by the game; it also displays the active card's question or QR, a persistent instruction/result status line, flippable revealed timelines, live note-staff team scores with compact won and lost card lists, an end-of-game results page with correct and missed cards plus practice suggestions, and game actions, including both turn-advance choices after multiplayer reveals. The instruction reads "Scan the track…" for music decks and "Read the question…" for the news deck, and the reveal, score lists, results, and practice suggestions read each card's own metadata instead of assuming music fields. The active timeline component is reused between playing and revealed with a fixed frame height, so the primary controls do not shift. A rejected card is shown inline in the seat's timeline at its attempted position with a red outline and cross until the next turn; it never enters the collection. When a reveal is judged, Python also passes the card's ID and outcome to the timeline component for a presentation-only green or red highlight; the component renders that highlight without deciding correctness. The React component locally flips a revealed card to its QR code and returns to the card details on the next click; Python remains authoritative for game state and placement.
+
+After a reveal, the game UI offers a **Flag this card** dialog. It records the reason with `chrono_groove/flags.py`, and games start or restart without cards whose flag is still open. Grooming happens at design time; the app has no grooming screen.
 
 Music cards flip to their track QR code. News cards have no QR before reveal: their question is the card front, and flipping a revealed news card shows the QR code of its primary source. That QR presentation is local, read-only state, and Python still decides placement correctness.
+
+## Card flags and grooming
+
+`data/card_flags.csv` records player disagreements raised from the reveal dialog. Each row stores the deck, card id and title, year, reveal outcome, reason, status, and timestamps. The app appends rows while playing and never edits them; a card with an open flag is filtered out when a game starts or restarts.
+
+Grooming is a design-time activity: inspect open flags with `uv run python scripts/review_card_flags.py`, fix the data, then clear the flag with `--clear DECK_ID:CARD_ID --resolution "..."`. Clearing is what allows the card back into games. There is intentionally no grooming UI.
 
 ## News deck data
 
@@ -55,4 +64,5 @@ The news deck is the "Historische gebeurtenissen 1970–2026" collection. `data/
 - Streamlit smoke test: `uv run streamlit run app.py` or the existing `AppTest` pattern in tests.
 - React component build: `cd chrono_groove/timeline_component && npm ci && npm run build`
 - News deck refresh: `uv run python scripts/import_news_candidates.py` then `uv run python scripts/publish_news_deck.py --accept-unreviewed` while the review gate is open; drop the flag once every published card has passed editorial review.
+- Card flags: `uv run python scripts/review_card_flags.py` lists open flags; clear a groomed card with `--clear DECK_ID:CARD_ID --resolution "..."`.
 - Verify actual drag/drop in a browser; a successful bundle build alone does not validate the interaction.

@@ -11,13 +11,13 @@ Play a shared-screen timeline game with one of the supported decks. Each deck is
 
 ## Players and setup
 
-- The app opens on game setup. Seat count and target live in the setup sidebar; team names are assigned on the setup page. The sidebar also navigates to deck browsing.
+- The app opens on game setup. Seat count and target live in the setup sidebar; the source and team names are chosen on the setup page.
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
 - Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in their score cards.
 - Each seat starts with an empty timeline.
 - The setup sidebar defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and stays fixed for the game and its restarts.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
-- The game uses the deck selected in **Browse the decks** when the game starts. The supported decks are the bundled Spotify playlist and the news collection. That selection is captured in the game and stays fixed for that game and its restarts, even if the deck selection later changes.
+- The game uses the source selected on the setup page when the game starts. The supported sources are the bundled classical playlist, the death metal playlist, and the news collection. That selection is captured in the game and stays fixed for that game and its restarts, even if the setup selection later changes.
 - Music cards must have a verified year and a direct Spotify track. News cards must have a verified year and a verified review status; they need no Spotify fields. A card's curated year is the value used to judge its position in every deck. Each deck declares a family that fixes its year anchor: news cards use the event year, classical cards composition or premiere, and popular-music cards the track's first release. The loader rejects a playable card whose year basis does not match its deck.
 
 ## Turn flow
@@ -35,6 +35,8 @@ The green highlight on a correctly placed card remains while its reveal is showi
 The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
 Click any revealed card on a visible timeline to flip it. A music card flips to its track QR code; a news card flips to the QR code of its primary source. Click it again to return to the card details. This is a display-only action and does not change the card's place or game state. A wrongly placed revealed card can also be flipped to scan its code during that reveal.
+
+After a reveal, any player who disagrees with the card can choose **Flag this card** and enter a brief reason in a dialog. The app records the deck, card, year, reveal outcome, reason, and timestamp in `data/card_flags.csv`. An open flag excludes the card from new games and restarts until the flag is cleared during design-time grooming; the current game's timeline and score are unchanged.
 
 After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, and recording information where available. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck.
 
@@ -73,7 +75,7 @@ Keep the instruction and reveal result in one persistent status area above the a
 
 The interface should make the current state and available action clear:
 
-1. **Setup:** choose 1 to 5 seats and a target (default 8, maximum 15) in the sidebar, then assign team names on the setup page. The setup page names the deck the game will use.
+1. **Setup:** choose 1 to 5 seats and a target (default 8, maximum 15) in the sidebar, then choose the source and assign team names on the setup page.
 2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in their score cards; offer the music card's QR code to scan with a separate phone, or show the news card's question.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
@@ -89,4 +91,5 @@ There are no blocking rules questions. Technical details such as persistence, re
 - Account management, invitations, and room codes.
 - Hosting, persistence, reconnection, and anti-cheat mechanisms.
 - Audio playback inside the game.
+- A card-grooming UI. Flags are cleared at design time in the repository.
 - PDF or physical card export.

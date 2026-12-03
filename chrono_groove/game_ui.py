@@ -7,6 +7,7 @@ import streamlit as st
 
 from .cards import qr_data_url, spotify_track_url
 from .catalog import DECKS, DEFAULT_DECK_ID, load_deck
+from .flags import append_flag, unflagged_cards
 from .game import (
     MAX_SEATS,
     MAX_TARGET,
@@ -335,6 +336,9 @@ def render_game_view() -> None:
         )
         game: GameState | None = st.session_state.get("game_state")
         _render_game_status(game)
+        notice = st.session_state.pop("flag_notice", None)
+        if notice:
+            st.info(notice)
         if game is None:
             seat_count, target = _render_setup_sidebar()
             _render_setup(seat_count, target)
@@ -375,22 +379,33 @@ def _render_setup_sidebar() -> tuple[int, int]:
 
 
 def _render_setup(seat_count: int, target: int) -> None:
+    deck_ids = tuple(DECKS)
     deck_id = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
     if deck_id not in DECKS:
         deck_id = DEFAULT_DECK_ID
-    st.subheader("Team names")
-    st.caption(f"{seat_count} teams · target {target} cards · deck: {DECKS[deck_id].label}")
+    st.caption(f"{seat_count} teams · target {target} cards")
+    deck_id = st.selectbox(
+        "Source",
+        deck_ids,
+        index=deck_ids.index(deck_id),
+        format_func=lambda item: DECKS[item].label,
+        key="setup_deck_id",
+    )
+    st.caption(DECKS[deck_id].description)
     with st.form("game_setup"):
+        st.subheader("Team names")
         names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
         try:
-            catalog = load_deck(deck_id).iter_rows(named=True)
-            game = create_game(list(catalog), names, target, deck_id=deck_id)
+            catalog = unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id)
+            game = create_game(catalog, names, target, deck_id=deck_id)
         except ValueError as error:
             st.error(str(error))
             return
+        st.session_state.selected_deck_id = deck_id
         st.session_state.game_state = game
+        st.session_state.pop("flag_dialog_open", None)
         st.session_state.end_game_confirmation = False
         st.rerun()
 
@@ -436,19 +451,66 @@ def _render_revealed_turn(game: GameState) -> None:
         highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
         highlight_status=highlight_status,
     )
+    if st.button("Flag this card", type="secondary", use_container_width=True):
+        st.session_state.flag_dialog_open = True
+        st.rerun()
     if len(game.seats) == 1:
         if st.button("Next turn", type="primary"):
+            st.session_state.pop("flag_dialog_open", None)
             advance_turn(game)
             st.rerun()
+        _render_flag_dialog(game)
         return
 
     same_team_column, next_team_column = st.columns(2)
     if same_team_column.button("Same team plays again"):
+        st.session_state.pop("flag_dialog_open", None)
         advance_turn(game, same_seat=True)
         st.rerun()
     if next_team_column.button("Next team", type="primary"):
+        st.session_state.pop("flag_dialog_open", None)
         advance_turn(game)
         st.rerun()
+    _render_flag_dialog(game)
+
+
+def _render_flag_dialog(game: GameState) -> None:
+    """Ask for a short reason when a player disagrees with a revealed card."""
+    if not st.session_state.get("flag_dialog_open"):
+        return
+
+    @st.dialog("Flag this card")
+    def dialog() -> None:
+        card = game.active_card
+        st.caption(f"{card_title(card)} · {card.get('year', '')}")
+        with st.form("flag_card_form"):
+            reason = st.text_area(
+                "What is wrong with this card?",
+                placeholder="For example: wrong year, wrong event, unclear question, bad source…",
+            )
+            save = st.form_submit_button("Save flag", type="primary")
+            cancel = st.form_submit_button("Cancel")
+        if cancel:
+            st.session_state.pop("flag_dialog_open", None)
+            st.rerun()
+        if save:
+            try:
+                append_flag(
+                    game.deck_id or DEFAULT_DECK_ID,
+                    card,
+                    bool(game.last_correct),
+                    reason,
+                )
+            except ValueError as error:
+                st.error(str(error))
+                return
+            st.session_state.pop("flag_dialog_open", None)
+            st.session_state["flag_notice"] = (
+                f"Flagged “{card_title(card)}”. It will not appear in future games until it is groomed."
+            )
+            st.rerun()
+
+    dialog()
 
 
 def correct_reveal_highlight_id(game: GameState) -> str | None:
@@ -563,9 +625,10 @@ def _render_game_controls(game: GameState) -> None:
         st.warning("Restart this game? Collections will be cleared; seats and target will stay the same.")
         confirm, cancel = st.columns(2)
         if confirm.button("Confirm restart", type="primary"):
+            deck_id = game.deck_id or DEFAULT_DECK_ID
             st.session_state.game_state = restart_game(
                 game,
-                list(load_deck(game.deck_id or DEFAULT_DECK_ID).iter_rows(named=True)),
+                unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id),
             )
             st.session_state.pop("game_confirmation", None)
             st.rerun()

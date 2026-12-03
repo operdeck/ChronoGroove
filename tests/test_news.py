@@ -102,7 +102,6 @@ def test_news_deck_loader_keeps_only_verified_playable_cards(monkeypatch, tmp_pa
     assert events.get_column("id").to_list() == ["good"]
     assert events.get_column("kind").to_list() == ["news"]
     assert events.get_column("playable").to_list() == [True]
-    assert events.get_column("decade").to_list() == ["1980–1989"]
     assert "spotify_track_id" not in events.columns
 
 
@@ -332,26 +331,4 @@ def test_decades_and_spread_summary_cover_every_published_card():
     assert {"Ramp en ongeval", "Politiek en bestuur"} <= set(summary["category"])
 
 
-def test_news_catalog_filters_by_decade_region_category_and_search():
-    events = catalog.load_deck(catalog.NEWS_DECK_ID)
-
-    by_decade = catalog.filter_news_catalog(events, decades=["1980–1989"], sort_order="Title")
-    assert by_decade.height > 0
-    assert set(by_decade.get_column("decade").unique()) == {"1980–1989"}
-    assert by_decade.get_column("event_title").to_list() == sorted(
-        by_decade.get_column("event_title").to_list()
-    )
-
-    by_region = catalog.filter_news_catalog(events, regions=["Nederland"])
-    assert set(by_region.get_column("region").unique()) == {"Nederland"}
-
-    by_category = catalog.filter_news_catalog(events, categories=["Ramp en ongeval"])
-    assert set(by_category.get_column("category").unique()) == {"Ramp en ongeval"}
-
-    searched = catalog.filter_news_catalog(events, search="enschede")
-    assert searched.height >= 1
-    assert all(
-        "enschede" in row["event_title"].lower() or "enschede" in row["background"].lower()
-        for row in searched.iter_rows(named=True)
-    )
 
