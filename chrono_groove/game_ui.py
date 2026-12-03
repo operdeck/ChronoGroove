@@ -1,15 +1,12 @@
 """Shared-screen Streamlit interface for starting and playing a game."""
 
-from base64 import b64encode
 from collections import Counter
 from html import escape
-from io import BytesIO
 
-import qrcode
 import streamlit as st
 
-from .cards import spotify_track_url
-from .catalog import DEFAULT_TRACKLIST_ID, load_catalog
+from .cards import qr_data_url, spotify_track_url
+from .catalog import DECKS, DEFAULT_DECK_ID, load_deck
 from .game import (
     MAX_SEATS,
     MAX_TARGET,
@@ -139,11 +136,16 @@ def _score_staff_svg(count: int) -> str:
     return "".join(parts)
 
 
+def card_title(card: dict) -> str:
+    """Return the card's display title for either deck."""
+    return str(card.get("event_title") or card.get("title") or "")
+
+
 def _score_card_lines(cards: list[dict], *, lost: bool = False) -> str:
     class_name = "score-card-line lost" if lost else "score-card-line"
     return "".join(
-        f'<div class="{class_name}" title="{escape(card["title"])}">'
-        f'<strong>{escape(str(card["year"]))}</strong> {escape(card["title"])}</div>'
+        f'<div class="{class_name}" title="{escape(card_title(card))}">'
+        f'<strong>{escape(str(card["year"]))}</strong> {escape(card_title(card))}</div>'
         for card in cards
     )
 
@@ -209,6 +211,9 @@ def practice_suggestion(missed_cards: list[dict]) -> str:
     period = _top_category(card.get("period") for card in missed_cards)
     if period:
         return f"Practice placing {_period_label(period)} tracks."
+    category = _top_category(card.get("category") for card in missed_cards)
+    if category:
+        return f"Practice placing {category.lower()} events."
     genre = _top_category(card.get("genre") for card in missed_cards)
     if genre:
         return f"Practice placing {genre} tracks."
@@ -219,11 +224,19 @@ def _missed_cards_markup(cards: list[dict]) -> str:
     rows = []
     for card in cards:
         meta = " · ".join(
-            value for value in (card.get("composer", ""), card.get("period", ""), card.get("genre", "")) if value
+            value
+            for value in (
+                card.get("composer", ""),
+                card.get("period", ""),
+                card.get("genre", ""),
+                card.get("region", ""),
+                card.get("category", ""),
+            )
+            if value
         )
         rows.append(
             f'<div class="result-missed-card"><div class="result-missed-year">{escape(str(card["year"]))}</div>'
-            f'<div><div class="result-missed-title">{escape(card["title"])}</div>'
+            f'<div><div class="result-missed-title">{escape(card_title(card))}</div>'
             f'<div class="result-missed-meta">{escape(meta)}</div></div></div>'
         )
     return f'<div class="result-missed-grid">{"".join(rows)}</div>'
@@ -264,7 +277,11 @@ def _render_game_status(game: GameState | None) -> None:
     if game is None:
         text, tone = "Choose teams and target in the sidebar, then start the game.", ""
     elif game.phase == "playing":
-        text, tone = "Scan the track with a separate phone, place the hidden card, then reveal its year.", ""
+        if game.active_card.get("kind") == "news":
+            text = "Read the question, place the hidden card, then reveal its year."
+        else:
+            text = "Scan the track with a separate phone, place the hidden card, then reveal its year."
+        tone = ""
     elif game.phase == "revealed":
         if game.last_correct:
             text, tone = f"Correct. {game.active_seat.name} collected the card.", " correct"
@@ -333,21 +350,22 @@ def _render_setup_sidebar() -> tuple[int, int]:
 
 
 def _render_setup(seat_count: int, target: int) -> None:
+    deck_id = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
+    if deck_id not in DECKS:
+        deck_id = DEFAULT_DECK_ID
     st.subheader("Team names")
-    st.caption(f"{seat_count} teams · target {target} cards")
+    st.caption(f"{seat_count} teams · target {target} cards · deck: {DECKS[deck_id].label}")
     with st.form("game_setup"):
         names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
-        tracklist_id = st.session_state.get("selected_tracklist_id", DEFAULT_TRACKLIST_ID)
         try:
-            catalog = load_catalog(tracklist_id).iter_rows(named=True)
-            game = create_game(list(catalog), names, target)
+            catalog = load_deck(deck_id).iter_rows(named=True)
+            game = create_game(list(catalog), names, target, deck_id=deck_id)
         except ValueError as error:
             st.error(str(error))
             return
         st.session_state.game_state = game
-        st.session_state.game_tracklist_id = tracklist_id
         st.session_state.end_game_confirmation = False
         st.rerun()
 
@@ -365,18 +383,15 @@ def _render_active_turn(game: GameState) -> None:
     _render_turn_heading(game)
     seat = game.active_seat
 
-    qr_data_url = _qr_data_url(game.active_card)
-
     timeline_cards = [
         {**timeline_card_payload(card), "id": f"{game.turn_number}-{card['id']}"}
         for card in seat.cards
     ]
     proposed_index = timeline_placement(
         timeline_cards,
-        {"id": str(game.active_card["id"])},
+        timeline_card_payload(game.active_card),
         game.insertion_index,
         key="active-timeline",
-        qr_code=qr_data_url,
     )
     if isinstance(proposed_index, int) and not isinstance(proposed_index, bool):
         set_insertion_index(game, proposed_index)
@@ -473,33 +488,36 @@ def _render_read_only_timeline(
 
 
 def timeline_card_payload(card: dict) -> dict:
+    """Return the neutral card payload consumed by the timeline component."""
+    if card.get("kind") == "news":
+        return {
+            "id": str(card["id"]),
+            "kind": "news",
+            "year": card["year"],
+            "title": card["event_title"],
+            "question": card["question"],
+            "meta": " · ".join(value for value in (card.get("region"), card.get("category")) if value),
+            "composer": "",
+            "note": card.get("background", ""),
+            "recording": "",
+            "qr_code": qr_data_url(card.get("source_url")),
+            "qr_face": "reveal",
+            "qr_label": card.get("source_title", ""),
+        }
     return {
         "id": str(card["id"]),
+        "kind": "music",
         "year": card["year"],
         "title": card["title"],
-        "composer": card["composer"],
-        "year_note": card["year_note"],
-        "period": card.get("period", ""),
-        "genre": card.get("genre", ""),
+        "question": "",
+        "meta": " · ".join(value for value in (card.get("period"), card.get("genre")) if value),
+        "composer": card.get("composer", ""),
+        "note": card.get("year_note", ""),
         "recording": card.get("spotify_recording", ""),
-        "qr_code": _qr_data_url(card),
+        "qr_code": qr_data_url(spotify_track_url(card)),
+        "qr_face": "question",
+        "qr_label": card.get("title", ""),
     }
-
-
-def _qr_image_bytes(card: dict) -> bytes | None:
-    track_url = spotify_track_url(card)
-    if not track_url:
-        return None
-    qr_image = BytesIO()
-    qrcode.make(track_url).save(qr_image, format="PNG")
-    return qr_image.getvalue()
-
-
-def _qr_data_url(card: dict) -> str | None:
-    qr_image = _qr_image_bytes(card)
-    if qr_image is None:
-        return None
-    return f"data:image/png;base64,{b64encode(qr_image).decode('ascii')}"
 
 
 def _render_game_controls(game: GameState) -> None:
@@ -520,10 +538,9 @@ def _render_game_controls(game: GameState) -> None:
         st.warning("Restart this game? Collections will be cleared; seats and target will stay the same.")
         confirm, cancel = st.columns(2)
         if confirm.button("Confirm restart", type="primary"):
-            tracklist_id = st.session_state.get("game_tracklist_id", DEFAULT_TRACKLIST_ID)
             st.session_state.game_state = restart_game(
                 game,
-                list(load_catalog(tracklist_id).iter_rows(named=True)),
+                list(load_deck(game.deck_id or DEFAULT_DECK_ID).iter_rows(named=True)),
             )
             st.session_state.pop("game_confirmation", None)
             st.rerun()
@@ -548,7 +565,6 @@ def _render_game_controls(game: GameState) -> None:
         st.rerun()
     if new_game_column.button("New game", type="primary"):
         st.session_state.game_state = None
-        st.session_state.pop("game_tracklist_id", None)
         st.session_state.pop("game_confirmation", None)
         st.session_state.pop("setup_target", None)
         st.rerun()

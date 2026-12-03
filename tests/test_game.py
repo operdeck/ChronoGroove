@@ -2,11 +2,13 @@ from random import Random
 
 import pytest
 
+from chrono_groove.cards import qr_data_url, qr_image_bytes
 from chrono_groove.game import (
     GameAttempt,
     GameSeat,
     GameState,
     advance_turn,
+    card_is_playable,
     create_game,
     end_game,
     placement_is_correct,
@@ -15,8 +17,6 @@ from chrono_groove.game import (
     set_insertion_index,
 )
 from chrono_groove.game_ui import (
-    _qr_data_url,
-    _qr_image_bytes,
     _score_card_lists,
     _score_staff_svg,
     correct_reveal_highlight_id,
@@ -27,12 +27,30 @@ from chrono_groove.game_ui import (
 )
 
 
-def card(card_id: str, year: int, *, year_status: str = "verified") -> dict:
+def card(card_id: str, year: int, *, year_status: str = "verified", kind: str = "music") -> dict:
     return {
         "id": card_id,
+        "kind": kind,
         "year": year,
         "year_status": year_status,
+        "playable": year_status == "verified",
         "spotify_track_id": f"track-{card_id}",
+    }
+
+
+def news_card(card_id: str, year: int) -> dict:
+    return {
+        "id": card_id,
+        "kind": "news",
+        "year": year,
+        "playable": True,
+        "event_title": f"Event {card_id}",
+        "question": f"When was event {card_id}?",
+        "background": f"Background for {card_id}.",
+        "region": "Nederland",
+        "category": "Politiek en bestuur",
+        "source_url": "https://example.org/source",
+        "source_title": "Example source",
     }
 
 
@@ -40,9 +58,13 @@ def game_with(seats: list[GameSeat], *, target: int = 8) -> GameState:
     return GameState(seats, target, [card("next", 1800)], 0, card("current", 1800))
 
 
-def test_create_game_randomizes_start_and_draws_only_verified_playable_cards():
+def test_create_game_randomizes_start_and_draws_only_playable_cards():
     game = create_game(
-        [card("one", 1700), card("pending", 1800, year_status="pending"), {**card("no-track", 1900), "spotify_track_id": ""}],
+        [
+            card("one", 1700),
+            card("pending", 1800, year_status="pending"),
+            {**card("unplayable", 1900), "playable": False},
+        ],
         ["A", "B", "C"],
         rng=Random(3),
     )
@@ -52,6 +74,33 @@ def test_create_game_randomizes_start_and_draws_only_verified_playable_cards():
     assert game.draw_pile == []
     assert all(seat.cards == [] for seat in game.seats)
     assert game.attempts == []
+
+
+def test_news_cards_are_playable_without_spotify_and_keep_their_deck():
+    game = create_game(
+        [news_card("news-one", 1970), news_card("news-two", 1980)],
+        ["A", "B"],
+        target=5,
+        rng=Random(4),
+        deck_id="historie_1970_2026",
+    )
+
+    assert game.active_card["kind"] == "news"
+    assert "spotify_track_id" not in game.active_card
+    assert game.deck_id == "historie_1970_2026"
+
+    restarted = restart_game(game, [news_card("news-three", 1990)], rng=Random(5))
+
+    assert restarted.deck_id == "historie_1970_2026"
+    assert restarted.active_card["kind"] == "news"
+
+
+def test_card_is_playable_requires_the_deck_flag_and_an_integer_year():
+    assert card_is_playable({"playable": True, "year": 1970})
+    assert not card_is_playable({"playable": False, "year": 1970})
+    assert not card_is_playable({"playable": True, "year": ""})
+    assert not card_is_playable({"playable": True})
+    assert not card_is_playable({})
 
 
 def test_create_game_validates_seats_target_and_names():
@@ -65,20 +114,40 @@ def test_create_game_validates_seats_target_and_names():
         create_game(catalog, ["A"], target=16, rng=Random(1))
 
 
-def test_game_qr_helpers_create_scan_code_only_for_linked_cards():
-    linked_card = {
+def test_qr_helpers_render_a_code_only_for_a_link():
+    assert qr_image_bytes("https://example.org/source").startswith(b"\x89PNG\r\n\x1a\n")
+    assert qr_data_url("https://example.org/source").startswith("data:image/png;base64,")
+    assert qr_image_bytes(None) is None
+    assert qr_data_url("") is None
+
+
+def test_music_payload_scans_on_the_question_side_and_news_payload_on_reveal():
+    music = {
         **card("linked", 1700),
         "title": "A work",
         "composer": "A composer",
         "year_note": "A fact",
+        "period": "Baroque",
+        "genre": "Orchestral",
     }
-    qr_image = _qr_image_bytes(linked_card)
+    music_payload = timeline_card_payload(music)
 
-    assert qr_image.startswith(b"\x89PNG\r\n\x1a\n")
-    assert _qr_data_url(linked_card).startswith("data:image/png;base64,")
-    assert timeline_card_payload(linked_card)["qr_code"].startswith("data:image/png;base64,")
-    assert _qr_image_bytes({}) is None
-    assert _qr_data_url({}) is None
+    assert music_payload["kind"] == "music"
+    assert music_payload["qr_face"] == "question"
+    assert music_payload["qr_code"].startswith("data:image/png;base64,")
+    assert music_payload["meta"] == "Baroque · Orchestral"
+    assert music_payload["note"] == "A fact"
+
+    news_payload = timeline_card_payload(news_card("event", 1980))
+
+    assert news_payload["kind"] == "news"
+    assert news_payload["question"] == "When was event event?"
+    assert news_payload["qr_face"] == "reveal"
+    assert news_payload["qr_code"].startswith("data:image/png;base64,")
+    assert news_payload["title"] == "Event event"
+    assert news_payload["note"] == "Background for event."
+    assert news_payload["meta"] == "Nederland · Politiek en bestuur"
+    assert news_payload["qr_label"] == "Example source"
 
 
 @pytest.mark.parametrize(
@@ -87,6 +156,10 @@ def test_game_qr_helpers_create_scan_code_only_for_linked_cards():
         ([], card("new", 1700), 0, True),
         ([card("left", 1600), card("right", 1800)], card("new", 1700), 1, True),
         ([card("left", 1700), card("right", 1700)], card("new", 1700), 1, True),
+        ([card("left", 1700), card("right", 1700)], card("new", 1700), 0, True),
+        ([card("left", 1700), card("right", 1700)], card("new", 1700), 2, True),
+        ([card("only", 1700)], card("new", 1700), 0, True),
+        ([card("only", 1700)], card("new", 1700), 1, True),
         ([card("left", 1600)], card("new", 1500), 1, False),
         ([card("right", 1600)], card("new", 1700), 0, False),
     ],
@@ -220,6 +293,9 @@ def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
     assert practice_suggestion([{"period": "", "genre": ""}, {}]) == (
         "Keep the beat: practice a few more timeline placements."
     )
+    assert practice_suggestion(
+        [{"category": "Ramp en ongeval"}, {"category": "Ramp en ongeval", "region": "Nederland"}]
+    ) == "Practice placing ramp en ongeval events."
 
 
 def test_score_card_lists_show_won_and_lost_cards_without_repeating_counts():

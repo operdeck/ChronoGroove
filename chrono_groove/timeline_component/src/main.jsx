@@ -14,7 +14,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Streamlit, withStreamlitConnection } from "streamlit-component-lib";
 import "./style.css";
 
-function TimelineCard({ card, isNew = false, active = false, qrCode, highlight = null }) {
+function TimelineCard({ card, isNew = false, active = false, highlight = null }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   if (!isNew) {
@@ -27,7 +27,8 @@ function TimelineCard({ card, isNew = false, active = false, qrCode, highlight =
         flipCard();
       }
     };
-    const actionLabel = isFlipped ? `Show details for ${card.title}` : `Show QR code for ${card.title}`;
+    const qrLabel = card.qr_face === "reveal" ? "source QR code" : "QR code";
+    const actionLabel = isFlipped ? `Show details for ${card.title}` : `Show ${qrLabel} for ${card.title}`;
     const highlightClass = highlight === "correct" ? " just-placed" : highlight === "incorrect" ? " just-placed just-placed-incorrect" : "";
     const resultLabel = highlight === "incorrect" ? "Placed incorrectly" : "Just placed correctly";
 
@@ -43,16 +44,16 @@ function TimelineCard({ card, isNew = false, active = false, qrCode, highlight =
       >
         <div className="timeline-card-inner">
           <div className="timeline-card-face">
-            <div className="timeline-card-meta">{card.period}{card.genre ? ` · ${card.genre}` : ""}</div>
+            <div className="timeline-card-meta">{card.meta}</div>
             <div className="timeline-card-year">{card.year}</div>
             <div className="timeline-card-title">{card.title}</div>
-            <div className="timeline-card-composer">{card.composer}</div>
-            <div className="timeline-card-note">{card.year_note}</div>
+            {card.composer && <div className="timeline-card-composer">{card.composer}</div>}
+            <div className="timeline-card-note">{card.note}</div>
             {card.recording && <div className="timeline-card-recording">Listen to: {card.recording}</div>}
           </div>
           <div className="timeline-card-qr-face">
             {card.qr_code && <img className="timeline-card-qr" src={card.qr_code} alt={`QR code for ${card.title}`} />}
-            <div className="timeline-card-qr-label">{card.title}</div>
+            <div className="timeline-card-qr-label">{card.qr_label || card.title}</div>
           </div>
         </div>
         {highlight === "incorrect" && <span className="incorrect-cross" aria-hidden="true" />}
@@ -63,8 +64,14 @@ function TimelineCard({ card, isNew = false, active = false, qrCode, highlight =
   const cardContents = (
     <>
       <div className="timeline-card-year">?</div>
-      {qrCode && <img className="new-card-qr" src={qrCode} alt="QR code for the new track" />}
-      <div className="timeline-card-title">New track</div>
+      {card.qr_face === "question" && card.qr_code && (
+        <img className="new-card-qr" src={card.qr_code} alt="QR code for the new track" />
+      )}
+      {card.question ? (
+        <div className="timeline-card-question">{card.question}</div>
+      ) : (
+        <div className="timeline-card-title">New track</div>
+      )}
     </>
   );
 
@@ -85,7 +92,7 @@ function DraggableCard({ children, active }) {
       style={style}
       {...listeners}
       {...attributes}
-      aria-label="Drag the new track into your timeline"
+      aria-label="Drag the new card into your timeline"
     >
       {children}
     </article>
@@ -166,12 +173,12 @@ function TimelinePlacement({ args }) {
             {!isReadOnly && <InsertionSlot index={0} selected={localIndex === 0} />}
             {cards.map((card, index) => (
               <React.Fragment key={card.id}>
-                {!isReadOnly && index === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
+                {!isReadOnly && index === localIndex && <TimelineCard card={args.new_card || {}} isNew active />}
                 <TimelineCard card={card} highlight={highlightId !== null && String(card.id) === highlightId ? highlightStatus : null} />
                 {!isReadOnly && <InsertionSlot index={index + 1} selected={localIndex === index + 1} />}
               </React.Fragment>
             ))}
-            {!isReadOnly && cards.length === localIndex && <TimelineCard card={args.new_card || {}} isNew active qrCode={args.qr_code} />}
+            {!isReadOnly && cards.length === localIndex && <TimelineCard card={args.new_card || {}} isNew active />}
           </div>
         </div>
       </div>

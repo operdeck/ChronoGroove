@@ -7,7 +7,7 @@ import pytest
 
 from chrono_groove import catalog
 from chrono_groove.cards import card_markup
-from chrono_groove.catalog import filter_catalog, load_catalog
+from chrono_groove.catalog import filter_catalog, load_deck
 from scripts.export_qrsong import verified_tracks
 from scripts.enrich_spotify_playlist import (
     apply_track_overrides,
@@ -22,11 +22,11 @@ from scripts.enrich_spotify_playlist import (
 from scripts.apply_year_curation import curated_years
 from scripts.playlist_sources import SpotifyPlaylistSource, source_for_playlist
 
-DATA_PATH = catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].path
+DATA_PATH = catalog.DECKS[catalog.DEFAULT_DECK_ID].path
 
 
 def test_catalog_filtering_keeps_matching_records_and_sort_order():
-    works = load_catalog()
+    works = load_deck()
 
     filtered = filter_catalog(works, search="bach", sort_order="Title")
 
@@ -41,30 +41,46 @@ def test_catalog_filtering_keeps_matching_records_and_sort_order():
     assert filtered.get_column("title").to_list() == sorted(filtered.get_column("title").to_list())
 
 
-def test_tracklist_registry_includes_the_current_npo_list():
-    assert catalog.DEFAULT_TRACKLIST_ID in catalog.TRACKLISTS
-    assert catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].label == "NPO Klassiek Top 400 (2025)"
-    assert catalog.TRACKLISTS[catalog.DEFAULT_TRACKLIST_ID].path == DATA_PATH
+def test_deck_registry_includes_the_music_and_news_decks():
+    music = catalog.DECKS[catalog.DEFAULT_DECK_ID]
+    news = catalog.DECKS[catalog.NEWS_DECK_ID]
+
+    assert music.label == "NPO Klassiek Top 400 (2025)"
+    assert music.kind == catalog.MUSIC_KIND
+    assert music.is_music
+    assert music.path == DATA_PATH
+    assert news.label == "Historische gebeurtenissen 1970–2026"
+    assert news.kind == catalog.NEWS_KIND
+    assert not news.is_music
+    assert news.path == catalog.NEWS_DATA_PATH
+    assert news.path.exists()
 
 
-def test_catalog_loader_uses_the_selected_tracklist(monkeypatch, tmp_path):
+def test_music_deck_loader_uses_the_selected_deck(monkeypatch, tmp_path):
     alternate_path = tmp_path / "alternate.csv"
     pl.DataFrame(
         {
             "title": ["Verified work", "Pending work"],
+            "year": [1700, 1800],
             "year_status": ["verified", "pending"],
+            "spotify_track_id": ["track-one", "track-two"],
         }
     ).write_csv(alternate_path)
-    monkeypatch.setitem(catalog.TRACKLISTS, "alternate", catalog.Tracklist("Alternate", alternate_path))
+    monkeypatch.setitem(
+        catalog.DECKS,
+        "alternate",
+        catalog.Deck("Alternate", catalog.MUSIC_KIND, alternate_path),
+    )
 
-    works = catalog.load_catalog("alternate")
+    works = catalog.load_deck("alternate")
 
     assert works.get_column("title").to_list() == ["Verified work"]
+    assert works.get_column("playable").to_list() == [True]
 
 
-def test_catalog_loader_rejects_unknown_tracklists():
-    with pytest.raises(ValueError, match="Unsupported tracklist"):
-        catalog.load_catalog("missing")
+def test_deck_loader_rejects_unknown_decks():
+    with pytest.raises(ValueError, match="Unsupported deck"):
+        catalog.load_deck("missing")
 
 
 def test_card_markup_escapes_catalog_text_and_omits_missing_spotify_code():

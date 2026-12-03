@@ -38,10 +38,22 @@ class GameState:
     end_reason: str | None = None
     turn_number: int = 1
     attempts: list[GameAttempt] = field(default_factory=list)
+    deck_id: str | None = None
 
     @property
     def active_seat(self) -> GameSeat:
         return self.seats[self.active_seat_index]
+
+
+def card_is_playable(row: dict) -> bool:
+    """A card may enter a game when its deck marked it playable and its year is an integer."""
+    if not row.get("playable"):
+        return False
+    try:
+        int(row["year"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return True
 
 
 def create_game(
@@ -49,6 +61,7 @@ def create_game(
     seat_names: list[str],
     target: int = 8,
     rng: Random | SystemRandom | None = None,
+    deck_id: str | None = None,
 ) -> GameState:
     if not 1 <= len(seat_names) <= MAX_SEATS:
         raise ValueError(f"A game requires 1 to {MAX_SEATS} seats")
@@ -59,20 +72,16 @@ def create_game(
     if any(not name for name in normalized_names):
         raise ValueError("Every seat must have a name")
 
-    draw_pile = [
-        dict(row)
-        for row in catalog
-        if row.get("year_status") == "verified" and row.get("spotify_track_id")
-    ]
+    draw_pile = [dict(row) for row in catalog if card_is_playable(row)]
     if not draw_pile:
-        raise ValueError("The catalog has no verified playable cards")
+        raise ValueError("The deck has no verified playable cards")
 
     randomizer = rng or SystemRandom()
     randomizer.shuffle(draw_pile)
     seats = [GameSeat(name) for name in normalized_names]
     active_seat_index = randomizer.randrange(len(seats))
     active_card = draw_pile.pop()
-    return GameState(seats, target, draw_pile, active_seat_index, active_card)
+    return GameState(seats, target, draw_pile, active_seat_index, active_card, deck_id=deck_id)
 
 
 def restart_game(
@@ -80,12 +89,13 @@ def restart_game(
     catalog: list[dict],
     rng: Random | SystemRandom | None = None,
 ) -> GameState:
-    """Start a fresh shuffled game while retaining seats and target."""
+    """Start a fresh shuffled game while retaining seats, target, and deck."""
     return create_game(
         catalog,
         [seat.name for seat in game.seats],
         target=game.target,
         rng=rng,
+        deck_id=game.deck_id,
     )
 
 
