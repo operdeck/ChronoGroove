@@ -11,6 +11,20 @@ from .news import NEWS_COLUMNS, decade_label, playable_news_records, read_news_r
 MUSIC_KIND = "music"
 NEWS_KIND = "news"
 
+FAMILY_NEWS = "news"
+FAMILY_CLASSICAL = "classical"
+FAMILY_POPULAR = "popular"
+FAMILY_KINDS = {
+    FAMILY_NEWS: NEWS_KIND,
+    FAMILY_CLASSICAL: MUSIC_KIND,
+    FAMILY_POPULAR: MUSIC_KIND,
+}
+FAMILY_YEAR_BASES = {
+    FAMILY_NEWS: ("event",),
+    FAMILY_CLASSICAL: ("composition", "premiere"),
+    FAMILY_POPULAR: ("release",),
+}
+
 DEFAULT_DECK_ID = "npo_klassiek_top_400_2025"
 NEWS_DECK_ID = "historie_1970_2026"
 DEATH_METAL_DECK_ID = "death_metal_top_100"
@@ -29,10 +43,27 @@ class Deck:
     label: str
     kind: str
     path: Path
+    family: str
     description: str = ""
     item_noun: str = "cards"
     category_fields: tuple[str, ...] = ()
     display_fields: tuple[str, ...] = ()
+    year_bases: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if self.family not in FAMILY_KINDS:
+            raise ValueError(f"Unknown deck family: {self.family}")
+        if FAMILY_KINDS[self.family] != self.kind:
+            raise ValueError(
+                f"Deck family {self.family} requires kind {FAMILY_KINDS[self.family]}, got {self.kind}"
+            )
+        allowed = FAMILY_YEAR_BASES[self.family]
+        bases = self.year_bases or allowed
+        if not set(bases) <= set(allowed):
+            raise ValueError(
+                f"Deck family {self.family} only supports year bases {', '.join(allowed)}"
+            )
+        object.__setattr__(self, "year_bases", tuple(bases))
 
     @property
     def is_music(self) -> bool:
@@ -44,28 +75,34 @@ DECKS = {
         "NPO Klassiek Top 400 (2025)",
         MUSIC_KIND,
         DATA_PATH,
+        FAMILY_CLASSICAL,
         "400 classical works from the NPO Klassiek Top 400, each with a direct Spotify track.",
         item_noun="tracks",
         category_fields=("period", "genre"),
         display_fields=("composer", "period", "genre"),
+        year_bases=("composition", "premiere"),
     ),
     NEWS_DECK_ID: Deck(
         "Historische gebeurtenissen 1970–2026",
         NEWS_KIND,
         NEWS_DATA_PATH,
+        FAMILY_NEWS,
         "Source-linked historical events from a Dutch perspective, with international coverage.",
         item_noun="events",
         category_fields=("category", "region"),
         display_fields=("region", "category"),
+        year_bases=("event",),
     ),
     DEATH_METAL_DECK_ID: Deck(
         "Death Metal Top 100",
         MUSIC_KIND,
         DEATH_METAL_DATA_PATH,
+        FAMILY_POPULAR,
         "100 death metal tracks from the True Metal Playlists collection, anchored to first release.",
         item_noun="tracks",
         category_fields=("period", "genre"),
         display_fields=("composer", "period", "genre"),
+        year_bases=("release",),
     ),
 }
 
@@ -90,7 +127,15 @@ def _load_music_deck(deck: Deck) -> pl.DataFrame:
             & (pl.col("spotify_track_id") != "")
         ).alias("playable"),
     )
-    return works.filter(pl.col("year_status") == "verified")
+    works = works.filter(pl.col("year_status") == "verified")
+    unexpected = works.filter(~pl.col("year_basis").fill_null("").is_in(deck.year_bases))
+    if unexpected.height:
+        offending = ", ".join(str(item) for item in unexpected.get_column("id").head(5).to_list())
+        raise ValueError(
+            f"Deck '{deck.label}' expects year bases {', '.join(deck.year_bases)}; "
+            f"unexpected rows: {offending}"
+        )
+    return works
 
 
 def _load_news_deck(deck: Deck) -> pl.DataFrame:
@@ -100,6 +145,7 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
         {
             **record,
             "kind": NEWS_KIND,
+            "year_basis": "event",
             "playable": True,
             "decade": decade_label(record["year"]),
         }
@@ -108,10 +154,18 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
     schema = {column: pl.String for column in NEWS_COLUMNS} | {
         "year": pl.Int64,
         "kind": pl.String,
+        "year_basis": pl.String,
         "playable": pl.Boolean,
         "decade": pl.String,
     }
-    return pl.DataFrame(rows, schema=schema)
+    frame = pl.DataFrame(rows, schema=schema)
+    unexpected = frame.filter(~pl.col("year_basis").is_in(deck.year_bases))
+    if unexpected.height:
+        raise ValueError(
+            f"Deck '{deck.label}' expects year bases {', '.join(deck.year_bases)}; "
+            "its records carry an unexpected basis"
+        )
+    return frame
 
 
 def filter_catalog(

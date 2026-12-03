@@ -63,19 +63,71 @@ def test_music_deck_loader_uses_the_selected_deck(monkeypatch, tmp_path):
             "title": ["Verified work", "Pending work"],
             "year": [1700, 1800],
             "year_status": ["verified", "pending"],
+            "year_basis": ["release", "release"],
             "spotify_track_id": ["track-one", "track-two"],
         }
     ).write_csv(alternate_path)
     monkeypatch.setitem(
         catalog.DECKS,
         "alternate",
-        catalog.Deck("Alternate", catalog.MUSIC_KIND, alternate_path),
+        catalog.Deck(
+            "Alternate",
+            catalog.MUSIC_KIND,
+            alternate_path,
+            catalog.FAMILY_POPULAR,
+            year_bases=("release",),
+        ),
     )
 
     works = catalog.load_deck("alternate")
 
     assert works.get_column("title").to_list() == ["Verified work"]
     assert works.get_column("playable").to_list() == [True]
+
+
+def test_deck_family_declares_kind_and_year_bases():
+    for deck_id, deck in catalog.DECKS.items():
+        assert deck.family in catalog.FAMILY_KINDS, deck_id
+        assert catalog.FAMILY_KINDS[deck.family] == deck.kind, deck_id
+        assert deck.year_bases, deck_id
+        assert set(deck.year_bases) <= set(catalog.FAMILY_YEAR_BASES[deck.family]), deck_id
+
+        cards = catalog.load_deck(deck_id)
+        assert cards.get_column("year_basis").is_in(deck.year_bases).all(), deck_id
+
+
+def test_deck_rejects_a_family_that_does_not_match_the_kind(tmp_path):
+    with pytest.raises(ValueError, match="requires kind"):
+        catalog.Deck("Broken", catalog.NEWS_KIND, tmp_path, catalog.FAMILY_POPULAR)
+
+
+def test_classical_deck_rejects_cards_with_a_release_year(monkeypatch, tmp_path):
+    data_path = tmp_path / "classical.csv"
+    pl.DataFrame(
+        {
+            "id": ["001"],
+            "title": ["A work"],
+            "composer": ["A composer"],
+            "year": [2000],
+            "year_status": ["verified"],
+            "year_basis": ["release"],
+            "spotify_track_id": ["track-one"],
+        }
+    ).write_csv(data_path)
+    monkeypatch.setitem(
+        catalog.DECKS,
+        "classical-alternate",
+        catalog.Deck(
+            "Classical alternate",
+            catalog.MUSIC_KIND,
+            data_path,
+            catalog.FAMILY_CLASSICAL,
+            year_bases=("composition", "premiere"),
+        ),
+    )
+
+    with pytest.raises(ValueError, match="expects year bases composition, premiere"):
+        catalog.load_deck("classical-alternate")
 
 
 def test_every_deck_declares_usable_result_categories():
