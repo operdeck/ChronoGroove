@@ -204,10 +204,35 @@ def _period_label(period: str) -> str:
     return f"{period}-era"
 
 
-def practice_suggestion(missed_cards: list[dict]) -> str:
-    """Suggest practice from missed-card metadata, with a playful fallback."""
+def _practice_line(field: str, value: str, item_noun: str) -> str:
+    """Turn a deck's category value into one practice sentence."""
+    if field == "period":
+        return f"Practice placing {_period_label(value)} {item_noun}."
+    if field == "category":
+        return f"Practice placing {value.lower()} {item_noun}."
+    return f"Practice placing {value} {item_noun}."
+
+
+def _deck_category(missed_cards: list[dict], deck) -> tuple[str, str] | None:
+    """Pick the first declared category field that has a most-common value."""
+    for field in deck.category_fields:
+        value = _top_category(card.get(field) for card in missed_cards)
+        if value:
+            return field, value
+    return None
+
+
+def practice_suggestion(missed_cards: list[dict], deck_id: str | None = None) -> str:
+    """Suggest practice from the deck's own categories, with a playful fallback."""
     if not missed_cards:
         return "No missed cards—keep the groove going!"
+
+    deck = DECKS.get(deck_id) if deck_id else None
+    if deck is not None:
+        match = _deck_category(missed_cards, deck)
+        if match is not None:
+            return _practice_line(*match, deck.item_noun)
+
     period = _top_category(card.get("period") for card in missed_cards)
     if period:
         return f"Practice placing {_period_label(period)} tracks."
@@ -220,19 +245,19 @@ def practice_suggestion(missed_cards: list[dict]) -> str:
     return "Keep the beat: practice a few more timeline placements."
 
 
-def _missed_cards_markup(cards: list[dict]) -> str:
+def _missed_cards_markup(cards: list[dict], deck_id: str | None = None) -> str:
+    deck = DECKS.get(deck_id) if deck_id else None
+    fields = deck.display_fields if deck is not None and deck.display_fields else (
+        "composer",
+        "period",
+        "genre",
+        "region",
+        "category",
+    )
     rows = []
     for card in cards:
         meta = " · ".join(
-            value
-            for value in (
-                card.get("composer", ""),
-                card.get("period", ""),
-                card.get("genre", ""),
-                card.get("region", ""),
-                card.get("category", ""),
-            )
-            if value
+            str(card.get(field) or "").strip() for field in fields if str(card.get(field) or "").strip()
         )
         rows.append(
             f'<div class="result-missed-card"><div class="result-missed-year">{escape(str(card["year"]))}</div>'
@@ -253,7 +278,7 @@ def _render_results(game: GameState) -> None:
         st.caption(f"{len(seat.cards)} correct {card_label} · {len(missed)} {miss_label}")
         st.markdown(
             f'<div class="practice-tip"><span class="practice-note" aria-hidden="true">♪</span> '
-            f"{escape(practice_suggestion(missed))}</div>",
+            f"{escape(practice_suggestion(missed, game.deck_id))}</div>",
             unsafe_allow_html=True,
         )
         st.markdown('<div class="result-section-label">Correct cards</div>', unsafe_allow_html=True)
@@ -267,7 +292,7 @@ def _render_results(game: GameState) -> None:
             st.caption("No correct cards.")
         st.markdown('<div class="result-section-label">Missed cards</div>', unsafe_allow_html=True)
         if missed:
-            st.markdown(_missed_cards_markup(missed), unsafe_allow_html=True)
+            st.markdown(_missed_cards_markup(missed, game.deck_id), unsafe_allow_html=True)
         else:
             st.caption("No missed cards.")
 

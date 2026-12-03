@@ -78,6 +78,22 @@ def test_music_deck_loader_uses_the_selected_deck(monkeypatch, tmp_path):
     assert works.get_column("playable").to_list() == [True]
 
 
+def test_every_deck_declares_usable_result_categories():
+    for deck_id, deck in catalog.DECKS.items():
+        assert deck.item_noun, deck_id
+        assert deck.category_fields, deck_id
+        assert deck.display_fields, deck_id
+
+        cards = load_deck(deck_id)
+        primary = deck.category_fields[0]
+
+        assert cards.height > 0, deck_id
+        assert primary in cards.columns, deck_id
+        values = [str(row[primary]).strip() for row in cards.iter_rows(named=True)]
+        assert all(values), deck_id
+        assert len(set(values)) >= 2, deck_id
+
+
 def test_deck_loader_rejects_unknown_decks():
     with pytest.raises(ValueError, match="Unsupported deck"):
         catalog.load_deck("missing")
