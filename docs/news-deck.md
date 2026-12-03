@@ -15,6 +15,8 @@ The news deck is one selectable source alongside the Spotify playlists. Its card
 - No card carries Spotify fields, audio, or a pre-reveal QR. Revealed cards flip to a QR code for their primary source.
 - Only `verified` records become playable cards. `candidate`, `needs_review`, and `hold` records never reach a game.
 
+The deck declares `item_noun="events"`, `category_fields=("category", "region")`, and `display_fields=("region", "category")`. The results page shows region and category for each missed event, and practice advice uses the most common missed category, falling back to region.
+
 ## Record schema
 
 Defined once in `chrono_groove/news.py` (`NEWS_COLUMNS`):

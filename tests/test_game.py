@@ -3,6 +3,7 @@ from random import Random
 import pytest
 
 from chrono_groove.cards import qr_data_url, qr_image_bytes
+from chrono_groove.catalog import DEATH_METAL_DECK_ID, DEFAULT_DECK_ID, NEWS_DECK_ID
 from chrono_groove.game import (
     GameAttempt,
     GameSeat,
@@ -17,6 +18,7 @@ from chrono_groove.game import (
     set_insertion_index,
 )
 from chrono_groove.game_ui import (
+    _missed_cards_markup,
     _score_card_lists,
     _score_staff_svg,
     correct_reveal_highlight_id,
@@ -296,6 +298,38 @@ def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
     assert practice_suggestion(
         [{"category": "Ramp en ongeval"}, {"category": "Ramp en ongeval", "region": "Nederland"}]
     ) == "Practice placing ramp en ongeval events."
+
+
+def test_practice_suggestions_use_the_deck_categories_and_noun():
+    classical = [{"period": "Baroque", "genre": "Orchestral"}]
+    metal = [{"period": "1990s", "genre": "Death metal"}]
+    news = [{"category": "Politiek en bestuur", "region": "Nederland"}]
+
+    assert practice_suggestion(classical, deck_id=DEFAULT_DECK_ID) == (
+        "Practice placing Baroque-era tracks."
+    )
+    assert practice_suggestion(metal, deck_id=DEATH_METAL_DECK_ID) == (
+        "Practice placing 1990s-era tracks."
+    )
+    assert practice_suggestion(news, deck_id=NEWS_DECK_ID) == (
+        "Practice placing politiek en bestuur events."
+    )
+    assert practice_suggestion([], deck_id=NEWS_DECK_ID) == "No missed cards—keep the groove going!"
+
+
+def test_missed_card_markup_uses_the_deck_display_fields():
+    news_markup = _missed_cards_markup([news_card("event", 1980)], NEWS_DECK_ID)
+    assert "Nederland · Politiek en bestuur" in news_markup
+
+    music = {
+        **card("work", 1700),
+        "title": "A work",
+        "composer": "A composer",
+        "period": "Baroque",
+        "genre": "Orchestral",
+    }
+    music_markup = _missed_cards_markup([music], DEFAULT_DECK_ID)
+    assert "A composer · Baroque · Orchestral" in music_markup
 
 
 def test_score_card_lists_show_won_and_lost_cards_without_repeating_counts():

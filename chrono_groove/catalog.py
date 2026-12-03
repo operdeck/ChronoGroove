@@ -30,6 +30,9 @@ class Deck:
     kind: str
     path: Path
     description: str = ""
+    item_noun: str = "cards"
+    category_fields: tuple[str, ...] = ()
+    display_fields: tuple[str, ...] = ()
 
     @property
     def is_music(self) -> bool:
@@ -42,18 +45,27 @@ DECKS = {
         MUSIC_KIND,
         DATA_PATH,
         "400 classical works from the NPO Klassiek Top 400, each with a direct Spotify track.",
+        item_noun="tracks",
+        category_fields=("period", "genre"),
+        display_fields=("composer", "period", "genre"),
     ),
     NEWS_DECK_ID: Deck(
         "Historische gebeurtenissen 1970–2026",
         NEWS_KIND,
         NEWS_DATA_PATH,
         "Source-linked historical events from a Dutch perspective, with international coverage.",
+        item_noun="events",
+        category_fields=("category", "region"),
+        display_fields=("region", "category"),
     ),
     DEATH_METAL_DECK_ID: Deck(
         "Death Metal Top 100",
         MUSIC_KIND,
         DEATH_METAL_DATA_PATH,
         "100 death metal tracks from the True Metal Playlists collection, anchored to first release.",
+        item_noun="tracks",
+        category_fields=("period", "genre"),
+        display_fields=("composer", "period", "genre"),
     ),
 }
 

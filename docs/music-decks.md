@@ -55,6 +55,8 @@ DEATH_METAL_DECK_ID: Deck(
 
 The Catalog picker, game deck binding, QRSong handoff download, card faces, scoring, and results pick it up without further changes.
 
+Results and practice advice also come from the deck declaration: `item_noun="tracks"`, `category_fields=("period", "genre")`, and `display_fields=("composer", "period", "genre")`. For playlist decks the release decade is therefore the practice category. If a deck's period is constant, reorder `category_fields` so the advice field actually distinguishes its cards.
+
 ## Schema notes
 
 `works.csv` uses the shared music schema. For non-classical decks:
