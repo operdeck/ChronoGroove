@@ -5,7 +5,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .news import NEWS_COLUMNS, decade_label, playable_news_records, read_news_records
+from .news import NEWS_COLUMNS, playable_news_records, read_news_records
 
 
 MUSIC_KIND = "music"
@@ -33,7 +33,6 @@ DATA_ROOT = Path(__file__).parents[1] / "data"
 DATA_PATH = DATA_ROOT / DEFAULT_DECK_ID / "works.csv"
 NEWS_DATA_PATH = DATA_ROOT / NEWS_DECK_ID / "events.csv"
 DEATH_METAL_DATA_PATH = DATA_ROOT / DEATH_METAL_DECK_ID / "works.csv"
-QRSong_COLUMNS = ["rank", "composer", "title", "year", "spotify_url", "spotify_track_id", "recording"]
 
 
 @dataclass(frozen=True)
@@ -147,7 +146,6 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
             "kind": NEWS_KIND,
             "year_basis": "event",
             "playable": True,
-            "decade": decade_label(record["year"]),
         }
         for record in records
     ]
@@ -156,7 +154,6 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
         "kind": pl.String,
         "year_basis": pl.String,
         "playable": pl.Boolean,
-        "decade": pl.String,
     }
     frame = pl.DataFrame(rows, schema=schema)
     unexpected = frame.filter(~pl.col("year_basis").is_in(deck.year_bases))
@@ -166,85 +163,3 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
             "its records carry an unexpected basis"
         )
     return frame
-
-
-def filter_catalog(
-    works: pl.DataFrame,
-    search: str = "",
-    periods: list[str] | None = None,
-    genres: list[str] | None = None,
-    linked_only: bool = False,
-    sort_order: str = "Timeline",
-) -> pl.DataFrame:
-    """Apply the catalog UI filters and ordering without mutating the input."""
-    filtered = works
-    if search:
-        needle = search.lower()
-        filtered = filtered.filter(
-            pl.any_horizontal(
-                pl.col("composer").str.to_lowercase().str.contains(needle),
-                pl.col("title").str.to_lowercase().str.contains(needle),
-                pl.col("year_note").str.to_lowercase().str.contains(needle),
-            )
-        )
-    if periods:
-        filtered = filtered.filter(pl.col("period").is_in(periods))
-    if genres:
-        filtered = filtered.filter(pl.col("genre").is_in(genres))
-    if linked_only:
-        filtered = filtered.filter(pl.col("spotify_track_id").fill_null("") != "")
-    if sort_order == "Composer":
-        return filtered.sort(["composer", "year", "title"])
-    if sort_order == "Title":
-        return filtered.sort("title")
-    return filtered.sort(["year", "composer", "title"])
-
-
-def filter_news_catalog(
-    events: pl.DataFrame,
-    search: str = "",
-    decades: list[str] | None = None,
-    regions: list[str] | None = None,
-    categories: list[str] | None = None,
-    sort_order: str = "Timeline",
-) -> pl.DataFrame:
-    """Apply the news catalog UI filters and ordering without mutating the input."""
-    filtered = events
-    if search:
-        needle = search.lower()
-        filtered = filtered.filter(
-            pl.any_horizontal(
-                pl.col("event_title").str.to_lowercase().str.contains(needle),
-                pl.col("question").str.to_lowercase().str.contains(needle),
-                pl.col("background").str.to_lowercase().str.contains(needle),
-            )
-        )
-    if decades:
-        filtered = filtered.filter(pl.col("decade").is_in(decades))
-    if regions:
-        filtered = filtered.filter(pl.col("region").is_in(regions))
-    if categories:
-        filtered = filtered.filter(pl.col("category").is_in(categories))
-    if sort_order == "Title":
-        return filtered.sort("event_title")
-    if sort_order == "Region":
-        return filtered.sort(["region", "year", "event_title"])
-    return filtered.sort(["year", "event_title"])
-
-
-def qrsong_handoff_csv(works: pl.DataFrame) -> bytes:
-    """Serialize verified direct Spotify tracks for QRSong playlist creation."""
-    rows = [
-        {
-            "rank": row["source_rank"],
-            "composer": row["composer"],
-            "title": row["title"],
-            "year": row["year"] if row.get("year_status") in ("verified", "exact") else "",
-            "spotify_url": f"https://open.spotify.com/track/{row['spotify_track_id']}",
-            "spotify_track_id": row["spotify_track_id"],
-            "recording": row.get("spotify_recording", ""),
-        }
-        for row in works.iter_rows(named=True)
-        if row.get("spotify_track_id") and row.get("year_status") == "verified"
-    ]
-    return pl.DataFrame(rows, schema={column: pl.String for column in QRSong_COLUMNS}).write_csv().encode("utf-8")
