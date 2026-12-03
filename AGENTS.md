@@ -29,10 +29,11 @@
 - The default branch is `main`. Use feature branches and open a pull request against `main`; do not commit directly to `main`. The configured GitHub remote is `origin` (`https://github.com/operdeck/ChronoGroove.git`).
 - Commit each completed coherent change after its focused validation passes; do not defer finished work. Keep commits small and focused, group only related code, tests, documentation, and generated artifacts, and keep unrelated or pre-existing work out of the commit.
 - Never commit `.spotify_credentials.json`, API keys, tokens, or other credentials. Keep credentials in ignored local configuration or environment variables.
-
 - Resolve unclear gameplay behavior in `GAME_RULES.md` before encoding assumptions in code.
 - Register a new card source as a `Deck` in `chrono_groove/catalog.py` and keep shared game code deck-agnostic: game rows expose `id`, `year`, `kind`, `playable`, and a display title. Never gate the shared game flow on Spotify fields; only rows a deck marks playable may enter a game.
 - Edit news cards in `data/historie_1970_2026/candidates.csv` and republish with `scripts/publish_news_deck.py`; do not hand-edit the generated `events.csv`. Keep `review_status` honest, and use `--accept-unreviewed` only while the review gate documented in `docs/news-deck.md` is still open.
+- Keep news card content Dutch: questions, event titles, backgrounds, and source titles stay in Dutch even though the Streamlit interface and code identifiers are English. Do not translate card data to match the UI.
+- Automation may import candidates and propose metadata, but only human editorial review plus the independent model review may set a news card's `review_status` to `verified`. Never let a script or model claim that review happened.
 - ALWAYS keep agent guidance and project documentation in sync with the code. When behavior, ownership, or workflows change, update the relevant `AGENTS.md`, `ARCHITECTURE.md`, `GAME_RULES.md`, `README.md`, `docs/`, and applicable `.github/instructions/` files in the same change. Remove stale planned or draft wording when behavior is implemented.
 - Add focused tests for game rules and state transitions; keep browser-specific drag behavior in the component.
 - Update `ARCHITECTURE.md` when ownership or module boundaries change.
