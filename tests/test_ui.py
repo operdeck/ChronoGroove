@@ -39,6 +39,7 @@ def test_deck_picker_offers_the_playlist_and_the_news_collection():
     assert list(picker.options) == [
         "NPO Klassiek Top 400 (2025)",
         "Historische gebeurtenissen 1970–2026",
+        "Death Metal Top 100",
     ]
     assert app.session_state["selected_deck_id"] == "npo_klassiek_top_400_2025"
     assert "QRSong handoff" in [subheader.value for subheader in app.subheader]
@@ -68,6 +69,25 @@ def test_a_news_game_starts_reveals_and_restarts_on_the_news_deck():
     restarted = app.session_state["game_state"]
     assert restarted.deck_id == "historie_1970_2026"
     assert restarted.attempts == []
+
+
+def test_a_death_metal_game_starts_with_track_qr_cards():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.sidebar.button[0].click().run()
+    app.sidebar.selectbox[0].set_value("death_metal_top_100").run()
+
+    assert app.session_state["selected_deck_id"] == "death_metal_top_100"
+    assert any("Showing 100 of 100 works" in caption.value for caption in app.caption)
+    assert "QRSong handoff" in [subheader.value for subheader in app.subheader]
+
+    app.sidebar.button[0].click().run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    game = app.session_state["game_state"]
+    assert game.deck_id == "death_metal_top_100"
+    assert game.active_card["kind"] == "music"
+    assert game.active_card["spotify_track_id"]
+    assert any("Scan the track" in markdown.value for markdown in app.markdown)
 
 
 def test_selecting_the_news_deck_renders_events_without_the_qrsong_export():

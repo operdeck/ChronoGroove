@@ -13,10 +13,12 @@ NEWS_KIND = "news"
 
 DEFAULT_DECK_ID = "npo_klassiek_top_400_2025"
 NEWS_DECK_ID = "historie_1970_2026"
+DEATH_METAL_DECK_ID = "death_metal_top_100"
 
 DATA_ROOT = Path(__file__).parents[1] / "data"
 DATA_PATH = DATA_ROOT / DEFAULT_DECK_ID / "works.csv"
 NEWS_DATA_PATH = DATA_ROOT / NEWS_DECK_ID / "events.csv"
+DEATH_METAL_DATA_PATH = DATA_ROOT / DEATH_METAL_DECK_ID / "works.csv"
 QRSong_COLUMNS = ["rank", "composer", "title", "year", "spotify_url", "spotify_track_id", "recording"]
 
 
@@ -46,6 +48,12 @@ DECKS = {
         NEWS_KIND,
         NEWS_DATA_PATH,
         "Source-linked historical events from a Dutch perspective, with international coverage.",
+    ),
+    DEATH_METAL_DECK_ID: Deck(
+        "Death Metal Top 100",
+        MUSIC_KIND,
+        DEATH_METAL_DATA_PATH,
+        "100 death metal tracks from the True Metal Playlists collection, anchored to first release.",
     ),
 }
 
