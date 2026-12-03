@@ -4,9 +4,14 @@ import polars as pl
 import pytest
 
 from chrono_groove import catalog
-from scripts import import_npo_top400 as npo
 from scripts import import_spotify_playlist as importer
 from scripts.export_qrsong import verified_tracks
+from scripts.import_works_manifest import (
+    DEFAULT_DATA_PATH as CLASSICAL_DATA_PATH,
+    DEFAULT_MANIFEST as CLASSICAL_MANIFEST,
+    build_rows as build_manifest_rows,
+    read_manifest,
+)
 from scripts.works_manifest import WORKS_COLUMNS, read_works_csv, write_works_csv
 
 
@@ -218,81 +223,68 @@ def test_works_rows_map_release_metadata_to_the_catalog_schema():
     ]
 
 
-def test_ranked_source_adapter_parses_and_cleans_ranked_rows():
-    page = (
-        '<div><span class="position rounded"> 2 </span>'
-        '<span class="artiest ">B &amp; C</span>'
-        '<span class="titel">Tweede &amp; werk</span></div>'
-        '<div><span class="position rounded"> 1 </span>'
-        '<span class="artiest">A</span>'
-        '<span class="titel">Eerste</span></div>'
-    )
+def test_classical_manifest_round_trips_the_curated_catalog():
+    manifest = read_manifest(CLASSICAL_MANIFEST)
+    previous = read_works_csv(CLASSICAL_DATA_PATH)
 
-    assert npo.parse_ranked_works(page, expected_ranks=2) == [
-        (1, "A", "Eerste"),
-        (2, "B & C", "Tweede & werk"),
-    ]
-    with pytest.raises(RuntimeError, match="Expected 400 unique ranks"):
-        npo.parse_ranked_works(page)
+    rebuilt = build_manifest_rows(manifest, previous)
 
-
-def test_ranked_source_rows_keep_curated_metadata_and_flag_estimates():
-    previous = {
-        ("Johann Sebastian Bach", "Toccata"): {
-            "composer": "Johann Sebastian Bach",
-            "title": "Toccata",
-            "year": "1720",
-            "year_status": "verified",
-            "period": "Baroque",
-            "genre": "Keyboard",
-            "fact": "Curated fact",
-        }
-    }
-
-    rows = npo.build_rows(
-        [(1, "Johann Sebastian Bach", "Toccata"), (2, "Unknown", "Mystery")],
-        previous,
-    )
-
-    curated, new_work = rows
-    assert curated["year"] == 1720
-    assert curated["year_status"] == "exact"
-    assert curated["period"] == "Baroque"
-    assert curated["genre"] == "Keyboard"
-    assert curated["fact"] == "Curated fact"
-
-    assert new_work["year_status"] == "estimated"
-    assert new_work["year"] == 1900
-    assert new_work["genre"] == "Vocal/Orchestral"
+    assert len(manifest) == len(previous) == len(rebuilt) == 400
+    by_id = {row["id"]: row for row in rebuilt}
+    for old in previous:
+        new = by_id[old["id"]]
+        for field in (
+            "composer",
+            "title",
+            "year",
+            "year_status",
+            "year_basis",
+            "year_source",
+            "spotify_track_id",
+            "period",
+            "genre",
+            "fact",
+        ):
+            assert new[field] == old[field], (old["id"], field)
 
 
-def test_ranked_source_cli_writes_the_shared_manifest(tmp_path):
-    page = tmp_path / "source.html"
-    page.write_text(
-        '<span class="position rounded">1</span>'
-        '<span class="artiest">A</span><span class="titel">Eerste</span>'
-        '<span class="position rounded">2</span>'
-        '<span class="artiest">B</span><span class="titel">Tweede</span>',
+def test_works_manifest_import_preserves_known_works_and_flags_new_ones(tmp_path):
+    manifest = tmp_path / "source_works.csv"
+    manifest.write_text(
+        "source_rank,composer,title,period,genre,fact\n"
+        '84,Johann Sebastian Bach,"Toccata en Fuga in d, BWV 565",Baroque,Keyboard,\n'
+        "401,New Composer,New Work,Modern,Chamber,A new work.\n",
         encoding="utf-8",
     )
-    output = tmp_path / "works.csv"
 
-    exit_code = npo.main(
-        [
-            "--source-url",
-            page.as_uri(),
-            "--data-path",
-            str(output),
-            "--expected-ranks",
-            "2",
-        ]
+    rows = build_manifest_rows(read_manifest(manifest), read_works_csv(CLASSICAL_DATA_PATH))
+
+    assert [row["id"] for row in rows] == ["084", "401"]
+    assert rows[0]["year_status"] == "verified"
+    assert rows[0]["year"]
+    assert rows[1]["year_status"] == "pending"
+    assert rows[1]["year"] == ""
+    assert rows[1]["genre"] == "Chamber"
+
+
+def test_works_manifest_validation_rejects_bad_rows(tmp_path):
+    missing_columns = tmp_path / "missing.csv"
+    missing_columns.write_text("source_rank,composer\n1,A\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing columns"):
+        read_manifest(missing_columns)
+
+    duplicate_rank = tmp_path / "duplicate.csv"
+    duplicate_rank.write_text(
+        "source_rank,composer,title\n1,A,One\n1,B,Two\n",
+        encoding="utf-8",
     )
+    with pytest.raises(ValueError, match="Duplicate source_rank"):
+        read_manifest(duplicate_rank)
 
-    assert exit_code == 0
-    rows = read_works_csv(output)
-    assert [row["title"] for row in rows] == ["Eerste", "Tweede"]
-    assert all(row["year_status"] == "estimated" for row in rows)
-    assert output.read_text(encoding="utf-8").splitlines()[0] == ",".join(WORKS_COLUMNS)
+    empty_composer = tmp_path / "empty.csv"
+    empty_composer.write_text("source_rank,composer,title\n1,,One\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="needs a composer and a title"):
+        read_manifest(empty_composer)
 
 
 def test_bundled_music_manifests_use_the_shared_columns():

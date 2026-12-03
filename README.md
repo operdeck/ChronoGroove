@@ -39,8 +39,10 @@ The game is separate from its data. Both bundled decks live under `data/` and ar
 
 The current music release bundles two tracklists:
 
-- the 2025 [NPO Klassiek Top 400](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst), with 400 classical works, ranked and curated by composition or premiere year;
+- the 2025 [NPO Klassiek Top 400](https://www.npoklassiek.nl/thema/klassieke-top-400-lijst), with 400 classical works, curated by composition or premiere year;
 - **Death Metal Top 100**, 100 tracks from the [True Metal Playlists](https://open.spotify.com/playlist/3Wu5a8j0WzMtxHGsa8vOKa) collection, anchored to each track's first release.
+
+Each deck declares a family that fixes what its year means: `news` (event year), `classical` (composition/premiere) or `popular` (first release). The loader rejects a playable card whose year basis does not match, so the anchors cannot silently mix.
 
 The source ranking and per-track provenance are retained in the catalog data.
 

@@ -94,7 +94,7 @@ def test_news_deck_loader_keeps_only_verified_playable_cards(monkeypatch, tmp_pa
     monkeypatch.setitem(
         catalog.DECKS,
         "news-alternate",
-        catalog.Deck("Alternate news", catalog.NEWS_KIND, data_path),
+        catalog.Deck("Alternate news", catalog.NEWS_KIND, data_path, catalog.FAMILY_NEWS),
     )
 
     events = catalog.load_deck("news-alternate")

@@ -6,12 +6,14 @@ Unverified works stay `pending` and are excluded from the app, games, and QRSong
 
 ## Files
 
+- `data/npo_klassiek_top_400_2025/source_works.csv` — the committed classical source list (composer, title, period, genre, fact).
 - `data/npo_klassiek_top_400_2025/year_curation.csv` — the reviewed source manifest.
 - `data/npo_klassiek_top_400_2025/works.csv` — the app-facing catalog. Do not hand-edit `year`, `year_status`, `year_basis`, `year_source`, or `year_note` here; apply the manifest instead.
-- `scripts/apply_year_curation.py` — validates the manifest and writes the curated values into `works.csv`.
+- `scripts/import_works_manifest.py` — rebuilds pending rows from the source list while preserving curated years and Spotify links.
+- `scripts/apply_year_curation.py` — validates the curation manifest and writes the curated values into `works.csv`.
 - `tests/test_catalog.py` — verifies that curation entries are source-backed and that the catalog matches the manifest.
 
-The bundled NPO Klassiek Top 400 tracklist currently covers all 400 works in the manifest.
+The bundled NPO Klassiek Top 400 deck is `family=classical`, so every verified card must use `composition` or `premiere`; the loader rejects a release-year row.
 
 ## Manifest format
 
