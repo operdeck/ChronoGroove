@@ -22,6 +22,7 @@
 - Run the app: `uv run streamlit run app.py`
 - Build the drag component: `cd chrono_groove/timeline_component && npm ci && npm run build`
 - Refresh the news deck: `uv run python scripts/import_news_candidates.py && uv run python scripts/publish_news_deck.py --accept-unreviewed` (drop the flag once the review gate closes)
+- Import a public Spotify playlist as a music deck: `uv run python scripts/import_spotify_playlist.py --playlist-url "<url>" --genre "<genre>"`; review the printed pending rows before treating the deck as release-quality. A checked-in `playlist_tracks.json` snapshot keeps reruns offline and reproducible.
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 - CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
 
@@ -31,6 +32,7 @@
 - Never commit `.spotify_credentials.json`, API keys, tokens, or other credentials. Keep credentials in ignored local configuration or environment variables.
 - Resolve unclear gameplay behavior in `GAME_RULES.md` before encoding assumptions in code.
 - Register a new card source as a `Deck` in `chrono_groove/catalog.py` and keep shared game code deck-agnostic: game rows expose `id`, `year`, `kind`, `playable`, and a display title. Never gate the shared game flow on Spotify fields; only rows a deck marks playable may enter a game.
+- For a new music playlist deck, generate `works.csv` with `scripts/import_spotify_playlist.py` instead of hand-writing rows. Keep the shared music schema, set `year_basis=release`, record a source in `year_source`, and leave unmatched reissue years as `pending` rather than guessing; then register the deck and document it. Classical repertoire still uses the `year_curation.csv` workflow.
 - Edit news cards in `data/historie_1970_2026/candidates.csv` and republish with `scripts/publish_news_deck.py`; do not hand-edit the generated `events.csv`. Keep `review_status` honest, and use `--accept-unreviewed` only while the review gate documented in `docs/news-deck.md` is still open.
 - Keep news card content Dutch: questions, event titles, backgrounds, and source titles stay in Dutch even though the Streamlit interface and code identifiers are English. Do not translate card data to match the UI.
 - Automation may import candidates and propose metadata, but only human editorial review plus the independent model review may set a news card's `review_status` to `verified`. Never let a script or model claim that review happened.

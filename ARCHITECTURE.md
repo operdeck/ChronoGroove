@@ -4,7 +4,7 @@
 
 The product remains one Streamlit application launched by `app.py`. It opens in Game mode; setup puts seat count and target in the sidebar and team names on the setup page. Sidebar links switch between game and catalog views, and Streamlit owns the shared-screen session state.
 
-- `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, exporting QRSong handoffs, and staging and publishing the news deck.
+- `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, bootstrapping playlist decks, exporting QRSong handoffs, and staging and publishing the news deck.
 - `chrono_groove/catalog.py` registers the supported decks, loads the selected deck's playable cards, and filters each deck for browsing.
 - `chrono_groove/news.py` owns the typed news-card schema, review-status validation, and coverage summaries.
 - `chrono_groove/cards.py` renders reusable card faces and QR helpers independently of page layout.
@@ -18,6 +18,8 @@ The product remains one Streamlit application launched by `app.py`. It opens in 
 Decks registered in `catalog.py` describe a selectable source: a label, a kind (`music` or `news`), a data path, and a description. Each deck loads its own documented row schema, but every card exposes `id`, `year`, `kind`, `playable`, and a display title so shared game code stays deck-agnostic. Only rows a deck marks `playable` may enter a game: a music deck derives that from a verified year plus a direct Spotify track, and the news deck derives it from a verified review status plus a valid year. Music cards additionally provide composer, period, genre, note, recording, and Spotify track fields; news cards provide question, event title, background, region, category, date basis, and source references.
 
 The Catalog sidebar selects a deck. A game captures that selection in `GameState.deck_id` when it starts and reloads the same deck on restart, independent of later browsing. Adding another source means registering another `Deck` and teaching `cards.py` and `game_ui.py` how to present its faces; game rules, placement validation, scoring, and wins stay unchanged.
+
+Each music deck declares its own year anchor. The classical catalog uses composition or premiere years from `year_curation.csv`; playlist decks use first release. `scripts/import_spotify_playlist.py` bootstraps a playlist deck from a public Spotify playlist, reads track metadata from public track pages, and takes first-release dates from MusicBrainz release groups, falling back to Spotify's album year only when the album is not a reissue. Unmatched reissue rows stay `pending` and are not playable.
 
 The timeline is an isolated Streamlit custom component implemented in React:
 
