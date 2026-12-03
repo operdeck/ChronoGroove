@@ -27,9 +27,9 @@ QUESTION_TEXT = re.compile(r"^\s*(?P<number>\d+)\.\s+\*\*Vraagzijde:\*\*\s+(?P<q
 NUMBERED_REVEAL = re.compile(
     r"^\s*\*\*Bij omdraaien:\*\*\s+\*\*(?P<year>\d{4})\s+—\s+(?P<title>.*?)\*\*\s*(?P<background>.*?)\s*$"
 )
-NUMBERED_SOURCE = re.compile(r"^\s*\*\*Bron:\*\*\s+\[(?P<title>.+?)\]\((?P<url>.+?)\)\s*$")
+NUMBERED_SOURCE = re.compile(r"^\s*\*\*Bron:\*\*\s+\[(?P<title>.+?)\]\((?P<url>https?://.+)\)\s*$")
 REVEAL_TEXT = re.compile(r"^\*\*(?P<year>\d{4})\s+—\s+(?P<title>.*?)\*\*\s*(?P<background>.*)$")
-SOURCE_LINK = re.compile(r"\[(?P<title>.+?)\]\((?P<url>.+?)\)")
+SOURCE_LINK = re.compile(r"\[(?P<title>.+?)\]\((?P<url>https?://.+)\)")
 DUTCH_DATE = re.compile(
     r"\b(?P<day>\d{1,2})\s+(?P<month>januari|februari|maart|april|mei|juni|juli|augustus|"
     r"september|oktober|november|december)(?:\s+(?P<year>\d{4}))?"

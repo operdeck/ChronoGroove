@@ -1,11 +1,14 @@
 """Focused tests for the news deck schema, import pipeline, and catalog."""
 
 import re
+from urllib.parse import urlparse
 
 import polars as pl
 import pytest
 
 from chrono_groove import catalog
+from chrono_groove.cards import qr_data_url
+from chrono_groove.game_ui import timeline_card_payload
 from chrono_groove.news import (
     NEWS_COLUMNS,
     PLAYABLE_STATUS,
@@ -18,15 +21,22 @@ from chrono_groove.news import (
 )
 from scripts.import_news_candidates import parse_issue_body
 from scripts.news_classification import classify_category, classify_region, source_kind_for
-from scripts.publish_news_deck import publishable_records
+from scripts.publish_news_deck import (
+    apply_overrides,
+    publish,
+    publishable_records,
+    read_overrides,
+)
 
 
 NEWS_DATA_PATH = catalog.NEWS_DATA_PATH
+SOURCE_REPORT_PATH = NEWS_DATA_PATH.parent / "source_check.csv"
 
 
 def news_record(**overrides) -> dict:
     record = {
         "id": "historie-999",
+        "kind": "news",
         "year": 1980,
         "date_basis": "Gebeurtenis op 1 januari 1980",
         "event_title": "Een gebeurtenis",
@@ -109,6 +119,134 @@ def test_news_record_validation_reports_missing_fields_and_bad_values():
     assert "source_url must be an https link" in problems
     assert any("outside 1970-2026" in problem for problem in problems)
     assert "unknown review status 'pending'" in validate_news_record(news_record(review_status="pending"))
+
+
+def test_issue_import_keeps_parentheses_in_source_urls():
+    table = (
+        "| # | Vraagzijde | Bij omdraaien: jaar, titel en achtergrond | Bron-startpunt |\n"
+        "|---:|---|---|---|\n"
+        "| 72 | Wanneer ging de eerste Star Wars-film in première? | **1977 — Star Wars in première.** "
+        "De film werd een wereldwijd succes. | [Wikipedia](https://en.wikipedia.org/wiki/Star_Wars_(film)) |\n"
+    )
+
+    records = parse_issue_body(table, 14)
+
+    assert records[0]["source_url"] == "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+
+
+def test_review_overrides_apply_only_non_empty_fields(tmp_path):
+    path = tmp_path / "overrides.csv"
+    path.write_text(
+        "id,year,source_url,review_notes\n"
+        "historie-001,1971,https://example.org/new,\n",
+        encoding="utf-8",
+    )
+
+    overrides = read_overrides(path)
+    merged = apply_overrides(
+        [
+            news_record(
+                id="historie-001",
+                year=1980,
+                source_url="https://example.org/old",
+                review_notes="keep this note",
+            )
+        ],
+        overrides,
+    )
+
+    assert merged[0]["year"] == "1971"
+    assert merged[0]["source_url"] == "https://example.org/new"
+    assert merged[0]["review_notes"] == "keep this note"
+
+
+def test_review_overrides_reject_unknown_cards(tmp_path):
+    with pytest.raises(ValueError, match="unknown cards"):
+        apply_overrides([news_record()], {"historie-404": {"year": "1970"}})
+
+
+def test_publish_applies_review_overrides(tmp_path):
+    candidates = tmp_path / "candidates.csv"
+    write_news_records([news_record(id="historie-001", source_url="https://example.org/old")], candidates)
+    overrides = tmp_path / "overrides.csv"
+    overrides.write_text(
+        "id,source_url\nhistorie-001,https://example.org/new\n",
+        encoding="utf-8",
+    )
+    output = tmp_path / "events.csv"
+
+    publish(candidates, output, overrides_path=overrides)
+
+    assert read_news_records(output)[0]["source_url"] == "https://example.org/new"
+
+
+def test_published_news_source_links_are_canonical():
+    for record in read_news_records(NEWS_DATA_PATH):
+        url = record["source_url"]
+        parsed = urlparse(url)
+
+        assert url.startswith("https://"), record["id"]
+        assert " " not in url, record["id"]
+        assert parsed.netloc, record["id"]
+        assert not parsed.query, record["id"]
+        assert not parsed.fragment, record["id"]
+        assert url.count("(") == url.count(")"), record["id"]
+
+
+def test_news_reveal_qr_encodes_the_primary_source_link():
+    record = news_record()
+
+    payload = timeline_card_payload(record)
+
+    assert payload["qr_face"] == "reveal"
+    assert payload["qr_code"] == qr_data_url(record["source_url"])
+    assert payload["qr_code"].startswith("data:image/png;base64,")
+    assert payload["qr_label"] == record["source_title"]
+    assert payload["question"] == record["question"]
+
+
+def test_source_report_covers_every_card_without_broken_links():
+    report = {row["id"]: row for row in read_news_records(SOURCE_REPORT_PATH)}
+
+    assert set(report) == {record["id"] for record in read_news_records(NEWS_DATA_PATH)}
+    for record_id, row in report.items():
+        assert row["link_status"] != "broken", record_id
+        assert row["verdict"] in {"ok", "cross_checked"}, record_id
+
+
+def test_source_check_helpers_and_blocked_upgrade(monkeypatch):
+    from scripts import verify_news_deck as verifier
+
+    assert verifier.search_phrase(
+        {"source_title": "Encyclopaedia Britannica — Munich Massacre", "source_url": "https://x"}
+    ) == "Munich Massacre"
+    assert verifier.search_phrase(
+        {"source_title": "Wikipedia", "source_url": "https://en.wikipedia.org/wiki/Star_Wars_(film)"}
+    ) == "Star Wars (film)"
+    assert "het" not in verifier.event_terms("Het eerste Earth Day")
+
+    monkeypatch.setattr(
+        verifier,
+        "_direct_check",
+        lambda record, timeout: {
+            "id": record["id"],
+            "verdict": "blocked",
+            "link_status": "blocked",
+            "cross_check_url": "",
+            "cross_check_year": "",
+        },
+    )
+    monkeypatch.setattr(
+        verifier,
+        "cross_check_year",
+        lambda record, timeout: ("https://en.wikipedia.org/wiki/Munich_massacre", True),
+    )
+
+    checked = verifier.check_record(news_record())
+
+    assert checked["verdict"] == "cross_checked"
+    assert checked["link_status"] == "blocked"
+    assert checked["cross_check_url"].endswith("Munich_massacre")
 
 
 def test_news_record_validation_reports_duplicate_and_missing_ids():

@@ -54,6 +54,8 @@ For a new public playlist, `scripts/import_spotify_playlist.py` builds the deck 
 
 The candidate issues are the source of the staging dataset. `scripts/import_news_candidates.py` harvests them into `data/historie_1970_2026/candidates.csv`, and `scripts/publish_news_deck.py` validates and publishes `data/historie_1970_2026/events.csv`, which the app loads. Only `verified` records become playable cards; a `candidate`, `hold`, or `needs_review` record cannot enter a game, and invalid years, missing date bases, questions, backgrounds, or sources fail the publish check.
 
+Source links and the QR codes shown on reveal are audited with `scripts/verify_news_deck.py`: the checked-in `source_check.csv` records link health and the evidence for each year, while editorial corrections live in `review_overrides.csv` and are applied at publish time.
+
 The published cards are imported from the review issues without editorial source-by-source verification yet. Every row records its issue provenance and a review note that names the deferred review gate, so later curation can tighten the data in place. See [news deck](docs/news-deck.md) for the schema and workflow.
 
 ## Development
