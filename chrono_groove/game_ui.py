@@ -301,7 +301,7 @@ def _render_results(game: GameState) -> None:
 def _render_game_status(game: GameState | None) -> None:
     """Render the persistent instruction/result line above the active timeline."""
     if game is None:
-        text, tone = "Choose teams and target in the sidebar, then start the game.", ""
+        text, tone = "Choose your source, teams, and target, then start the game.", ""
     elif game.phase == "playing":
         if game.active_card.get("kind") == "news":
             text = "Read the question, place the hidden card, then reveal its year."
@@ -340,8 +340,7 @@ def render_game_view() -> None:
         if notice:
             st.info(notice)
         if game is None:
-            seat_count, target = _render_setup_sidebar()
-            _render_setup(seat_count, target)
+            _render_setup()
             return
 
         if game.phase == "playing":
@@ -359,31 +358,11 @@ def render_game_view() -> None:
         _render_game_controls(game)
 
 
-def _render_setup_sidebar() -> tuple[int, int]:
-    with st.sidebar:
-        st.header("Game setup")
-        seat_count = st.selectbox(
-            "Teams",
-            range(1, MAX_SEATS + 1),
-            index=1,
-            key="setup_seat_count",
-        )
-        target = st.select_slider(
-            "Cards to win",
-            options=range(1, MAX_TARGET + 1),
-            value=8,
-            key="setup_target",
-        )
-        st.caption("Team names are assigned on the setup page.")
-    return seat_count, target
-
-
-def _render_setup(seat_count: int, target: int) -> None:
+def _render_setup() -> None:
     deck_ids = tuple(DECKS)
     deck_id = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
     if deck_id not in DECKS:
         deck_id = DEFAULT_DECK_ID
-    st.caption(f"{seat_count} teams · target {target} cards")
     deck_id = st.selectbox(
         "Source",
         deck_ids,
@@ -392,6 +371,21 @@ def _render_setup(seat_count: int, target: int) -> None:
         key="setup_deck_id",
     )
     st.caption(DECKS[deck_id].description)
+    teams_column, target_column = st.columns(2)
+    with teams_column:
+        seat_count = st.selectbox(
+            "Teams",
+            range(1, MAX_SEATS + 1),
+            index=1,
+            key="setup_seat_count",
+        )
+    with target_column:
+        target = st.select_slider(
+            "Cards to win",
+            options=range(1, MAX_TARGET + 1),
+            value=8,
+            key="setup_target",
+        )
     with st.form("game_setup"):
         st.subheader("Team names")
         names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]

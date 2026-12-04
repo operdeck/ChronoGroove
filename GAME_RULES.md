@@ -11,11 +11,11 @@ Play a shared-screen timeline game with one of the supported decks. Each deck is
 
 ## Players and setup
 
-- The app opens on game setup. Seat count and target live in the setup sidebar; the source and team names are chosen on the setup page.
+- The app opens on game setup. Source, seat count, target, and team names are chosen together on the setup page.
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
 - Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in their score cards.
 - Each seat starts with an empty timeline.
-- The setup sidebar defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and stays fixed for the game and its restarts.
+- Setup defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and fixes them for the game and its restarts.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
 - The game uses the source selected on the setup page when the game starts. The supported sources are the bundled classical playlist, the death metal playlist, and the news collection. That selection is captured in the game and stays fixed for that game and its restarts, even if the setup selection later changes.
 - Music cards must have a verified year and a direct Spotify track. News cards must have a verified year and a verified review status; they need no Spotify fields. A card's curated year is the value used to judge its position in every deck. Each deck declares a family that fixes its year anchor: news cards use the event year, classical cards composition or premiere, and popular-music cards the track's first release. The loader rejects a playable card whose year basis does not match its deck.
@@ -75,7 +75,7 @@ Keep the instruction and reveal result in one persistent status area above the a
 
 The interface should make the current state and available action clear:
 
-1. **Setup:** choose 1 to 5 seats and a target (default 8, maximum 15) in the sidebar, then choose the source and assign team names on the setup page.
+1. **Setup:** choose the source, 1 to 5 seats, and a target (default 8, maximum 15), then assign team names on the setup page.
 2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in their score cards; offer the music card's QR code to scan with a separate phone, or show the news card's question.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.

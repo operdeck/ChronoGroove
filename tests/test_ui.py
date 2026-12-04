@@ -13,8 +13,11 @@ def _source_selectbox(app: AppTest):
 def test_app_opens_on_game_setup_with_source_selection():
     app = AppTest.from_file(str(APP_PATH)).run()
 
-    assert [selectbox.label for selectbox in app.sidebar.selectbox] == ["Teams"]
-    assert [slider.label for slider in app.sidebar.select_slider] == ["Cards to win"]
+    assert not app.exception
+    assert [selectbox.label for selectbox in app.main.selectbox] == ["Source", "Teams"]
+    assert [slider.label for slider in app.main.select_slider] == ["Cards to win"]
+    assert not app.sidebar.selectbox
+    assert not app.sidebar.select_slider
     assert [field.label for field in app.text_input] == ["Seat 1", "Seat 2"]
     assert "Start game" in [button.label for button in app.button]
     assert not app.sidebar.button
@@ -29,11 +32,30 @@ def test_app_opens_on_game_setup_with_source_selection():
 
 def test_setup_controls_team_count_and_target():
     app = AppTest.from_file(str(APP_PATH)).run()
-    app.sidebar.selectbox[0].set_value(3).run()
-    app.sidebar.select_slider[0].set_value(10).run()
+    app.selectbox(key="setup_seat_count").set_value(3).run()
+    app.select_slider(key="setup_target").set_value(10).run()
 
     assert [field.label for field in app.text_input] == ["Seat 1", "Seat 2", "Seat 3"]
-    assert any("3 teams · target 10 cards" in caption.value for caption in app.caption)
+    app.text_input[0].set_value("The first team")
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    assert not app.exception
+    game = app.session_state["game_state"]
+    assert len(game.seats) == 3
+    assert game.seats[0].name == "The first team"
+    assert game.target == 10
+    assert not app.selectbox
+    assert not app.select_slider
+
+    next(button for button in app.button if button.label == "Restart Game").click().run()
+    next(button for button in app.button if button.label == "Confirm restart").click().run()
+
+    assert not app.exception
+    restarted = app.session_state["game_state"]
+    assert len(restarted.seats) == 3
+    assert restarted.seats[0].name == "The first team"
+    assert restarted.target == 10
+    assert restarted.deck_id == game.deck_id
 
 
 def test_news_game_starts_reveals_and_offers_a_flag_dialog():

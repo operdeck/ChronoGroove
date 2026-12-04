@@ -2,7 +2,7 @@
 
 ## Current Application
 
-The product is one Streamlit application launched by `app.py`. It is game-only: setup puts seat count and target in the sidebar and the source plus team names on the setup page. Streamlit owns the shared-screen session state.
+The product is one Streamlit application launched by `app.py`. It is game-only: the setup page brings source, seat count, target, and team names together in the main view. Streamlit owns the shared-screen session state.
 
 - `scripts/` contains repeatable data workflows: importing the source catalog, curating years, retrieving playlists, matching exact track references, bootstrapping playlist decks, exporting QRSong handoffs, staging and publishing the news deck, and reviewing player-flagged cards.
 - `chrono_groove/catalog.py` registers the supported decks and loads the selected deck's playable cards.

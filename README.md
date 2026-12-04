@@ -21,7 +21,7 @@ The app includes its built timeline component; Node.js is only needed when rebui
 
 ## How a turn works
 
-1. Use the setup sidebar to choose 1 to 5 teams and a target score. On the setup page, choose the **Source** (classical playlist, popular playlist, or news collection), name the teams, then start the game.
+1. On the setup page, choose the **Source** (classical playlist, popular playlist, or news collection), 1 to 5 teams and a target score, then name the teams and start the game.
 2. For a music deck, scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), a Spotify QR player, and listen to the track. For the news deck, read the question on the shared screen; there is no audio and no QR before reveal.
 3. Place the hidden card in the timeline, then reveal it.
 4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card stays in that team's timeline with a red cross and outline until the next turn, without joining the collection. The first team to reach the target wins.
