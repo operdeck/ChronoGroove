@@ -27,7 +27,7 @@ Build a clickable app with a Dock icon:
 uv run python scripts/install_macos_app.py --force
 ```
 
-Then drag `~/Applications/Chrono Groove.app` to the Dock. It starts the server, opens the browser, and stops the server when you quit from the Dock. See [macOS app](docs/macos-app.md).
+Then drag `~/Applications/Chrono Groove.app` to the Dock. It serves on **http://localhost:8600** (change with `--port`), opens the browser, and stops the server when you quit from the Dock. See [macOS app](docs/macos-app.md).
 
 ## How a turn works
 

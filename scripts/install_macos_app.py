@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parents[1]
 DEFAULT_APP_PATH = Path.home() / "Applications" / "Chrono Groove.app"
+DEFAULT_APP_PORT = 8600
 ICON_FONT = Path("/System/Library/Fonts/Supplemental/Arial Unicode.ttf")
 CREAM = (246, 241, 232, 255)
 ORANGE = (201, 95, 61, 255)
@@ -96,21 +97,24 @@ def build_icns(source_png: Path, output: Path) -> None:
         subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(output)], check=True)
 
 
-def applescript_source(repo: Path) -> str:
-    """Return the stub that starts Streamlit in the background and stops it on quit."""
+def applescript_source(repo: Path, port: int = DEFAULT_APP_PORT) -> str:
+    """Return the stay-open stub that starts Streamlit and stops it on quit."""
     return f'''property serverPID : missing value
 
 on run
   set repoPath to "{repo}"
-  set portOption to ""
+  set portOption to " --server.port {port}"
   set testPort to system attribute "CHRONO_GROOVE_APP_PORT"
   if testPort is not "" then set portOption to " --server.port " & testPort
   set headlessOption to ""
   if (system attribute "CHRONO_GROOVE_APP_HEADLESS") is "1" then set headlessOption to " --server.headless true"
-  set launchCommand to "cd " & quoted form of repoPath & " && export PATH=$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH && ( if [ -x .venv/bin/python ]; then exec .venv/bin/python -m streamlit run app.py" & portOption & headlessOption & "; else exec uv run streamlit run app.py" & portOption & headlessOption & "; fi ) >> " & quoted form of "/tmp/chrono-groove.log" & " 2>&1 & echo $!"
+  set launchCommand to "cd " & quoted form of repoPath & " || exit 1; export PATH=$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH; ( if [ -x .venv/bin/python ]; then exec .venv/bin/python -m streamlit run app.py" & portOption & headlessOption & "; else exec uv run streamlit run app.py" & portOption & headlessOption & "; fi ) >> " & quoted form of "/tmp/chrono-groove.log" & " 2>&1 & echo $!"
   try
     set serverPID to (do shell script launchCommand) as integer
   on error errMsg
+    try
+      do shell script "echo " & quoted form of errMsg & " > /tmp/chrono-groove-error.txt"
+    end try
     display alert "Chrono Groove" message "Could not start the app: " & errMsg
   end try
 end run
@@ -118,7 +122,7 @@ end run
 on quit
   if serverPID is not missing value then
     try
-      do shell script "kill " & serverPID
+      do shell script "( sleep 0.5; kill " & serverPID & " ) >/dev/null 2>&1 &"
     end try
   end if
   continue quit
@@ -126,7 +130,7 @@ end quit
 '''
 
 
-def build_app(app_path: Path, repo: Path, *, force: bool = False) -> None:
+def build_app(app_path: Path, repo: Path, *, port: int = DEFAULT_APP_PORT, force: bool = False) -> None:
     """Create the .app bundle, icon, launcher stub, and ad-hoc signature."""
     if sys.platform != "darwin":
         raise SystemExit("The macOS app bundle can only be built on macOS")
@@ -138,8 +142,8 @@ def build_app(app_path: Path, repo: Path, *, force: bool = False) -> None:
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory)
         script_path = temp / "launcher.applescript"
-        script_path.write_text(applescript_source(repo), encoding="utf-8")
-        subprocess.run(["osacompile", "-o", str(app_path), str(script_path)], check=True, capture_output=True)
+        script_path.write_text(applescript_source(repo, port), encoding="utf-8")
+        subprocess.run(["osacompile", "-s", "-o", str(app_path), str(script_path)], check=True, capture_output=True)
 
         icon_png = temp / "icon.png"
         render_icon(icon_png)
@@ -147,10 +151,10 @@ def build_app(app_path: Path, repo: Path, *, force: bool = False) -> None:
         build_icns(icon_png, icns)
         resources = app_path / "Contents" / "Resources"
         # AppleScript apps ship a default applet icon and asset catalog that win
-        # over a separately named icon, so replace them like Finder's paste-icon does.
+        # over a separately named icon. Keep applet.rsrc (runner resources), replace
+        # the icon, and drop the asset catalog so the custom .icns is used.
         shutil.copyfile(icns, resources / "applet.icns")
-        for legacy in ("Assets.car", "applet.rsrc"):
-            (resources / legacy).unlink(missing_ok=True)
+        (resources / "Assets.car").unlink(missing_ok=True)
 
     info_path = app_path / "Contents" / "Info.plist"
     with info_path.open("rb") as handle:
@@ -183,15 +187,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the Chrono Groove macOS app bundle.")
     parser.add_argument("--app-path", type=Path, default=DEFAULT_APP_PATH)
     parser.add_argument("--repo", type=Path, default=ROOT)
+    parser.add_argument("--port", type=int, default=DEFAULT_APP_PORT, help="local port for the app (default: 8600)")
     parser.add_argument("--force", action="store_true", help="replace an existing app bundle")
     args = parser.parse_args(argv)
+    if not 1024 <= args.port <= 65535:
+        parser.error("--port must be between 1024 and 65535")
 
     for tool in ("osacompile", "sips", "iconutil"):
         if shutil.which(tool) is None:
             raise SystemExit(f"Missing macOS tool: {tool}")
 
-    build_app(args.app_path, args.repo, force=args.force)
+    build_app(args.app_path, args.repo, port=args.port, force=args.force)
     print(f"Built {args.app_path}")
+    print(f"The app serves on http://localhost:{args.port}; change it with --port.")
     print("Drag the app to the Dock. Quit from its Dock menu stops the server.")
     print("Server log: /tmp/chrono-groove.log")
     return 0
