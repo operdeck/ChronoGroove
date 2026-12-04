@@ -19,6 +19,16 @@ uv run streamlit run app.py
 
 The app includes its built timeline component; Node.js is only needed when rebuilding that component.
 
+### macOS app shortcut
+
+Build a clickable app with a Dock icon:
+
+```bash
+uv run python scripts/install_macos_app.py --force
+```
+
+Then drag `~/Applications/Chrono Groove.app` to the Dock. It starts the server, opens the browser, and stops the server when you quit from the Dock. See [macOS app](docs/macos-app.md).
+
 ## How a turn works
 
 1. On the setup page, choose the **Source** (classical playlist, popular playlist, or news collection), 1 to 5 teams and a target score, then name the teams and start the game.
