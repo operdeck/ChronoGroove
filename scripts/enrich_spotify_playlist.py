@@ -1,4 +1,4 @@
-"""Attach exact Spotify track IDs from a public playlist to a tracklist catalog."""
+"""Attach exact Spotify track IDs from a public playlist to a music deck catalog."""
 
 import argparse
 import csv
@@ -18,6 +18,7 @@ ROOT = Path(__file__).parents[1]
 TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
 DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"
 PLAYLIST_URL = "https://open.spotify.com/playlist/2xHnuckkKSSAskJ01Oh5sx"
+OVERRIDES_FILENAME = "spotify_overrides.json"
 SPOTIFY_SOURCE = SpotifyPlaylistSource()
 
 
@@ -118,57 +119,24 @@ GENERIC_TITLE_TOKENS = {
     "opus",
     "suite",
 }
-TRACK_OVERRIDES = {
-    "084": {
-        "uri": "spotify:track:5nnnoeboXoY57eZPDsPr4i",
-        "title": "Toccata & Fugue in D Minor, BWV 565",
-        "subtitle": "Johann Sebastian Bach, Simone Stella",
-        "album": "",
-        "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match",
-    },
-    "088": {
-        "uri": "spotify:track:4Ro3eHa5VBQTTulzDAJOYK",
-        "title": "Der Tod und das Mädchen, D. 531 (Op. 7/3)",
-        "subtitle": "Franz Schubert, Jessye Norman, Phillip Moll",
-        "album": "",
-        "source": "Spotify exact-work fallback; NPO playlist contains D.810 quartet",
-    },
-    "150": {
-        "uri": "spotify:track:5nnnoeboXoY57eZPDsPr4i",
-        "title": "Toccata & Fugue in D Minor, BWV 565",
-        "subtitle": "Johann Sebastian Bach, Simone Stella",
-        "album": "",
-        "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match",
-    },
-    "201": {
-        "uri": "spotify:track:6Oh1khtruNhhaxYS9YeeX4",
-        "title": "Nocturne 1: De maan roeit brandend langs 't wolkenrif, en 't bos is paars: vergiftigd.",
-        "subtitle": "Mathilde Wantenaar",
-        "album": "",
-        "source": "Spotify composer fallback; exact Nachtmuziek recording unavailable",
-    },
-    "227": {
-        "uri": "spotify:track:4GsLv2LgMwl6Qah84JsMgm",
-        "title": "Schubert: Rondo in A Major, D. 951",
-        "subtitle": "Franz Schubert, Aimi Kobayashi, Kyohei Sorita",
-        "album": "",
-        "source": "Spotify exact-work fallback; exact D.951 absent from NPO playlist",
-    },
-    "286": {
-        "uri": "spotify:track:0JwPhK1bp0MRS9suvyPbon",
-        "title": "Concerto for Violin and Oboe in C Minor, BWV 1060R: II. Adagio",
-        "subtitle": "Johann Sebastian Bach, Janine Jansen, Ramon Ortega Quero",
-        "album": "",
-        "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match",
-    },
-    "340": {
-        "uri": "spotify:track:0JwPhK1bp0MRS9suvyPbon",
-        "title": "Concerto for Violin and Oboe in C Minor, BWV 1060R: II. Adagio",
-        "subtitle": "Johann Sebastian Bach, Janine Jansen, Ramon Ortega Quero",
-        "album": "",
-        "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match",
-    },
-}
+def load_track_overrides(data_path: Path) -> dict[str, dict]:
+    """Read a deck's reviewed exact matches from beside its works.csv."""
+    path = data_path.parent / OVERRIDES_FILENAME
+    if not path.exists():
+        return {}
+    try:
+        overrides = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Invalid Spotify overrides file: {path}") from error
+    if not isinstance(overrides, dict):
+        raise ValueError(f"Spotify overrides must map card ids to tracks: {path}")
+    for card_id, override in overrides.items():
+        uri = override.get("uri") if isinstance(override, dict) else None
+        if not isinstance(uri, str) or not uri.startswith("spotify:track:"):
+            raise ValueError(
+                f"Spotify override for {card_id} needs a spotify:track: uri in {path}"
+            )
+    return overrides
 
 
 def matching_score(row: dict, track: dict) -> float:
@@ -287,13 +255,22 @@ def matching_tracks_unique(rows: list[dict], tracks: list[dict]) -> list[dict]:
     return [tracks[track_index] for track_index in assignment]
 
 
-def apply_track_overrides(rows: list[dict], tracks: list[dict], *, enabled: bool = True) -> list[dict]:
-    if not enabled:
-        return tracks
-    return [TRACK_OVERRIDES.get(row["id"], track) for row, track in zip(rows, tracks, strict=True)]
+def apply_track_overrides(
+    rows: list[dict],
+    tracks: list[dict],
+    overrides: dict[str, dict] | None = None,
+) -> list[dict]:
+    """Replace matches with a deck's reviewed exact tracks, where it has them."""
+    reviewed = overrides or {}
+    return [reviewed.get(row["id"], track) for row, track in zip(rows, tracks, strict=True)]
 
 
-def main(playlist_url: str = PLAYLIST_URL, tracks_json: Path | None = None, data_path: Path = DATA_PATH) -> None:
+def main(
+    playlist_url: str = PLAYLIST_URL,
+    tracks_json: Path | None = None,
+    data_path: Path = DATA_PATH,
+    overrides: dict[str, dict] | None = None,
+) -> None:
     if tracks_json:
         with tracks_json.open(encoding="utf-8") as handle:
             tracks = json.load(handle)
@@ -302,17 +279,12 @@ def main(playlist_url: str = PLAYLIST_URL, tracks_json: Path | None = None, data
     with data_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
-    bundled_tracklist = data_path.resolve() == DATA_PATH.resolve()
-    matched_tracks = apply_track_overrides(
-        rows,
-        matching_tracks_unique(rows, tracks),
-        enabled=bundled_tracklist,
-    )
-    source_label = "NPO Klassiek Top 400 2025 playlist" if bundled_tracklist else "Spotify playlist"
+    reviewed = load_track_overrides(data_path) if overrides is None else overrides
+    matched_tracks = apply_track_overrides(rows, matching_tracks_unique(rows, tracks), reviewed)
     for row, track in zip(rows, matched_tracks, strict=True):
         track_id = track["uri"].rsplit(":", 1)[-1] if track else ""
         row["spotify_track_id"] = track_id
-        row["spotify_source"] = track.get("source", f"{source_label}, unique title/composer match")
+        row["spotify_source"] = track.get("source", "Spotify playlist, unique title/composer match")
         row["spotify_recording"] = f"{track['subtitle']} - {track['title']}" if track else ""
 
     with data_path.open("w", newline="", encoding="utf-8") as handle:
@@ -334,7 +306,10 @@ if __name__ == "__main__":
         "--data-path",
         type=Path,
         default=DATA_PATH,
-        help="Catalog works.csv to enrich (default: bundled NPO Klassiek Top 400 2025)",
+        help=(
+            "Catalog works.csv to enrich; its directory may hold spotify_overrides.json "
+            "(default: bundled NPO Klassiek Top 400 2025)"
+        ),
     )
     arguments = parser.parse_args()
     main(arguments.playlist_url, arguments.tracks_json, arguments.data_path)
