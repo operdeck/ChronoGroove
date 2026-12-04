@@ -1,0 +1,51 @@
+{
+  "084": {
+    "uri": "spotify:track:5nnnoeboXoY57eZPDsPr4i",
+    "title": "Toccata & Fugue in D Minor, BWV 565",
+    "subtitle": "Johann Sebastian Bach, Simone Stella",
+    "album": "",
+    "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match"
+  },
+  "088": {
+    "uri": "spotify:track:4Ro3eHa5VBQTTulzDAJOYK",
+    "title": "Der Tod und das Mädchen, D. 531 (Op. 7/3)",
+    "subtitle": "Franz Schubert, Jessye Norman, Phillip Moll",
+    "album": "",
+    "source": "Spotify exact-work fallback; NPO playlist contains D.810 quartet"
+  },
+  "150": {
+    "uri": "spotify:track:5nnnoeboXoY57eZPDsPr4i",
+    "title": "Toccata & Fugue in D Minor, BWV 565",
+    "subtitle": "Johann Sebastian Bach, Simone Stella",
+    "album": "",
+    "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match"
+  },
+  "201": {
+    "uri": "spotify:track:6Oh1khtruNhhaxYS9YeeX4",
+    "title": "Nocturne 1: De maan roeit brandend langs 't wolkenrif, en 't bos is paars: vergiftigd.",
+    "subtitle": "Mathilde Wantenaar",
+    "album": "",
+    "source": "Spotify composer fallback; exact Nachtmuziek recording unavailable"
+  },
+  "227": {
+    "uri": "spotify:track:4GsLv2LgMwl6Qah84JsMgm",
+    "title": "Schubert: Rondo in A Major, D. 951",
+    "subtitle": "Franz Schubert, Aimi Kobayashi, Kyohei Sorita",
+    "album": "",
+    "source": "Spotify exact-work fallback; exact D.951 absent from NPO playlist"
+  },
+  "286": {
+    "uri": "spotify:track:0JwPhK1bp0MRS9suvyPbon",
+    "title": "Concerto for Violin and Oboe in C Minor, BWV 1060R: II. Adagio",
+    "subtitle": "Johann Sebastian Bach, Janine Jansen, Ramon Ortega Quero",
+    "album": "",
+    "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match"
+  },
+  "340": {
+    "uri": "spotify:track:0JwPhK1bp0MRS9suvyPbon",
+    "title": "Concerto for Violin and Oboe in C Minor, BWV 1060R: II. Adagio",
+    "subtitle": "Johann Sebastian Bach, Janine Jansen, Ramon Ortega Quero",
+    "album": "",
+    "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match"
+  }
+}

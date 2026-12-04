@@ -29,6 +29,15 @@ DEFAULT_DECK_ID = "npo_klassiek_top_400_2025"
 NEWS_DECK_ID = "historie_1970_2026"
 DEATH_METAL_DECK_ID = "death_metal_top_100"
 
+MUSIC_REQUIRED_COLUMNS = (
+    "id",
+    "title",
+    "year",
+    "year_status",
+    "year_basis",
+    "spotify_track_id",
+)
+
 DATA_ROOT = Path(__file__).parents[1] / "data"
 DATA_PATH = DATA_ROOT / DEFAULT_DECK_ID / "works.csv"
 NEWS_DATA_PATH = DATA_ROOT / NEWS_DECK_ID / "events.csv"
@@ -112,12 +121,22 @@ def load_deck(deck_id: str = DEFAULT_DECK_ID) -> pl.DataFrame:
         deck = DECKS[deck_id]
     except KeyError as error:
         raise ValueError(f"Unsupported deck: {deck_id}") from error
+    if not deck.path.is_file():
+        raise ValueError(f"Deck '{deck.label}' is missing its data file: {deck.path}")
     return _load_music_deck(deck) if deck.is_music else _load_news_deck(deck)
 
 
 def _load_music_deck(deck: Deck) -> pl.DataFrame:
     """Load works whose dates and Spotify tracks are ready to appear on cards."""
-    works = pl.read_csv(deck.path, schema_overrides={"year": pl.Int64})
+    try:
+        works = pl.read_csv(deck.path, schema_overrides={"year": pl.Int64})
+    except pl.exceptions.PolarsError as error:
+        raise ValueError(f"Deck '{deck.label}' has an unreadable data file: {deck.path}") from error
+    missing = [column for column in MUSIC_REQUIRED_COLUMNS if column not in works.columns]
+    if missing:
+        raise ValueError(
+            f"Deck '{deck.label}' is missing required columns: {', '.join(missing)}"
+        )
     works = works.with_columns(
         pl.lit(MUSIC_KIND).alias("kind"),
         (
@@ -134,6 +153,8 @@ def _load_music_deck(deck: Deck) -> pl.DataFrame:
             f"Deck '{deck.label}' expects year bases {', '.join(deck.year_bases)}; "
             f"unexpected rows: {offending}"
         )
+    if works.is_empty():
+        raise ValueError(f"Deck '{deck.label}' has no verified playable cards")
     return works
 
 
@@ -162,4 +183,6 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
             f"Deck '{deck.label}' expects year bases {', '.join(deck.year_bases)}; "
             "its records carry an unexpected basis"
         )
+    if frame.is_empty():
+        raise ValueError(f"Deck '{deck.label}' has no verified playable cards")
     return frame

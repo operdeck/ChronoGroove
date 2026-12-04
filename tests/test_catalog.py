@@ -8,10 +8,12 @@ import pytest
 from chrono_groove import catalog
 from chrono_groove.catalog import load_deck
 from scripts.export_qrsong import verified_tracks
+from scripts import enrich_spotify_playlist
 from scripts.enrich_spotify_playlist import (
     apply_track_overrides,
     extract_catalog_number_map,
     extract_catalog_numbers,
+    load_track_overrides,
     matching_track,
     matching_tracks_in_order,
     matching_tracks_unique,
@@ -22,6 +24,7 @@ from scripts.apply_year_curation import curated_years
 from scripts.playlist_sources import SpotifyPlaylistSource, source_for_playlist
 
 DATA_PATH = catalog.DECKS[catalog.DEFAULT_DECK_ID].path
+DECK_OVERRIDES = load_track_overrides(DATA_PATH)
 
 
 def test_deck_registry_includes_the_music_and_news_decks():
@@ -43,6 +46,7 @@ def test_music_deck_loader_uses_the_selected_deck(monkeypatch, tmp_path):
     alternate_path = tmp_path / "alternate.csv"
     pl.DataFrame(
         {
+            "id": ["alternate-1", "alternate-2"],
             "title": ["Verified work", "Pending work"],
             "year": [1700, 1800],
             "year_status": ["verified", "pending"],
@@ -132,6 +136,58 @@ def test_every_deck_declares_usable_result_categories():
 def test_deck_loader_rejects_unknown_decks():
     with pytest.raises(ValueError, match="Unsupported deck"):
         catalog.load_deck("missing")
+
+
+def test_music_loader_fails_clearly_for_missing_unreadable_and_empty_decks(monkeypatch, tmp_path):
+    def register(path):
+        monkeypatch.setitem(
+            catalog.DECKS,
+            "broken",
+            catalog.Deck(
+                "Broken",
+                catalog.MUSIC_KIND,
+                path,
+                catalog.FAMILY_POPULAR,
+                year_bases=("release",),
+            ),
+        )
+
+    register(tmp_path / "missing.csv")
+    with pytest.raises(ValueError, match="missing its data file"):
+        catalog.load_deck("broken")
+
+    empty_file = tmp_path / "empty.csv"
+    empty_file.write_text("", encoding="utf-8")
+    register(empty_file)
+    with pytest.raises(ValueError, match="unreadable data file"):
+        catalog.load_deck("broken")
+
+    missing_columns = tmp_path / "columns.csv"
+    missing_columns.write_text("id,title\n001,A work\n", encoding="utf-8")
+    register(missing_columns)
+    with pytest.raises(ValueError, match="missing required columns: year"):
+        catalog.load_deck("broken")
+
+    header_only = tmp_path / "header.csv"
+    header_only.write_text(
+        "id,title,year,year_status,year_basis,spotify_track_id\n", encoding="utf-8"
+    )
+    register(header_only)
+    with pytest.raises(ValueError, match="no verified playable cards"):
+        catalog.load_deck("broken")
+
+
+def test_news_loader_fails_clearly_for_an_empty_deck(monkeypatch, tmp_path):
+    data_path = tmp_path / "events.csv"
+    data_path.write_text(",".join(catalog.NEWS_COLUMNS) + "\n", encoding="utf-8")
+    monkeypatch.setitem(
+        catalog.DECKS,
+        "empty-news",
+        catalog.Deck("Empty news", catalog.NEWS_KIND, data_path, catalog.FAMILY_NEWS),
+    )
+
+    with pytest.raises(ValueError, match="no verified playable cards"):
+        catalog.load_deck("empty-news")
 
 
 def test_playlist_id_accepts_spotify_playlist_url_forms():
@@ -296,7 +352,7 @@ def test_playlist_matching_labels_non_playlist_fallback():
     rows = [{"id": "201"}]
     tracks = [{"uri": "spotify:track:unused", "title": "Wrong", "subtitle": "Wrong"}]
 
-    matched = apply_track_overrides(rows, tracks)
+    matched = apply_track_overrides(rows, tracks, DECK_OVERRIDES)
 
     assert matched[0]["uri"] == "spotify:track:6Oh1khtruNhhaxYS9YeeX4"
     assert "fallback" in matched[0]["source"]
@@ -309,9 +365,19 @@ def test_playlist_matching_allows_duplicate_work_to_share_exact_track():
         {"uri": "spotify:track:second", "title": "Wrong second", "subtitle": "Wrong"},
     ]
 
-    matched = apply_track_overrides(rows, tracks)
+    matched = apply_track_overrides(rows, tracks, DECK_OVERRIDES)
 
     assert matched[0]["uri"] == matched[1]["uri"] == "spotify:track:5nnnoeboXoY57eZPDsPr4i"
+
+
+def test_deck_overrides_live_beside_the_deck_data():
+    overrides_path = DATA_PATH.parent / enrich_spotify_playlist.OVERRIDES_FILENAME
+
+    assert overrides_path.is_file()
+    assert not hasattr(enrich_spotify_playlist, "TRACK_OVERRIDES")
+    assert set(DECK_OVERRIDES) == {"084", "088", "150", "201", "227", "286", "340"}
+    assert DECK_OVERRIDES["084"]["uri"] == "spotify:track:5nnnoeboXoY57eZPDsPr4i"
+    assert "fallback" in DECK_OVERRIDES["201"]["source"]
 
 
 def test_qrsong_export_contains_only_direct_spotify_tracks():

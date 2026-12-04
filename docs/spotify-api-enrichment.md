@@ -46,6 +46,6 @@ uv run python scripts/enrich_spotify_playlist.py \
 uv run python scripts/enrich_spotify_api.py --data-path data/<tracklist>/works.csv
 ```
 
-The playlist script attaches exact tracks from the configured playlist. The API script searches Spotify for works that still have no `spotify_track_id` and records the top result. The bundled NPO tracklist also applies its curated track overrides; other tracklists use title/composer matching only.
+The playlist script attaches exact tracks from the configured playlist. The API script searches Spotify for works that still have no `spotify_track_id` and records the top result. Each deck can keep reviewed exact matches in `data/<deck>/spotify_overrides.json`; the bundled NPO tracklist ships with one, and other decks use title/composer matching until they add their own.
 
 Both scripts rewrite the selected `works.csv`. The Streamlit app only reads that file, so restart the app after enrichment to pick up newly linked tracks. The running app itself never reads Spotify credentials or calls the Spotify API.

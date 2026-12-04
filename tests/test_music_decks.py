@@ -1,9 +1,12 @@
 """Focused tests for the generic Spotify playlist deck importer."""
 
+import csv
+
 import polars as pl
 import pytest
 
 from chrono_groove import catalog
+from scripts import export_qrsong as qrsong
 from scripts import import_spotify_playlist as importer
 from scripts.export_qrsong import verified_tracks
 from scripts.apply_year_curation import apply_curation, curated_years, main as apply_year_curation_main
@@ -386,6 +389,39 @@ def test_death_metal_deck_exports_qrsong_handoff_rows():
     assert len(rows) == 100
     assert all(row["spotify_url"].startswith("https://open.spotify.com/track/") for row in rows)
     assert all(row["year"] and row["composer"] and row["title"] for row in rows)
+
+
+def test_qrsong_export_resolves_and_names_each_deck(monkeypatch, tmp_path):
+    monkeypatch.setattr(qrsong, "EXPORT_DIR", tmp_path)
+
+    assert qrsong.deck_data_path(catalog.DEATH_METAL_DECK_ID) == catalog.DEATH_METAL_DATA_PATH
+    assert qrsong.default_output_path(catalog.DEATH_METAL_DECK_ID) == (
+        tmp_path / "qrsong_death_metal_top_100.csv"
+    )
+    assert qrsong.default_output_path(catalog.DEFAULT_DECK_ID) == (
+        tmp_path / "qrsong_npo_klassiek_top_400_2025.csv"
+    )
+
+
+def test_qrsong_export_writes_the_selected_deck(tmp_path, capsys):
+    output = tmp_path / "qrsong_death_metal_top_100.csv"
+
+    exit_code = qrsong.main(
+        ["--deck-id", catalog.DEATH_METAL_DECK_ID, "--output", str(output)]
+    )
+
+    assert exit_code == 0
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 100
+    assert "qrsong_death_metal_top_100.csv" in capsys.readouterr().out
+
+
+def test_qrsong_export_rejects_news_and_unknown_decks():
+    with pytest.raises(SystemExit):
+        qrsong.main(["--deck-id", catalog.NEWS_DECK_ID])
+    with pytest.raises(SystemExit):
+        qrsong.main(["--deck-id", "missing"])
 
 
 def test_death_metal_deck_loads_only_verified_playlist_cards():

@@ -117,6 +117,13 @@ def test_create_game_validates_seats_target_and_names():
         create_game(catalog, ["A"], target=16, rng=Random(1))
 
 
+def test_create_game_requires_a_playable_card():
+    with pytest.raises(ValueError, match="no verified playable cards"):
+        create_game([], ["A"], rng=Random(1))
+    with pytest.raises(ValueError, match="no verified playable cards"):
+        create_game([{"id": "pending", "playable": False, "year": 1800}], ["A"], rng=Random(1))
+
+
 def test_qr_helpers_render_a_code_only_for_a_link():
     assert qr_image_bytes("https://example.org/source").startswith(b"\x89PNG\r\n\x1a\n")
     assert qr_data_url("https://example.org/source").startswith("data:image/png;base64,")

@@ -26,6 +26,8 @@ The game setup page selects a deck. A game captures that selection in `GameState
 
 Each music deck declares its own year anchor. The classical catalog uses composition or premiere years from `year_curation.csv`; playlist decks use first release. `scripts/import_spotify_playlist.py` bootstraps a playlist deck from a public Spotify playlist, reads track metadata from public track pages, and takes first-release dates from MusicBrainz release groups, falling back to Spotify's album year only when the album is not a reissue. Unmatched reissue rows stay `pending` and are not playable.
 
+Deck-specific data stays in the deck directory: reviewed exact Spotify matches live in `data/<deck>/spotify_overrides.json`, so the shared enrichment script never embeds one deck's card ids or tracks. `scripts/export_qrsong.py --deck-id <deck-id>` resolves the registered deck and writes `exports/qrsong_<deck-id>.csv`, giving each deck its own handoff file. `load_deck()` fails with a clear `ValueError` for an unknown, missing, unreadable, empty, or unverified deck instead of returning a partial catalog.
+
 The timeline is an isolated Streamlit custom component implemented in React:
 
 - `chrono_groove/timeline_component/src/` contains editable frontend source.

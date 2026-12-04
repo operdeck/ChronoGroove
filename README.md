@@ -1,6 +1,6 @@
 # Chrono Groove
 
-**Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen timeline game with two supported decks. In the music deck you scan a track, listen, and place its hidden card in time. In the news deck you read a question about a historical event and place the hidden event card in time. Either way, you reveal the year to see whether the placement was right.
+**Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen timeline game with three bundled decks: two music playlists and a news collection. In a music deck you scan a track, listen, and place its hidden card in time. In the news deck you read a question about a historical event and place the hidden event card in time. Either way, you reveal the year to see whether the placement was right.
 
 <p align="center">
   <img src="docs/images/chrono-groove-game.png" alt="Six revealed classical tracks in chronological order, with a seventh unrevealed card showing its question mark and QR code" width="100%">
@@ -43,7 +43,7 @@ The app does not play audio. Before reveal, a music card shows the QRSong QR cod
 
 ## Decks
 
-The game is separate from its data. Both bundled decks live under `data/` and are registered in `chrono_groove/catalog.py`.
+The game is separate from its data. Every bundled deck lives under `data/` and is registered in `chrono_groove/catalog.py`.
 
 ### Music catalog
 
@@ -56,7 +56,7 @@ Each deck declares a family that fixes what its year means: `news` (event year),
 
 The source ranking and per-track provenance are retained in the catalog data.
 
-Dates and recordings are curated rather than guessed. Uncertain or incomplete rows stay pending and are excluded from games and QRSong exports until verified. The NPO playlist importer accepts a public Spotify playlist URL and only matches exact track references; it does not replace recordings with search results. Optional [Spotify API enrichment](docs/spotify-api-enrichment.md) is documented separately.
+Dates and recordings are curated rather than guessed. Uncertain or incomplete rows stay pending and are excluded from games and QRSong exports until verified. The NPO playlist importer accepts a public Spotify playlist URL and only matches exact track references; it does not replace recordings with search results. Reviewed exact matches live in each deck's `spotify_overrides.json`, and `scripts/export_qrsong.py --deck-id <deck-id>` writes one `exports/qrsong_<deck-id>.csv` per deck. Optional [Spotify API enrichment](docs/spotify-api-enrichment.md) is documented separately.
 
 For a new public playlist, `scripts/import_spotify_playlist.py` builds the deck from playlist order, Spotify track metadata, and MusicBrainz first-release dates; reissue years without an independent match stay pending. See [music decks](docs/music-decks.md).
 
@@ -74,6 +74,7 @@ The published cards are imported from the review issues without editorial source
 
 ```bash
 uv run pytest
+uv run python scripts/export_qrsong.py --deck-id death_metal_top_100
 uv run python scripts/import_news_candidates.py
 uv run python scripts/publish_news_deck.py --accept-unreviewed
 cd chrono_groove/timeline_component

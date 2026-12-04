@@ -82,6 +82,32 @@ The game setup source selector, game deck binding, QRSong export script, scoring
 
 Results and practice advice also come from the deck declaration: `item_noun="tracks"`, `category_fields=("period", "genre")`, and `display_fields=("composer", "period", "genre")`. For playlist decks the release decade is therefore the practice category. If a deck's period is constant, reorder `category_fields` so the advice field actually distinguishes its cards.
 
+## Exact-match overrides
+
+Playlist matching is heuristic, so a deck can pin reviewed exact tracks in `data/<deck-id>/spotify_overrides.json`:
+
+```json
+{
+  "084": {
+    "uri": "spotify:track:5nnnoeboXoY57eZPDsPr4i",
+    "title": "Toccata & Fugue in D Minor, BWV 565",
+    "subtitle": "Johann Sebastian Bach, Simone Stella",
+    "album": "",
+    "source": "NPO Klassiek Top 400 2025 playlist, shared exact work match"
+  }
+}
+```
+
+`scripts/enrich_spotify_playlist.py` reads the file from the directory of the `--data-path` it enriches; a deck without the file uses title/composer matching only. Every entry needs a `spotify:track:` URI, and the loader rejects anything else so a typo cannot silently unlink a card. Keep the deck's reviewed tracks here rather than in script code.
+
+## QRSong export
+
+```bash
+uv run python scripts/export_qrsong.py --deck-id death_metal_top_100
+```
+
+The script resolves the deck from `chrono_groove/catalog.py`, exports only `year_status=verified` rows with a direct Spotify track, and writes `exports/qrsong_<deck-id>.csv`, so one deck never overwrites another's handoff. Pass `--data-path` or `--output` for a one-off file or a different catalogue path.
+
 ## Schema notes
 
 `works.csv` uses the shared music schema. For non-classical decks:
