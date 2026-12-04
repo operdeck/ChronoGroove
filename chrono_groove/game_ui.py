@@ -18,6 +18,7 @@ from .game import (
     reveal_card,
     restart_game,
     set_insertion_index,
+    void_flagged_attempt,
 )
 from .timeline_placement import timeline_placement
 
@@ -302,6 +303,8 @@ def _render_game_status(game: GameState | None) -> None:
     """Render the persistent instruction/result line above the active timeline."""
     if game is None:
         text, tone = "Choose your source, teams, and target, then start the game.", ""
+    elif game.phase == "revealed" and game.last_flagged:
+        text, tone = "Card flagged and removed. The same team can play again.", ""
     elif game.phase == "playing":
         if game.active_card.get("kind") == "news":
             text = "Read the question, place the hidden card, then reveal its year."
@@ -445,7 +448,7 @@ def _render_revealed_turn(game: GameState) -> None:
         highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
         highlight_status=highlight_status,
     )
-    if st.button("Flag this card", type="secondary", use_container_width=True):
+    if not game.last_flagged and st.button("Flag this card", type="secondary", use_container_width=True):
         st.session_state.flag_dialog_open = True
         st.rerun()
     if len(game.seats) == 1:
@@ -457,11 +460,11 @@ def _render_revealed_turn(game: GameState) -> None:
         return
 
     same_team_column, next_team_column = st.columns(2)
-    if same_team_column.button("Same team plays again"):
+    if same_team_column.button("Same team plays again", type="primary" if game.last_flagged else "secondary"):
         st.session_state.pop("flag_dialog_open", None)
         advance_turn(game, same_seat=True)
         st.rerun()
-    if next_team_column.button("Next team", type="primary"):
+    if next_team_column.button("Next team", type="secondary" if game.last_flagged else "primary"):
         st.session_state.pop("flag_dialog_open", None)
         advance_turn(game)
         st.rerun()
@@ -498,9 +501,11 @@ def _render_flag_dialog(game: GameState) -> None:
             except ValueError as error:
                 st.error(str(error))
                 return
+            void_flagged_attempt(game)
             st.session_state.pop("flag_dialog_open", None)
             st.session_state["flag_notice"] = (
-                f"Flagged “{card_title(card)}”. It will not appear in future games until it is groomed."
+                f"Flagged “{card_title(card)}” and removed its attempt. "
+                "It will not appear in future games until it is groomed."
             )
             st.rerun()
 
@@ -523,7 +528,7 @@ def incorrect_reveal_highlight_id(game: GameState) -> str | None:
 
 def revealed_timeline_cards(game: GameState) -> list[dict]:
     """Return the accepted timeline, plus the attempted card at its position after a miss."""
-    if game.phase != "revealed" or game.last_correct:
+    if game.phase != "revealed" or game.last_correct is not False:
         return game.active_seat.cards
     cards = list(game.active_seat.cards)
     cards.insert(game.insertion_index, game.active_card)
@@ -531,6 +536,10 @@ def revealed_timeline_cards(game: GameState) -> list[dict]:
 
 
 def _render_complete_game(game: GameState) -> None:
+    if st.button("Flag this card", type="secondary"):
+        st.session_state.flag_dialog_open = True
+        st.rerun()
+    _render_flag_dialog(game)
     _render_results(game)
 
 

@@ -36,7 +36,9 @@ The active seat's timeline is visible during placement so that the new card can 
 
 Click any revealed news card on a visible timeline to flip it to the QR code of its primary source; click it again to return to the details. The revealed face of a music card shows its scannable Spotify Code instead, so it does not flip. These are display-only actions and never change the card's place or game state. A wrongly placed revealed news card can also be flipped to scan its source during that reveal.
 
-After a reveal, any player who disagrees with the card can choose **Flag this card** and enter a brief reason in a dialog. The app records the deck, card, year, reveal outcome, reason, and timestamp in `data/card_flags.csv`. An open flag excludes the card from new games and restarts until the flag is cleared during design-time grooming; the current game's timeline and score are unchanged.
+After a reveal, any player who disagrees with the card can choose **Flag this card** and enter a brief reason in a dialog, including on the winning results screen. Saving the flag voids that attempt: the card is removed from the timeline and correct or missed results, and any point it awarded is removed. A flagged winning card revokes the win and returns the game to the revealed state. The same team plays again is emphasized as the default next action, but players can still choose the next team; solo play offers **Next turn**. If the draw pile is empty, the chosen next action ends the game without a winner. Canceling or failing to save a flag does not change the game.
+
+The app records the deck, card, year, original reveal outcome, reason, and timestamp in `data/card_flags.csv`. An open flag excludes the card from new games and restarts until the flag is cleared during design-time grooming.
 
 After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, recording information where available, and the track's Spotify Code for scanning in the Spotify app. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck. Before reveal, a music card's question side shows the QRSong QR code; news cards show their question and no code.
 
@@ -53,8 +55,8 @@ Keep the instruction and reveal result in one persistent status area above the a
 
 ## Winning
 
-- The first seat to reach the selected target wins immediately after a correct reveal.
-- No further turn is started after a winner is declared.
+- The first seat to reach the selected target wins immediately after a correct reveal, unless the winning card is subsequently flagged.
+- No further turn is started after a winner is declared unless the winning card is flagged and the win revoked.
 - The target is fixed for the game and its restarts; it cannot change during play.
 - In a one-seat game, the same rules form a solo challenge. Reaching the target is the only success condition; there is no turn or card limit. The turn-advance control should read **Next turn** instead of **Next team**.
 - An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the results page. This also covers a player or team choosing to abandon the game.
@@ -66,7 +68,7 @@ Keep the instruction and reveal result in one persistent status area above the a
 - Keep the won and lost card lists under the staff so they stay with their score indicator. Use fixed-height or single-line lists on shorter screens to limit page scrolling.
 - Each accepted card adds the next note in a fixed ascending C-major sequence, C4 to C6 for the 15-card maximum. Missed cards add no note. The notes are illustrative and imply no rhythm or audio.
 - Use columns on wider screens and stack the score cards on narrow screens. Mark the seat whose turn is active.
-- Record every reveal's seat, card, and correct or incorrect outcome, including rejected cards, so results can report both kinds of attempt.
+- Record every non-void reveal's seat, card, and correct or incorrect outcome, including rejected cards, so results can report both kinds of attempt. Flagged attempts are excluded from scores, results, and practice suggestions.
 - Every terminal outcome—a win, players ending the game, or the draw pile running out—shows a results page. For every seat, show the correct and missed counts, the final flippable timeline of correct cards, and the missed cards with year, title, and the metadata that deck provides: composer with period or genre for music, region with category for news.
 - Each deck declares its result categories in priority order and the noun for its items ("tracks" or "events"). Practice suggestions use the most common missed value of the first declared category that has one — period then genre for the music decks, category then region for the news deck — and fall back to general encouragement when there are no misses or no useful metadata.
 - Restart clears the score notes and attempt history along with the collections.

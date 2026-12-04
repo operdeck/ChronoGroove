@@ -34,6 +34,7 @@ class GameState:
     insertion_index: int = 0
     phase: str = "playing"
     last_correct: bool | None = None
+    last_flagged: bool = False
     winner_index: int | None = None
     end_reason: str | None = None
     turn_number: int = 1
@@ -141,6 +142,32 @@ def reveal_card(game: GameState) -> bool:
     return is_correct
 
 
+def void_flagged_attempt(game: GameState) -> None:
+    """Remove the current revealed attempt and undo its effect on the game."""
+    if game.phase not in {"revealed", "complete"} or game.last_flagged or game.last_correct is None:
+        raise ValueError("Only the current revealed card can be flagged")
+    if (
+        not game.attempts
+        or game.attempts[-1].turn_number != game.turn_number
+        or game.attempts[-1].seat_index != game.active_seat_index
+        or game.attempts[-1].card != game.active_card
+        or game.attempts[-1].correct != game.last_correct
+    ):
+        raise ValueError("The current reveal has no matching attempt")
+    if game.last_correct:
+        if (
+            not 0 <= game.insertion_index < len(game.active_seat.cards)
+            or game.active_seat.cards[game.insertion_index] != game.active_card
+        ):
+            raise ValueError("The current card is missing from the timeline")
+        game.active_seat.cards.pop(game.insertion_index)
+    game.attempts.pop()
+    game.last_flagged = True
+    game.last_correct = None
+    game.winner_index = None
+    game.phase = "revealed"
+
+
 def advance_turn(game: GameState, *, same_seat: bool = False) -> None:
     if game.phase != "revealed":
         raise ValueError("The current card must be revealed before advancing")
@@ -154,6 +181,7 @@ def advance_turn(game: GameState, *, same_seat: bool = False) -> None:
     game.active_card = game.draw_pile.pop()
     game.insertion_index = 0
     game.last_correct = None
+    game.last_flagged = False
     game.turn_number += 1
     game.phase = "playing"
 

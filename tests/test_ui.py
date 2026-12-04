@@ -1,6 +1,11 @@
+from functools import partial
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
+
+import chrono_groove.game_ui as game_ui
+from chrono_groove.flags import append_flag, read_flags
 
 
 APP_PATH = Path(__file__).parents[1] / "app.py"
@@ -77,6 +82,61 @@ def test_news_game_starts_reveals_and_offers_a_flag_dialog():
     next(button for button in app.button if button.label == "Flag this card").click().run()
 
     assert any("What is wrong with this card?" in area.label for area in app.text_area)
+
+
+@pytest.mark.parametrize(("target", "next_action"), [(1, "Same team plays again"), (8, "Next team")])
+def test_flagging_card_voids_attempt_and_prioritizes_same_team(tmp_path, monkeypatch, target, next_action):
+    flags_path = tmp_path / "flags.csv"
+    monkeypatch.setattr(game_ui, "append_flag", partial(append_flag, path=flags_path))
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.select_slider(key="setup_target").set_value(target).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    game = app.session_state["game_state"]
+    seat = game.active_seat_index
+    flagged_id = game.active_card["id"]
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+    assert game.phase == ("complete" if target == 1 else "revealed")
+    next(button for button in app.button if button.label == "Flag this card").click().run()
+
+    app.text_area[0].set_value("Incorrect year")
+    next(button for button in app.button if button.label == "Save flag").click().run()
+
+    assert not app.exception
+    assert game.phase == "revealed"
+    assert game.winner_index is None
+    assert not game.active_seat.cards
+    assert not game.attempts
+    assert read_flags(flags_path)[0]["outcome"] == "correct"
+    assert any("Card flagged and removed" in item.value for item in app.markdown)
+    assert not any(button.label == "Flag this card" for button in app.button)
+    same = next(button for button in app.button if button.label == "Same team plays again")
+    next_team = next(button for button in app.button if button.label == "Next team")
+    assert same.proto.type == "primary"
+    assert next_team.proto.type == "secondary"
+
+    next(button for button in app.button if button.label == next_action).click().run()
+    assert not app.exception
+    assert game.active_seat_index == (seat if target == 1 else (seat + 1) % len(game.seats))
+    assert game.active_card["id"] != flagged_id
+    assert game.phase == "playing"
+
+
+def test_failed_flag_save_keeps_game_unchanged(tmp_path, monkeypatch):
+    flags_path = tmp_path / "flags.csv"
+    monkeypatch.setattr(game_ui, "append_flag", partial(append_flag, path=flags_path))
+    app = AppTest.from_file(str(APP_PATH)).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+    game = app.session_state["game_state"]
+    next(button for button in app.button if button.label == "Flag this card").click().run()
+    next(button for button in app.button if button.label == "Save flag").click().run()
+
+    assert not app.exception
+    assert app.error
+    assert game.phase == "revealed"
+    assert len(game.active_seat.cards) == 1
+    assert len(game.attempts) == 1
+    assert not flags_path.exists()
 
 
 def test_death_metal_game_starts_with_track_qr_cards():
