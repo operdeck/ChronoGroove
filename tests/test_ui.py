@@ -77,11 +77,28 @@ def test_news_game_starts_reveals_and_offers_a_flag_dialog():
 
     assert app.session_state["game_state"].phase == "revealed"
     assert any("Correct." in markdown.value for markdown in app.markdown)
-    assert "Flag this card" in [button.label for button in app.button]
+    assert [[button.label for button in column.button] for column in app.get("column")[:3]] == [
+        ["Same team plays again"],
+        ["Next team"],
+        ["Flag this card"],
+    ]
 
     next(button for button in app.button if button.label == "Flag this card").click().run()
 
     assert any("What is wrong with this card?" in area.label for area in app.text_area)
+
+
+def test_solo_turn_and_flag_share_the_action_row():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.selectbox(key="setup_seat_count").set_value(1).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+
+    assert not app.exception
+    assert [[button.label for button in column.button] for column in app.get("column")[:2]] == [
+        ["Next turn"],
+        ["Flag this card"],
+    ]
 
 
 @pytest.mark.parametrize(("target", "next_action"), [(1, "Same team plays again"), (8, "Next team")])
@@ -108,6 +125,7 @@ def test_flagging_card_voids_attempt_and_prioritizes_same_team(tmp_path, monkeyp
     assert not game.attempts
     assert read_flags(flags_path)[0]["outcome"] == "correct"
     assert any("Card flagged and removed" in item.value for item in app.markdown)
+    assert app.get("component_instance")
     assert not any(button.label == "Flag this card" for button in app.button)
     same = next(button for button in app.button if button.label == "Same team plays again")
     next_team = next(button for button in app.button if button.label == "Next team")

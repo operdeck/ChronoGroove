@@ -42,7 +42,7 @@ The app records the deck, card, year, original reveal outcome, reason, and times
 
 After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, recording information where available, and the track's Spotify Code for scanning in the Spotify app. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck. Before reveal, a music card's question side shows the QRSong QR code; news cards show their question and no code.
 
-Keep the instruction and reveal result in one persistent status area above the active timeline. The instruction reads "Scan the track…" for music and "Read the question…" for news. The status should always occupy the same space so the primary action buttons do not move between playing and revealed states.
+Keep the instruction and reveal result in one persistent status area above the active timeline. The instruction reads "Scan the track…" for music and "Read the question…" for news. The status and active timeline should occupy the same space so the primary action buttons do not move between playing and revealed states, including when a flagged card leaves the timeline empty. Put the flag action on the same row as the turn controls.
 
 ## Placement and scoring
 

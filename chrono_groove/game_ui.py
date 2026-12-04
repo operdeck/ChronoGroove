@@ -87,6 +87,15 @@ GAME_STYLES = """
 @media (max-width: 600px) {
   .game-status { min-height: 4.6rem; align-items: flex-start; }
 }
+@media (max-width: 640px) {
+  .st-key-turn_actions [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; gap: .35rem; }
+  .st-key-turn_actions [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 0; }
+  .st-key-turn_actions [data-testid="stColumn"]:first-child { flex-grow: 1.6; }
+  .st-key-turn_actions [data-testid="stButton"] button { font-size: .75rem; padding-left: .3rem; padding-right: .3rem; }
+  .st-key-turn_actions [data-testid="stButton"] button * { white-space: normal !important; }
+  .st-key-turn_actions [data-testid="stButton"] button,
+  .st-key-reveal_action [data-testid="stButton"] button { min-height: 3.55rem; }
+}
 """
 
 
@@ -460,9 +469,10 @@ def _render_active_turn(game: GameState) -> None:
     if isinstance(proposed_index, int) and not isinstance(proposed_index, bool):
         set_insertion_index(game, proposed_index)
 
-    if st.button("Reveal card", type="primary", use_container_width=True):
-        reveal_card(game)
-        st.rerun()
+    with st.container(key="reveal_action"):
+        if st.button("Reveal card", type="primary", use_container_width=True):
+            reveal_card(game)
+            st.rerun()
 
 
 def _render_revealed_turn(game: GameState) -> None:
@@ -475,26 +485,26 @@ def _render_revealed_turn(game: GameState) -> None:
         highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
         highlight_status=highlight_status,
     )
-    if not game.last_flagged and st.button("Flag this card", type="secondary", use_container_width=True):
-        st.session_state.flag_dialog_open = True
-        st.rerun()
-    if len(game.seats) == 1:
-        if st.button("Next turn", type="primary"):
-            st.session_state.pop("flag_dialog_open", None)
-            advance_turn(game)
+    with st.container(key="turn_actions"):
+        if len(game.seats) == 1:
+            next_turn_column, flag_column = st.columns(2)
+            if next_turn_column.button("Next turn", type="primary"):
+                st.session_state.pop("flag_dialog_open", None)
+                advance_turn(game)
+                st.rerun()
+        else:
+            same_team_column, next_team_column, flag_column = st.columns(3)
+            if same_team_column.button("Same team plays again", type="primary" if game.last_flagged else "secondary"):
+                st.session_state.pop("flag_dialog_open", None)
+                advance_turn(game, same_seat=True)
+                st.rerun()
+            if next_team_column.button("Next team", type="secondary" if game.last_flagged else "primary"):
+                st.session_state.pop("flag_dialog_open", None)
+                advance_turn(game)
+                st.rerun()
+        if not game.last_flagged and flag_column.button("Flag this card"):
+            st.session_state.flag_dialog_open = True
             st.rerun()
-        _render_flag_dialog(game)
-        return
-
-    same_team_column, next_team_column = st.columns(2)
-    if same_team_column.button("Same team plays again", type="primary" if game.last_flagged else "secondary"):
-        st.session_state.pop("flag_dialog_open", None)
-        advance_turn(game, same_seat=True)
-        st.rerun()
-    if next_team_column.button("Next team", type="secondary" if game.last_flagged else "primary"):
-        st.session_state.pop("flag_dialog_open", None)
-        advance_turn(game)
-        st.rerun()
     _render_flag_dialog(game)
 
 
@@ -581,7 +591,9 @@ def _render_full_timeline(
     highlight_id: str | None = None,
     highlight_status: str | None = None,
 ) -> None:
-    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id, highlight_status=highlight_status)
+    _render_read_only_timeline(
+        cards, key=key, highlight_id=highlight_id, highlight_status=highlight_status, keep_empty=True
+    )
 
 
 def _render_read_only_timeline(
@@ -590,8 +602,9 @@ def _render_read_only_timeline(
     key: str,
     highlight_id: str | None = None,
     highlight_status: str | None = None,
+    keep_empty: bool = False,
 ) -> None:
-    if not cards:
+    if not cards and not keep_empty:
         return
     timeline_placement(
         [timeline_card_payload(card) for card in cards],
