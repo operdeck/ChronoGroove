@@ -16,6 +16,7 @@ from chrono_groove.game import (
     reveal_card,
     restart_game,
     set_insertion_index,
+    void_flagged_attempt,
 )
 from chrono_groove.game_ui import (
     _missed_cards_markup,
@@ -238,6 +239,48 @@ def test_winning_card_keeps_its_highlight_on_the_completion_screen():
     assert game.phase == "complete"
     assert correct_reveal_highlight_id(game) == "winner"
     assert incorrect_reveal_highlight_id(game) is None
+
+
+@pytest.mark.parametrize(("correct", "winning"), [(True, False), (False, False), (True, True)])
+def test_flagging_voids_the_attempt_and_its_timeline_and_score(correct, winning):
+    existing = card("existing", 1700)
+    game = game_with([GameSeat("A", [existing]), GameSeat("B")], target=2 if winning else 8)
+    game.active_card = card("flagged", 1800 if correct else 1600)
+    game.insertion_index = 1
+    game.attempts.append(GameAttempt(1, card("previous", 1600), False, 0))
+    assert reveal_card(game) is correct
+
+    void_flagged_attempt(game)
+
+    assert game.phase == "revealed"
+    assert game.winner_index is None
+    assert game.last_correct is None
+    assert game.last_flagged
+    assert game.active_seat.cards == [existing]
+    assert revealed_timeline_cards(game) == [existing]
+    assert [attempt.card["id"] for attempt in game.attempts] == ["previous"]
+    assert correct_reveal_highlight_id(game) is None
+    assert incorrect_reveal_highlight_id(game) is None
+    with pytest.raises(ValueError):
+        void_flagged_attempt(game)
+
+    advance_turn(game, same_seat=True)
+    assert game.active_seat_index == 0
+    assert game.active_card["id"] == "next"
+    assert not game.last_flagged
+
+
+def test_flagged_last_card_ends_without_winner_on_advance():
+    game = game_with([GameSeat("A")], target=1)
+    game.draw_pile.clear()
+    reveal_card(game)
+    void_flagged_attempt(game)
+
+    advance_turn(game, same_seat=True)
+
+    assert game.phase == "ended"
+    assert game.end_reason == "deck_exhausted"
+    assert game.winner_index is None
 
 
 def test_restart_clears_attempt_history_and_scores():

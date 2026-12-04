@@ -21,13 +21,13 @@ The app includes its built timeline component; Node.js is only needed when rebui
 
 ## How a turn works
 
-1. Use the setup sidebar to choose 1 to 5 teams and a target score. On the setup page, choose the **Source** (classical playlist, popular playlist, or news collection), name the teams, then start the game.
+1. On the setup page, choose the **Source** (classical playlist, popular playlist, or news collection), 1 to 5 teams and a target score, then name the teams and start the game.
 2. For a music deck, scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), a Spotify QR player, and listen to the track. For the news deck, read the question on the shared screen; there is no audio and no QR before reveal.
 3. Place the hidden card in the timeline, then reveal it.
 4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card stays in that team's timeline with a red cross and outline until the next turn, without joining the collection. The first team to reach the target wins.
 5. The instruction and reveal result share one fixed status area, so the action buttons stay in place between playing and revealed states.
-6. Accepted cards add notes to your team's staff score, and each score lists that team's won and lost cards. When the game ends, results show every team's correct and missed cards with a practice suggestion.
-7. If a revealed card looks wrong, choose **Flag this card**, enter a brief reason in the dialog, and save. The flag is recorded and the card is excluded from future games until it is groomed.
+6. Accepted cards add notes to your team's staff score, with a treble clef, skull, or megaphone for the deck's family. Each score lists that team's won and lost cards. When the game ends, results show every team's correct and missed cards with a practice suggestion.
+7. If a revealed card looks wrong, choose **Flag this card**, enter a brief reason in the dialog, and save. Its attempt and any point are removed, and the same team is encouraged to play again. A winning card can also be flagged, revoking the win. The card is excluded from future games until it is groomed.
 
 The app does not play audio. Before reveal, a music card shows the QRSong QR code. After reveal it shows the track's Spotify Code; revealed news cards flip between details and their primary-source QR code.
 

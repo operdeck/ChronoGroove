@@ -1,6 +1,11 @@
+from functools import partial
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
+
+import chrono_groove.game_ui as game_ui
+from chrono_groove.flags import append_flag, read_flags
 
 
 APP_PATH = Path(__file__).parents[1] / "app.py"
@@ -13,8 +18,11 @@ def _source_selectbox(app: AppTest):
 def test_app_opens_on_game_setup_with_source_selection():
     app = AppTest.from_file(str(APP_PATH)).run()
 
-    assert [selectbox.label for selectbox in app.sidebar.selectbox] == ["Teams"]
-    assert [slider.label for slider in app.sidebar.select_slider] == ["Cards to win"]
+    assert not app.exception
+    assert [selectbox.label for selectbox in app.main.selectbox] == ["Source", "Teams"]
+    assert [slider.label for slider in app.main.select_slider] == ["Cards to win"]
+    assert not app.sidebar.selectbox
+    assert not app.sidebar.select_slider
     assert [field.label for field in app.text_input] == ["Seat 1", "Seat 2"]
     assert "Start game" in [button.label for button in app.button]
     assert not app.sidebar.button
@@ -29,11 +37,30 @@ def test_app_opens_on_game_setup_with_source_selection():
 
 def test_setup_controls_team_count_and_target():
     app = AppTest.from_file(str(APP_PATH)).run()
-    app.sidebar.selectbox[0].set_value(3).run()
-    app.sidebar.select_slider[0].set_value(10).run()
+    app.selectbox(key="setup_seat_count").set_value(3).run()
+    app.select_slider(key="setup_target").set_value(10).run()
 
     assert [field.label for field in app.text_input] == ["Seat 1", "Seat 2", "Seat 3"]
-    assert any("3 teams · target 10 cards" in caption.value for caption in app.caption)
+    app.text_input[0].set_value("The first team")
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    assert not app.exception
+    game = app.session_state["game_state"]
+    assert len(game.seats) == 3
+    assert game.seats[0].name == "The first team"
+    assert game.target == 10
+    assert not app.selectbox
+    assert not app.select_slider
+
+    next(button for button in app.button if button.label == "Restart Game").click().run()
+    next(button for button in app.button if button.label == "Confirm restart").click().run()
+
+    assert not app.exception
+    restarted = app.session_state["game_state"]
+    assert len(restarted.seats) == 3
+    assert restarted.seats[0].name == "The first team"
+    assert restarted.target == 10
+    assert restarted.deck_id == game.deck_id
 
 
 def test_news_game_starts_reveals_and_offers_a_flag_dialog():
@@ -50,11 +77,105 @@ def test_news_game_starts_reveals_and_offers_a_flag_dialog():
 
     assert app.session_state["game_state"].phase == "revealed"
     assert any("Correct." in markdown.value for markdown in app.markdown)
-    assert "Flag this card" in [button.label for button in app.button]
+    assert [[button.label for button in column.button] for column in app.get("column")[:3]] == [
+        ["Same team plays again"],
+        ["Next team"],
+        ["Flag this card"],
+    ]
 
     next(button for button in app.button if button.label == "Flag this card").click().run()
 
     assert any("What is wrong with this card?" in area.label for area in app.text_area)
+
+
+def test_solo_turn_and_flag_share_the_action_row():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.selectbox(key="setup_seat_count").set_value(1).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+
+    assert not app.exception
+    assert [[button.label for button in column.button] for column in app.get("column")[:2]] == [
+        ["Next turn"],
+        ["Flag this card"],
+    ]
+
+
+@pytest.mark.parametrize(("target", "next_action"), [(1, "Same team plays again"), (8, "Next team")])
+def test_flagging_card_voids_attempt_and_prioritizes_same_team(tmp_path, monkeypatch, target, next_action):
+    flags_path = tmp_path / "flags.csv"
+    monkeypatch.setattr(game_ui, "append_flag", partial(append_flag, path=flags_path))
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.select_slider(key="setup_target").set_value(target).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    game = app.session_state["game_state"]
+    seat = game.active_seat_index
+    flagged_id = game.active_card["id"]
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+    assert game.phase == ("complete" if target == 1 else "revealed")
+    next(button for button in app.button if button.label == "Flag this card").click().run()
+
+    app.text_area[0].set_value("Incorrect year")
+    next(button for button in app.button if button.label == "Save flag").click().run()
+
+    assert not app.exception
+    assert game.phase == "revealed"
+    assert game.winner_index is None
+    assert not game.active_seat.cards
+    assert not game.attempts
+    assert read_flags(flags_path)[0]["outcome"] == "correct"
+    assert any("Card flagged and removed" in item.value for item in app.markdown)
+    assert app.get("component_instance")
+    assert not any(button.label == "Flag this card" for button in app.button)
+    same = next(button for button in app.button if button.label == "Same team plays again")
+    next_team = next(button for button in app.button if button.label == "Next team")
+    assert same.proto.type == "primary"
+    assert next_team.proto.type == "secondary"
+
+    next(button for button in app.button if button.label == next_action).click().run()
+    assert not app.exception
+    assert game.active_seat_index == (seat if target == 1 else (seat + 1) % len(game.seats))
+    assert game.active_card["id"] != flagged_id
+    assert game.phase == "playing"
+
+
+def test_failed_flag_save_keeps_game_unchanged(tmp_path, monkeypatch):
+    flags_path = tmp_path / "flags.csv"
+    monkeypatch.setattr(game_ui, "append_flag", partial(append_flag, path=flags_path))
+    app = AppTest.from_file(str(APP_PATH)).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+    game = app.session_state["game_state"]
+    next(button for button in app.button if button.label == "Flag this card").click().run()
+    next(button for button in app.button if button.label == "Save flag").click().run()
+
+    assert not app.exception
+    assert app.error
+    assert game.phase == "revealed"
+    assert len(game.active_seat.cards) == 1
+    assert len(game.attempts) == 1
+    assert not flags_path.exists()
+
+
+@pytest.mark.parametrize(
+    ("deck_id", "symbol"),
+    [
+        ("npo_klassiek_top_400_2025", "treble clef"),
+        ("death_metal_top_100", "skull"),
+        ("historie_1970_2026", "megaphone"),
+    ],
+)
+def test_score_staff_uses_deck_family_symbol_and_keeps_notes(deck_id, symbol):
+    app = AppTest.from_file(str(APP_PATH)).run()
+    _source_selectbox(app).set_value(deck_id).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+
+    assert not app.exception
+    score = next(item.value for item in app.markdown if 'class="scoreboard"' in item.value)
+    assert f'aria-label="1 note on a staff with {symbol}"' in score
+    assert f'aria-label="0 notes on a staff with {symbol}"' in score
+    assert score.count('class="score-note"') == 1
 
 
 def test_death_metal_game_starts_with_track_qr_cards():

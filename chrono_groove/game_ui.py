@@ -18,6 +18,7 @@ from .game import (
     reveal_card,
     restart_game,
     set_insertion_index,
+    void_flagged_attempt,
 )
 from .timeline_placement import timeline_placement
 
@@ -86,6 +87,15 @@ GAME_STYLES = """
 @media (max-width: 600px) {
   .game-status { min-height: 4.6rem; align-items: flex-start; }
 }
+@media (max-width: 640px) {
+  .st-key-turn_actions [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; gap: .35rem; }
+  .st-key-turn_actions [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 0; }
+  .st-key-turn_actions [data-testid="stColumn"]:first-child { flex-grow: 1.6; }
+  .st-key-turn_actions [data-testid="stButton"] button { font-size: .75rem; padding-left: .3rem; padding-right: .3rem; }
+  .st-key-turn_actions [data-testid="stButton"] button * { white-space: normal !important; }
+  .st-key-turn_actions [data-testid="stButton"] button,
+  .st-key-reveal_action [data-testid="stButton"] button { min-height: 3.55rem; }
+}
 """
 
 
@@ -108,7 +118,7 @@ _C_MAJOR_NOTES = (
 )
 
 
-def _score_staff_svg(count: int) -> str:
+def _score_staff_svg(count: int, family: str = "classical") -> str:
     """Draw one fixed ascending C-major note per accepted card, C4 to C6."""
     shown = max(0, min(count, len(_C_MAJOR_NOTES)))
     width = 260
@@ -116,12 +126,38 @@ def _score_staff_svg(count: int) -> str:
     x_start, x_end = 64, 242
     x_step = (x_end - x_start) / (len(_C_MAJOR_NOTES) - 1)
     note_label = "note" if shown == 1 else "notes"
+    symbols = {
+        "classical": (
+            "treble clef",
+            '<text class="score-clef" x="16" y="69" aria-hidden="true">\U0001D11E</text>',
+        ),
+        "popular": (
+            "skull",
+            '<g class="score-symbol" aria-hidden="true" transform="translate(15 25)">'
+            '<path fill="#52605a" d="M18 0C8 0 2 6 2 15c0 6 3 10 7 12v5h18v-5c4-2 7-6 7-12C34 6 28 0 18 0Z"/>'
+            '<circle cx="11" cy="16" r="3.3" fill="#fffaf3"/>'
+            '<circle cx="25" cy="16" r="3.3" fill="#fffaf3"/>'
+            '<path d="M18 19l-2 4h4zM12 28h12M15 27v5m6-5v5" fill="#fffaf3" stroke="#fffaf3" stroke-width="1.3"/>'
+            '</g>',
+        ),
+        "news": (
+            "megaphone",
+            '<g class="score-symbol" aria-hidden="true" transform="translate(15 25)" '
+            'stroke="#52605a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M3 13h7L29 5v25L10 22H3z" fill="#52605a"/>'
+            '<path d="M10 22l3 10h6l-3-8" fill="#52605a"/>'
+            '<path d="M10 13v9" fill="none" stroke="#fffaf3"/>'
+            '<path d="M34 10l3-3M35 17h4M34 24l3 3" fill="none"/>'
+            '</g>',
+        ),
+    }
+    symbol_label, symbol = symbols[family]
     parts = [
-        f'<svg class="score-staff" viewBox="0 0 {width} 84" role="img" aria-label="{shown} {note_label} on a treble staff">',
+        f'<svg class="score-staff" viewBox="0 0 {width} 84" role="img" aria-label="{shown} {note_label} on a staff with {symbol_label}">',
         f"<title>{shown} of {len(_C_MAJOR_NOTES)} notes</title>",
     ]
     parts.extend(f'<line x1="14" y1="{y}" x2="246" y2="{y}" />' for y in staff_y)
-    parts.append('<text class="score-clef" x="16" y="69" aria-hidden="true">\U0001D11E</text>')
+    parts.append(symbol)
     for index, (name, y) in enumerate(_C_MAJOR_NOTES[:shown]):
         x = x_start + index * x_step
         if name in {"C4", "C6"}:
@@ -173,6 +209,7 @@ def _score_card_lists(game: GameState, seat_index: int) -> str:
 def render_team_scores(game: GameState) -> None:
     """Show every seat's accepted-card count as an ascending note sequence."""
     teams = []
+    family = DECKS[game.deck_id or DEFAULT_DECK_ID].family
     for index, seat in enumerate(game.seats):
         count = len(seat.cards)
         active = index == game.active_seat_index
@@ -181,7 +218,7 @@ def render_team_scores(game: GameState) -> None:
             f'<div class="score-team{" active" if active else ""}">'
             f'<div class="score-team-header"><div class="score-name">{escape(seat.name)}{badge}</div>'
             f'<div class="score-count">{count} <span class="score-target">/ {game.target}</span></div></div>'
-            f"{_score_staff_svg(count)}{_score_card_lists(game, index)}</div>"
+            f"{_score_staff_svg(count, family)}{_score_card_lists(game, index)}</div>"
         )
     st.markdown(
         '<div class="scoreboard"><div class="scoreboard-heading">Team scores '
@@ -301,7 +338,9 @@ def _render_results(game: GameState) -> None:
 def _render_game_status(game: GameState | None) -> None:
     """Render the persistent instruction/result line above the active timeline."""
     if game is None:
-        text, tone = "Choose teams and target in the sidebar, then start the game.", ""
+        text, tone = "Choose your source, teams, and target, then start the game.", ""
+    elif game.phase == "revealed" and game.last_flagged:
+        text, tone = "Card flagged and removed. The same team can play again.", ""
     elif game.phase == "playing":
         if game.active_card.get("kind") == "news":
             text = "Read the question, place the hidden card, then reveal its year."
@@ -340,8 +379,7 @@ def render_game_view() -> None:
         if notice:
             st.info(notice)
         if game is None:
-            seat_count, target = _render_setup_sidebar()
-            _render_setup(seat_count, target)
+            _render_setup()
             return
 
         if game.phase == "playing":
@@ -359,31 +397,11 @@ def render_game_view() -> None:
         _render_game_controls(game)
 
 
-def _render_setup_sidebar() -> tuple[int, int]:
-    with st.sidebar:
-        st.header("Game setup")
-        seat_count = st.selectbox(
-            "Teams",
-            range(1, MAX_SEATS + 1),
-            index=1,
-            key="setup_seat_count",
-        )
-        target = st.select_slider(
-            "Cards to win",
-            options=range(1, MAX_TARGET + 1),
-            value=8,
-            key="setup_target",
-        )
-        st.caption("Team names are assigned on the setup page.")
-    return seat_count, target
-
-
-def _render_setup(seat_count: int, target: int) -> None:
+def _render_setup() -> None:
     deck_ids = tuple(DECKS)
     deck_id = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
     if deck_id not in DECKS:
         deck_id = DEFAULT_DECK_ID
-    st.caption(f"{seat_count} teams · target {target} cards")
     deck_id = st.selectbox(
         "Source",
         deck_ids,
@@ -392,6 +410,21 @@ def _render_setup(seat_count: int, target: int) -> None:
         key="setup_deck_id",
     )
     st.caption(DECKS[deck_id].description)
+    teams_column, target_column = st.columns(2)
+    with teams_column:
+        seat_count = st.selectbox(
+            "Teams",
+            range(1, MAX_SEATS + 1),
+            index=1,
+            key="setup_seat_count",
+        )
+    with target_column:
+        target = st.select_slider(
+            "Cards to win",
+            options=range(1, MAX_TARGET + 1),
+            value=8,
+            key="setup_target",
+        )
     with st.form("game_setup"):
         st.subheader("Team names")
         names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
@@ -436,9 +469,10 @@ def _render_active_turn(game: GameState) -> None:
     if isinstance(proposed_index, int) and not isinstance(proposed_index, bool):
         set_insertion_index(game, proposed_index)
 
-    if st.button("Reveal card", type="primary", use_container_width=True):
-        reveal_card(game)
-        st.rerun()
+    with st.container(key="reveal_action"):
+        if st.button("Reveal card", type="primary", use_container_width=True):
+            reveal_card(game)
+            st.rerun()
 
 
 def _render_revealed_turn(game: GameState) -> None:
@@ -451,26 +485,26 @@ def _render_revealed_turn(game: GameState) -> None:
         highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
         highlight_status=highlight_status,
     )
-    if st.button("Flag this card", type="secondary", use_container_width=True):
-        st.session_state.flag_dialog_open = True
-        st.rerun()
-    if len(game.seats) == 1:
-        if st.button("Next turn", type="primary"):
-            st.session_state.pop("flag_dialog_open", None)
-            advance_turn(game)
+    with st.container(key="turn_actions"):
+        if len(game.seats) == 1:
+            next_turn_column, flag_column = st.columns(2)
+            if next_turn_column.button("Next turn", type="primary"):
+                st.session_state.pop("flag_dialog_open", None)
+                advance_turn(game)
+                st.rerun()
+        else:
+            same_team_column, next_team_column, flag_column = st.columns(3)
+            if same_team_column.button("Same team plays again", type="primary" if game.last_flagged else "secondary"):
+                st.session_state.pop("flag_dialog_open", None)
+                advance_turn(game, same_seat=True)
+                st.rerun()
+            if next_team_column.button("Next team", type="secondary" if game.last_flagged else "primary"):
+                st.session_state.pop("flag_dialog_open", None)
+                advance_turn(game)
+                st.rerun()
+        if not game.last_flagged and flag_column.button("Flag this card"):
+            st.session_state.flag_dialog_open = True
             st.rerun()
-        _render_flag_dialog(game)
-        return
-
-    same_team_column, next_team_column = st.columns(2)
-    if same_team_column.button("Same team plays again"):
-        st.session_state.pop("flag_dialog_open", None)
-        advance_turn(game, same_seat=True)
-        st.rerun()
-    if next_team_column.button("Next team", type="primary"):
-        st.session_state.pop("flag_dialog_open", None)
-        advance_turn(game)
-        st.rerun()
     _render_flag_dialog(game)
 
 
@@ -504,9 +538,11 @@ def _render_flag_dialog(game: GameState) -> None:
             except ValueError as error:
                 st.error(str(error))
                 return
+            void_flagged_attempt(game)
             st.session_state.pop("flag_dialog_open", None)
             st.session_state["flag_notice"] = (
-                f"Flagged “{card_title(card)}”. It will not appear in future games until it is groomed."
+                f"Flagged “{card_title(card)}” and removed its attempt. "
+                "It will not appear in future games until it is groomed."
             )
             st.rerun()
 
@@ -529,7 +565,7 @@ def incorrect_reveal_highlight_id(game: GameState) -> str | None:
 
 def revealed_timeline_cards(game: GameState) -> list[dict]:
     """Return the accepted timeline, plus the attempted card at its position after a miss."""
-    if game.phase != "revealed" or game.last_correct:
+    if game.phase != "revealed" or game.last_correct is not False:
         return game.active_seat.cards
     cards = list(game.active_seat.cards)
     cards.insert(game.insertion_index, game.active_card)
@@ -537,6 +573,10 @@ def revealed_timeline_cards(game: GameState) -> list[dict]:
 
 
 def _render_complete_game(game: GameState) -> None:
+    if st.button("Flag this card", type="secondary"):
+        st.session_state.flag_dialog_open = True
+        st.rerun()
+    _render_flag_dialog(game)
     _render_results(game)
 
 
@@ -551,7 +591,9 @@ def _render_full_timeline(
     highlight_id: str | None = None,
     highlight_status: str | None = None,
 ) -> None:
-    _render_read_only_timeline(cards, key=key, highlight_id=highlight_id, highlight_status=highlight_status)
+    _render_read_only_timeline(
+        cards, key=key, highlight_id=highlight_id, highlight_status=highlight_status, keep_empty=True
+    )
 
 
 def _render_read_only_timeline(
@@ -560,8 +602,9 @@ def _render_read_only_timeline(
     key: str,
     highlight_id: str | None = None,
     highlight_status: str | None = None,
+    keep_empty: bool = False,
 ) -> None:
-    if not cards:
+    if not cards and not keep_empty:
         return
     timeline_placement(
         [timeline_card_payload(card) for card in cards],
