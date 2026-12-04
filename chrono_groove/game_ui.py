@@ -109,7 +109,7 @@ _C_MAJOR_NOTES = (
 )
 
 
-def _score_staff_svg(count: int) -> str:
+def _score_staff_svg(count: int, family: str = "classical") -> str:
     """Draw one fixed ascending C-major note per accepted card, C4 to C6."""
     shown = max(0, min(count, len(_C_MAJOR_NOTES)))
     width = 260
@@ -117,12 +117,38 @@ def _score_staff_svg(count: int) -> str:
     x_start, x_end = 64, 242
     x_step = (x_end - x_start) / (len(_C_MAJOR_NOTES) - 1)
     note_label = "note" if shown == 1 else "notes"
+    symbols = {
+        "classical": (
+            "treble clef",
+            '<text class="score-clef" x="16" y="69" aria-hidden="true">\U0001D11E</text>',
+        ),
+        "popular": (
+            "skull",
+            '<g class="score-symbol" aria-hidden="true" transform="translate(15 25)">'
+            '<path fill="#52605a" d="M18 0C8 0 2 6 2 15c0 6 3 10 7 12v5h18v-5c4-2 7-6 7-12C34 6 28 0 18 0Z"/>'
+            '<circle cx="11" cy="16" r="3.3" fill="#fffaf3"/>'
+            '<circle cx="25" cy="16" r="3.3" fill="#fffaf3"/>'
+            '<path d="M18 19l-2 4h4zM12 28h12M15 27v5m6-5v5" fill="#fffaf3" stroke="#fffaf3" stroke-width="1.3"/>'
+            '</g>',
+        ),
+        "news": (
+            "megaphone",
+            '<g class="score-symbol" aria-hidden="true" transform="translate(15 25)" '
+            'stroke="#52605a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M3 13h7L29 5v25L10 22H3z" fill="#52605a"/>'
+            '<path d="M10 22l3 10h6l-3-8" fill="#52605a"/>'
+            '<path d="M10 13v9" fill="none" stroke="#fffaf3"/>'
+            '<path d="M34 10l3-3M35 17h4M34 24l3 3" fill="none"/>'
+            '</g>',
+        ),
+    }
+    symbol_label, symbol = symbols[family]
     parts = [
-        f'<svg class="score-staff" viewBox="0 0 {width} 84" role="img" aria-label="{shown} {note_label} on a treble staff">',
+        f'<svg class="score-staff" viewBox="0 0 {width} 84" role="img" aria-label="{shown} {note_label} on a staff with {symbol_label}">',
         f"<title>{shown} of {len(_C_MAJOR_NOTES)} notes</title>",
     ]
     parts.extend(f'<line x1="14" y1="{y}" x2="246" y2="{y}" />' for y in staff_y)
-    parts.append('<text class="score-clef" x="16" y="69" aria-hidden="true">\U0001D11E</text>')
+    parts.append(symbol)
     for index, (name, y) in enumerate(_C_MAJOR_NOTES[:shown]):
         x = x_start + index * x_step
         if name in {"C4", "C6"}:
@@ -174,6 +200,7 @@ def _score_card_lists(game: GameState, seat_index: int) -> str:
 def render_team_scores(game: GameState) -> None:
     """Show every seat's accepted-card count as an ascending note sequence."""
     teams = []
+    family = DECKS[game.deck_id or DEFAULT_DECK_ID].family
     for index, seat in enumerate(game.seats):
         count = len(seat.cards)
         active = index == game.active_seat_index
@@ -182,7 +209,7 @@ def render_team_scores(game: GameState) -> None:
             f'<div class="score-team{" active" if active else ""}">'
             f'<div class="score-team-header"><div class="score-name">{escape(seat.name)}{badge}</div>'
             f'<div class="score-count">{count} <span class="score-target">/ {game.target}</span></div></div>'
-            f"{_score_staff_svg(count)}{_score_card_lists(game, index)}</div>"
+            f"{_score_staff_svg(count, family)}{_score_card_lists(game, index)}</div>"
         )
     st.markdown(
         '<div class="scoreboard"><div class="scoreboard-heading">Team scores '

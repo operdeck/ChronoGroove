@@ -64,7 +64,7 @@ Keep the instruction and reveal result in one persistent status area above the a
 
 ## Scores and results
 
-- During play, show every seat's score together under the main action: name, accepted cards versus target, a small treble-clef staff, and compact won and lost card lists. Do not repeat the accepted count in the card lists.
+- During play, show every seat's score together under the main action: name, accepted cards versus target, a small note staff, and compact won and lost card lists. The staff uses a treble clef for classical decks, a skull for popular music, and a megaphone for news. Do not repeat the accepted count in the card lists.
 - Keep the won and lost card lists under the staff so they stay with their score indicator. Use fixed-height or single-line lists on shorter screens to limit page scrolling.
 - Each accepted card adds the next note in a fixed ascending C-major sequence, C4 to C6 for the 15-card maximum. Missed cards add no note. The notes are illustrative and imply no rhythm or audio.
 - Use columns on wider screens and stack the score cards on narrow screens. Mark the seat whose turn is active.

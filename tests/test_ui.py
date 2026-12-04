@@ -139,6 +139,27 @@ def test_failed_flag_save_keeps_game_unchanged(tmp_path, monkeypatch):
     assert not flags_path.exists()
 
 
+@pytest.mark.parametrize(
+    ("deck_id", "symbol"),
+    [
+        ("npo_klassiek_top_400_2025", "treble clef"),
+        ("death_metal_top_100", "skull"),
+        ("historie_1970_2026", "megaphone"),
+    ],
+)
+def test_score_staff_uses_deck_family_symbol_and_keeps_notes(deck_id, symbol):
+    app = AppTest.from_file(str(APP_PATH)).run()
+    _source_selectbox(app).set_value(deck_id).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+
+    assert not app.exception
+    score = next(item.value for item in app.markdown if 'class="scoreboard"' in item.value)
+    assert f'aria-label="1 note on a staff with {symbol}"' in score
+    assert f'aria-label="0 notes on a staff with {symbol}"' in score
+    assert score.count('class="score-note"') == 1
+
+
 def test_death_metal_game_starts_with_track_qr_cards():
     app = AppTest.from_file(str(APP_PATH)).run()
     _source_selectbox(app).set_value("death_metal_top_100").run()
