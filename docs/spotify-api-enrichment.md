@@ -4,7 +4,7 @@ Running the app does not require Spotify credentials. The enrichment scripts use
 
 ## Create Spotify credentials
 
-1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard). A placeholder redirect URI such as `http://localhost:8888/callback` is sufficient; these scripts do not ask anyone to log in.
+1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard). The dashboard demands a redirect URI, but these scripts never log anyone in, so any valid placeholder works: register `http://127.0.0.1:8888/callback`. Spotify only permits plain HTTP on an explicit loopback IP, so `http://localhost:8888/callback` is rejected with "This redirect URI is not secure"; every non-loopback redirect URI has to use `https://`. Keep the port in the registered URI, because the dashboard also refuses a loopback address without one.
 2. Copy the app's **Client ID** and **Client Secret** into environment variables:
 
    ```bash
