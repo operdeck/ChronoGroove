@@ -15,13 +15,12 @@ from .game import (
     advance_turn,
     create_game,
     end_game,
-    reveal_card,
     restart_game,
+    reveal_card,
     set_insertion_index,
     void_flagged_attempt,
 )
 from .timeline_placement import timeline_placement
-
 
 GAME_STYLES = """
 .st-key-game_view [data-testid="stVerticalBlock"] { gap: .4rem; }

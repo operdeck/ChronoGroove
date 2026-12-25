@@ -73,12 +73,14 @@ The published cards are imported from the review issues without editorial source
 ## Development
 
 ```bash
+uv run ruff check .
 uv run pytest
 uv run python scripts/export_qrsong.py --deck-id death_metal_top_100
 uv run python scripts/import_news_candidates.py
 uv run python scripts/publish_news_deck.py --accept-unreviewed
 cd chrono_groove/timeline_component
 npm ci
+npm test
 npm run build
 ```
 

@@ -5,7 +5,6 @@ import csv
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).parents[1]
 if str(ROOT) not in sys.path:  # keep `uv run python scripts/...` working
     sys.path.insert(0, str(ROOT))
@@ -18,7 +17,6 @@ from chrono_groove.news import (  # noqa: E402
     validate_news_records,
     write_news_records,
 )
-
 
 NEWS_DATA_DIR = ROOT / "data" / "historie_1970_2026"
 CANDIDATES_PATH = NEWS_DATA_DIR / "candidates.csv"

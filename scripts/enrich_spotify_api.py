@@ -14,7 +14,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-
 ROOT = Path(__file__).parents[1]
 SPOTIFY_CREDENTIALS_PATH = ROOT / ".spotify_credentials.json"
 TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"

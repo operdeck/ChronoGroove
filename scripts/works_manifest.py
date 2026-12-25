@@ -7,7 +7,6 @@ importers both write this manifest so the app only ever reads one music schema.
 import csv
 from pathlib import Path
 
-
 WORKS_COLUMNS = [
     "id",
     "source_rank",
