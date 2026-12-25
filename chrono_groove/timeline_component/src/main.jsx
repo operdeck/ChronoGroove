@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   DndContext,
@@ -12,9 +12,10 @@ import {
 } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
 import { Streamlit, withStreamlitConnection } from "streamlit-component-lib";
+import { DROP_GAP, measureSlots, nearestSlotCollision, slotIndexFromId } from "./dnd.js";
 import "./style.css";
 
-function TimelineCard({ card, isNew = false, active = false, highlight = null }) {
+function TimelineCard({ card, isNew = false, active = false, highlight = null, shiftClass = "" }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   if (!isNew) {
@@ -46,7 +47,7 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null })
 
     return (
       <article
-        className={`timeline-card revealed-card${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}`}
+        className={`timeline-card revealed-card${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}${shiftClass}`}
         {...interactiveProps}
       >
         <div className="timeline-card-inner">
@@ -115,12 +116,13 @@ function DraggableCard({ children, active }) {
   );
 }
 
-function InsertionSlot({ index, selected }) {
+function InsertionSlot({ index, selected, shiftClass = "" }) {
   const { isOver, setNodeRef } = useDroppable({ id: `slot:${index}` });
   return (
     <div
       ref={setNodeRef}
-      className={`insertion-slot${isOver ? " over" : ""}${selected ? " selected" : ""}`}
+      data-slot-index={index}
+      className={`insertion-slot${isOver ? " over" : ""}${selected ? " selected" : ""}${shiftClass}`}
       aria-label={`Place new card at position ${index + 1}`}
       role="button"
       tabIndex={0}
@@ -143,7 +145,12 @@ function TimelinePlacement({ args }) {
   const highlightId = args.highlight_id == null ? null : String(args.highlight_id);
   const highlightStatus = args.highlight_status === "incorrect" ? "incorrect" : "correct";
   const selectedIndex = Math.min(Math.max(args.selected_index || 0, 0), cards.length);
+  const newCard = args.new_card || {};
   const [localIndex, setLocalIndex] = useState(selectedIndex);
+  const [dragging, setDragging] = useState(false);
+  const [targetSlot, setTargetSlot] = useState(null);
+  const shellRef = useRef(null);
+  const slotMetrics = useRef([]);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 6 } }),
@@ -172,29 +179,81 @@ function TimelinePlacement({ args }) {
     };
   }, [cards.length, isReadOnly]);
 
+  // The gap that opens around the active slot is drawn with transforms only, so
+  // the row never reflows and the dragged card keeps tracking the pointer exactly.
+  const collisionDetection = (event) => nearestSlotCollision(slotMetrics.current, event);
+
+  function handleDragStart() {
+    slotMetrics.current = measureSlots(
+      shellRef.current ? shellRef.current.querySelectorAll(".insertion-slot") : [],
+    );
+    setDragging(true);
+    setTargetSlot(localIndex);
+  }
+
+  function handleDragOver(event) {
+    setTargetSlot(slotIndexFromId(event.over?.id));
+  }
+
   function handleDragEnd(event) {
-    const overId = String(event.over?.id || "");
-    if (overId.startsWith("slot:")) {
-      const index = Number(overId.slice(5));
-      setLocalIndex(index);
-      Streamlit.setComponentValue(index);
-    }
+    const index = slotIndexFromId(event.over?.id);
+    setDragging(false);
+    setTargetSlot(null);
+    slotMetrics.current = [];
+    if (index === null) return;
+    setLocalIndex(index);
+    Streamlit.setComponentValue(index);
+  }
+
+  function handleDragCancel() {
+    setDragging(false);
+    setTargetSlot(null);
+    slotMetrics.current = [];
+  }
+
+  function cardShift(index) {
+    if (!dragging || targetSlot === null) return "";
+    return index < targetSlot ? " drop-before" : " drop-after";
+  }
+
+  function slotShift(index) {
+    if (!dragging || targetSlot === null) return "";
+    if (index < targetSlot) return " drop-before";
+    if (index > targetSlot) return " drop-after";
+    return " drop-target";
   }
 
   return (
-    <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
-      <div className="timeline-shell">
+    <DndContext
+      sensors={sensors}
+      collisionDetection={collisionDetection}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
+    >
+      <div className="timeline-shell" ref={shellRef}>
         <div className="timeline-scroll">
-          <div className="timeline-row">
-            {!isReadOnly && <InsertionSlot index={0} selected={localIndex === 0} />}
+          <div className={`timeline-row${dragging ? " is-dragging" : ""}`} style={{ "--drop-gap": DROP_GAP }}>
+            {!isReadOnly && <InsertionSlot index={0} selected={localIndex === 0} shiftClass={slotShift(0)} />}
             {cards.map((card, index) => (
               <React.Fragment key={card.id}>
-                {!isReadOnly && index === localIndex && <TimelineCard card={args.new_card || {}} isNew active />}
-                <TimelineCard card={card} highlight={highlightId !== null && String(card.id) === highlightId ? highlightStatus : null} />
-                {!isReadOnly && <InsertionSlot index={index + 1} selected={localIndex === index + 1} />}
+                {!isReadOnly && index === localIndex && <TimelineCard card={newCard} isNew active />}
+                <TimelineCard
+                  card={card}
+                  shiftClass={cardShift(index)}
+                  highlight={highlightId !== null && String(card.id) === highlightId ? highlightStatus : null}
+                />
+                {!isReadOnly && (
+                  <InsertionSlot
+                    index={index + 1}
+                    selected={localIndex === index + 1}
+                    shiftClass={slotShift(index + 1)}
+                  />
+                )}
               </React.Fragment>
             ))}
-            {!isReadOnly && cards.length === localIndex && <TimelineCard card={args.new_card || {}} isNew active />}
+            {!isReadOnly && cards.length === localIndex && <TimelineCard card={newCard} isNew active />}
           </div>
         </div>
       </div>

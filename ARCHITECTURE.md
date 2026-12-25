@@ -31,7 +31,7 @@ Deck-specific data stays in the deck directory: reviewed exact Spotify matches l
 The timeline is an isolated Streamlit custom component implemented in React:
 
 - `chrono_groove/timeline_component/src/` contains editable frontend source.
-- Only the newly drawn card is draggable. Existing timeline cards are fixed; insertion slots are drop targets.
+- Only the newly drawn card is draggable. Existing timeline cards are fixed; insertion slots are drop targets. While a card is dragged, `src/dnd.js` resolves the slot nearest the pointer instead of demanding a hit inside the narrow slot, and the row slides apart around that slot with transforms only, so the drop zone gains room without reflowing the row or disturbing the dragged card. Dragging above or below the row proposes no position.
 - The component receives a neutral card payload: `title`, `year`, `meta`, `note`, optional `question`, `qr_code` with a `qr_face` marker, and an optional `spotify_code` image. Music cards show their QRSong QR on the question side and the Spotify Code on the revealed face; news cards show their question instead and put the primary-source QR on the revealed card's flip side.
 - The component returns the selected insertion index through Streamlit's component API. Python validates and commits that proposal on reveal.
 - Clicking a revealed card flips it locally between its details and QR code; this presentation state does not alter game state.
@@ -67,6 +67,7 @@ The news deck is the "Historische gebeurtenissen 1970–2026" collection. `data/
 - Python rule and UI tests: `uv run pytest`
 - Streamlit smoke test: `uv run streamlit run app.py` or the existing `AppTest` pattern in tests.
 - React component build: `cd chrono_groove/timeline_component && npm ci && npm run build`
+- React component logic tests: `cd chrono_groove/timeline_component && npm test`
 - News deck refresh: `uv run python scripts/import_news_candidates.py` then `uv run python scripts/publish_news_deck.py --accept-unreviewed` while the review gate is open; drop the flag once every published card has passed editorial review.
 - Card flags: `uv run python scripts/review_card_flags.py` lists open flags; clear a groomed card with `--clear DECK_ID:CARD_ID --resolution "..."`.
 - Verify actual drag/drop in a browser; a successful bundle build alone does not validate the interaction.
