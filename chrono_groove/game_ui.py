@@ -451,6 +451,21 @@ def _render_turn_heading(game: GameState) -> None:
     )
 
 
+def active_timeline_key(game: GameState) -> str:
+    """Return a component key that is unique to this game and turn.
+
+    Streamlit replays a custom component's last value for the same key on every
+    rerun, so one fixed key let the previous turn's chosen slot overwrite the
+    fresh ``insertion_index = 0`` from ``advance_turn`` and made new cards start
+    somewhere other than the left-most slot. Keying on the game instance and the
+    turn keeps a new card at the left-most position while still remembering the
+    position the players pick during that turn, and playing and revealed share
+    the key so the component stays in place when the card is revealed.
+    """
+    card_id = (game.active_card or {}).get("id", "")
+    return f"timeline-{game.instance_id}-{game.turn_number}-{card_id}"
+
+
 def _render_active_turn(game: GameState) -> None:
     _render_turn_heading(game)
     seat = game.active_seat
@@ -463,7 +478,7 @@ def _render_active_turn(game: GameState) -> None:
         timeline_cards,
         timeline_card_payload(game.active_card),
         game.insertion_index,
-        key="active-timeline",
+        key=active_timeline_key(game),
     )
     if isinstance(proposed_index, int) and not isinstance(proposed_index, bool):
         set_insertion_index(game, proposed_index)
@@ -480,7 +495,7 @@ def _render_revealed_turn(game: GameState) -> None:
 
     _render_full_timeline(
         revealed_timeline_cards(game),
-        key="active-timeline",
+        key=active_timeline_key(game),
         highlight_id=correct_reveal_highlight_id(game) or incorrect_reveal_highlight_id(game),
         highlight_status=highlight_status,
     )

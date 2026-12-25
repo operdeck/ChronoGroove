@@ -35,6 +35,7 @@ The timeline is an isolated Streamlit custom component implemented in React:
 - The component receives a neutral card payload: `title`, `year`, `meta`, `note`, optional `question`, `qr_code` with a `qr_face` marker, and an optional `spotify_code` image. Music cards show their QRSong QR on the question side and the Spotify Code on the revealed face; news cards show their question instead and put the primary-source QR on the revealed card's flip side.
 - The component returns the selected insertion index through Streamlit's component API. Python validates and commits that proposal on reveal.
 - Clicking a revealed card flips it locally between its details and QR code; this presentation state does not alter game state.
+- The active timeline component is keyed per game instance and turn (`game_ui.active_timeline_key`), and playing and revealed share that key so the component stays in place at reveal. Streamlit replays a custom component's last value for the same key on every rerun, so a single fixed key let the position chosen in one turn overwrite the next turn's fresh `insertion_index` and made new cards start somewhere other than the left-most slot.
 - `chrono_groove/timeline_component/build/` is the generated runtime bundle loaded by Python. Rebuild it after frontend source changes and keep it in sync with source.
 - `chrono_groove/timeline_component/package.json` and `package-lock.json` own frontend dependencies.
 

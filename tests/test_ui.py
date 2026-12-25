@@ -87,6 +87,52 @@ def test_news_game_starts_reveals_and_offers_a_flag_dialog():
     assert any("What is wrong with this card?" in area.label for area in app.text_area)
 
 
+def _reveal_and_advance(app: AppTest) -> None:
+    next(button for button in app.button if button.label == "Reveal card").click().run()
+    for label in ("Next turn", "Next team"):
+        if any(button.label == label for button in app.button):
+            next(button for button in app.button if button.label == label).click().run()
+            return
+    raise AssertionError("The revealed turn offers no way to advance")
+
+
+def test_a_new_card_starts_at_the_leftmost_slot_after_a_placed_card(monkeypatch):
+    """A stored position must not move the next turn's card.
+
+    Streamlit returns a custom component's last value for the same key on every
+    rerun, and the frontend never reports the reset it is handed, so Python can
+    read a previous turn's slot back. ``browser_like_placement`` reproduces that
+    contract here; with one fixed component key this test fails.
+    """
+    stored: dict[str, int] = {}
+
+    def browser_like_placement(cards, new_card, selected_index, key, **_kwargs):
+        return stored.setdefault(key, selected_index)
+
+    monkeypatch.setattr(game_ui, "timeline_placement", browser_like_placement)
+
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.selectbox(key="setup_seat_count").set_value(1).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    # Turn 1 places the first card, leaving one card on the timeline.
+    _reveal_and_advance(app)
+    game = app.session_state["game_state"]
+    assert game.turn_number == 2
+    assert len(game.active_seat.cards) == 1
+
+    # The player drops the card on the second slot.
+    stored[game_ui.active_timeline_key(game)] = 1
+    app.run()
+    assert app.session_state["game_state"].insertion_index == 1
+
+    _reveal_and_advance(app)
+
+    # The previous turn's slot must not become the new card's start position.
+    assert app.session_state["game_state"].turn_number == 3
+    assert app.session_state["game_state"].insertion_index == 0
+
+
 def test_solo_turn_and_flag_share_the_action_row():
     app = AppTest.from_file(str(APP_PATH)).run()
     app.selectbox(key="setup_seat_count").set_value(1).run()

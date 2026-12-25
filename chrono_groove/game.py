@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from random import Random, SystemRandom
+from uuid import uuid4
 
 MIN_TARGET = 1
 MAX_TARGET = 15
@@ -39,6 +40,9 @@ class GameState:
     turn_number: int = 1
     attempts: list[GameAttempt] = field(default_factory=list)
     deck_id: str | None = None
+    # Identifies this game instance so UI component keys (and anything else that
+    # must reset per game) never collide with a finished or restarted game.
+    instance_id: str = field(default_factory=lambda: uuid4().hex)
 
     @property
     def active_seat(self) -> GameSeat:
