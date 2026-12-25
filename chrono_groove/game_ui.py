@@ -47,6 +47,10 @@ GAME_STYLES = """
 .turn-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; }
 .turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
 .turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
+/* Seat icons are inline so the turn heading and status bar keep their height. */
+.seat-icon { margin-right: .4rem; font-size: 1.05em; line-height: 1; }
+.game-status .seat-icon { margin-right: .55rem; font-size: 1.45rem; }
+.score-name .seat-icon { margin-right: .3rem; font-size: 1.1em; }
 .game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: #17221f; }
 .scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: #52605a; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .scoreboard-heading span { color: #8a948d; font-size: .66rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
@@ -243,6 +247,26 @@ def _score_card_lists(game: GameState, seat_index: int) -> str:
     return f'<div class="score-card-lists">{"".join(groups)}</div>' if groups else ""
 
 
+FAMILY_ICONS = {
+    "classical": ("🎻", "🎹", "🎺", "🥁", "🎼", "🎷"),
+    "popular": ("🤘", "💀", "⚰️", "🦇", "🎸", "🔥"),
+    "news": ("📰", "📺", "🎙️", "📻", "🗞️", "📡"),
+}
+FALLBACK_ICONS = ("🎵", "🎶", "⭐", "🔔", "🎯", "🎲")
+
+
+def team_icons(deck_id: str) -> tuple[str, ...]:
+    """Return the icon choices that fit the deck's family."""
+    family = DECKS[deck_id].family if deck_id in DECKS else ""
+    return FAMILY_ICONS.get(family, FALLBACK_ICONS)
+
+
+def _seat_badge(seat) -> str:
+    """Return the markup for a seat's icon, empty when it has none."""
+    icon = getattr(seat, "icon", "") or ""
+    return f'<span class="seat-icon" aria-hidden="true">{escape(icon)}</span>' if icon else ""
+
+
 def render_team_scores(game: GameState) -> None:
     """Show every seat's accepted-card count as an ascending note sequence."""
     teams = []
@@ -253,7 +277,7 @@ def render_team_scores(game: GameState) -> None:
         badge = '<span class="score-playing">Up now</span>' if active else ""
         teams.append(
             f'<div class="score-team{" active" if active else ""}">'
-            f'<div class="score-team-header"><div class="score-name">{escape(seat.name)}{badge}</div>'
+            f'<div class="score-team-header"><div class="score-name">{_seat_badge(seat)}{escape(seat.name)}{badge}</div>'
             f'<div class="score-count">{count} <span class="score-target">/ {game.target}</span></div></div>'
             f"{_score_staff_svg(count, family)}{_score_card_lists(game, index)}</div>"
         )
@@ -416,7 +440,8 @@ def _render_game_status(game: GameState | None) -> None:
         wide = escape(text).replace("per deck", "<strong>per deck</strong>")
         short = escape(narrow).replace("per deck", "<strong>per deck</strong>")
         body = f'<span class="status-wide">{wide}</span><span class="status-narrow">{short}</span>'
-    st.markdown(f'<div class="game-status{tone}">{body}</div>', unsafe_allow_html=True)
+    badge = _seat_badge(game.active_seat) if game is not None and game.phase in {"playing", "revealed"} else ""
+    st.markdown(f'<div class="game-status{tone}">{badge}{body}</div>', unsafe_allow_html=True)
 
 
 def render_game_view() -> None:
@@ -513,14 +538,33 @@ def _render_setup() -> None:
             value=8,
             key="setup_target",
         )
+    icons = team_icons(deck_id)
     with st.form("game_setup"):
-        st.subheader("Team names")
-        names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
+        st.subheader("Team names and icons")
+        names: list[str] = []
+        chosen_icons: list[str] = []
+        for index in range(seat_count):
+            name_column, icon_column = st.columns([2, 3])
+            with name_column:
+                names.append(
+                    st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}")
+                )
+            with icon_column:
+                chosen_icons.append(
+                    st.pills(
+                        f"Seat {index + 1} icon",
+                        icons,
+                        default=icons[index % len(icons)],
+                        key=f"setup_icon_{index}",
+                        label_visibility="collapsed",
+                    )
+                    or ""
+                )
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
         try:
             catalog = unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id)
-            game = create_game(catalog, names, target, deck_id=deck_id)
+            game = create_game(catalog, names, target, deck_id=deck_id, seat_icons=chosen_icons)
         except ValueError as error:
             st.error(str(error))
             return
@@ -534,7 +578,8 @@ def _render_setup() -> None:
 def _render_turn_heading(game: GameState) -> None:
     seat = game.active_seat
     st.markdown(
-        f'<div class="turn-heading"><div class="turn-title" role="heading" aria-level="2">{escape(seat.name)}’s turn</div>'
+        f'<div class="turn-heading"><div class="turn-title" role="heading" aria-level="2">'
+        f'{_seat_badge(seat)}{escape(seat.name)}’s turn</div>'
         f"<span>{len(seat.cards)} / {game.target} cards</span></div>",
         unsafe_allow_html=True,
     )

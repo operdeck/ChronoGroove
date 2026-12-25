@@ -61,6 +61,22 @@ def game_with(seats: list[GameSeat], *, target: int = 8) -> GameState:
     return GameState(seats, target, [card("next", 1800)], 0, card("current", 1800))
 
 
+def test_create_game_stores_seat_icons_and_restart_keeps_them():
+    game = create_game([card("one", 1700), card("two", 1800)], ["A", "B"], seat_icons=["🎺", "🎼"], rng=Random(1))
+
+    assert [seat.icon for seat in game.seats] == ["🎺", "🎼"]
+
+    restarted = restart_game(game, [card("three", 1900)])
+
+    assert [seat.icon for seat in restarted.seats] == ["🎺", "🎼"]
+    assert restarted.deck_id == game.deck_id
+
+
+def test_create_game_rejects_a_mismatched_icon_count():
+    with pytest.raises(ValueError, match="exactly one icon"):
+        create_game([card("one", 1700)], ["A", "B"], seat_icons=["🎺"])
+
+
 def test_new_turn_starts_with_the_card_in_the_leftmost_position():
     game = game_with([GameSeat("A", [card("left", 1600)]), GameSeat("B")])
     game.active_card = card("first", 1500)

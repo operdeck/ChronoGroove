@@ -5,7 +5,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import chrono_groove.game_ui as game_ui
-from chrono_groove.catalog import DECKS
+from chrono_groove.catalog import DECKS, DEFAULT_DECK_ID
 from chrono_groove.flags import append_flag, read_flags
 
 APP_PATH = Path(__file__).parents[1] / "app.py"
@@ -42,6 +42,35 @@ def test_app_opens_on_setup_with_a_tile_per_deck():
     assert len(tiles) == 3
     assert sum('class="deck-tile-art"' in tile for tile in tiles) == 3
     assert sum("deck-tile-selected" in tile for tile in tiles) == 1
+
+    assert [group.label for group in app.main.button_group] == ["Seat 1 icon", "Seat 2 icon"]
+    assert all(len(group.options) == 6 for group in app.main.button_group)
+
+
+def test_team_icon_choices_follow_the_deck_family():
+    classical = game_ui.team_icons(DEFAULT_DECK_ID)
+    popular = game_ui.team_icons("death_metal_top_100")
+    news = game_ui.team_icons("historie_1970_2026")
+
+    assert len(classical) == len(popular) == len(news) == 6
+    assert len(set(classical) | set(popular) | set(news)) == 18
+    assert classical[0].startswith("🎻")
+    assert popular[0].startswith("🤘")
+    assert news[0].startswith("📰")
+
+
+def test_team_icons_reach_the_turn_heading_and_scoreboard():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    heading = next(markdown.value for markdown in app.markdown if 'class="turn-heading"' in markdown.value)
+    scoreboard = next(markdown.value for markdown in app.markdown if 'class="scoreboard"' in markdown.value)
+    status = next(markdown.value for markdown in app.markdown if '<div class="game-status' in markdown.value)
+
+    assert 'class="seat-icon"' in heading
+    assert scoreboard.count('class="seat-icon"') == 2
+    assert 'class="seat-icon"' in status
+    assert app.session_state["game_state"].active_seat.icon in status
 
 
 def test_setup_controls_team_count_and_target():

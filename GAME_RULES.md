@@ -11,7 +11,7 @@ Play a shared-screen timeline game with one of the supported decks. Each deck is
 
 ## Players and setup
 
-- The app opens on game setup. Every deck is shown as its own clickable tile; seat count, target, and team names are chosen together on the same page.
+- The app opens on game setup. Every deck is shown as its own clickable tile; seat count, target, team names, and one icon per team are chosen together on the same page. The icon choices follow the deck's theme (instruments for classical, heavier symbols for popular music, press and broadcast for news).
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
 - Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in their score cards.
 - Each seat starts with an empty timeline.
@@ -32,7 +32,7 @@ After each reveal in a multiplayer game, **Same team plays again** keeps the act
 
 The green highlight on a correctly placed card remains while its reveal is showing and clears as soon as the next turn begins. A rejected card stays in the timeline with a subtle red outline and red cross until the next turn begins. If the correct reveal wins the game, the final card keeps the highlight on the completion screen.
 
-The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
+Each team's icon marks its score tile, the turn heading, and the status line, so the active team is identifiable at a glance. The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
 Click any revealed news card on a visible timeline to flip it to the QR code of its primary source; click it again to return to the details. The revealed face of a music card shows its scannable Spotify Code instead, so it does not flip. These are display-only actions and never change the card's place or game state. A wrongly placed revealed news card can also be flipped to scan its source during that reveal.
 
@@ -77,7 +77,7 @@ Keep the instruction and reveal result in one persistent status area above the a
 
 The interface should make the current state and available action clear:
 
-1. **Setup:** choose a deck tile, 1 to 5 seats, and a target (default 8, maximum 15), then assign team names on the setup page.
+1. **Setup:** choose a deck tile, 1 to 5 seats, and a target (default 8, maximum 15), then give each team a name and one of the themed icons.
 2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in their score cards; offer the music card's QR code to scan with a separate phone, or show the news card's question.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
