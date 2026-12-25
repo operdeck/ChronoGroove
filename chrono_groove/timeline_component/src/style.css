@@ -194,27 +194,44 @@ body {
   -webkit-line-clamp: 3;
 }
 
-/* Optional revealed-card illustration: a small corner thumbnail that overlays the
-   card instead of taking column or row space, because at the real card size
-   (~196x274) any in-flow image squeezes the note and the Spotify Code. The
-   caption sits on the image so the credit a CC licence requires stays visible. */
+/* Optional revealed-card illustration.
+   Music cards are packed (composer, note, recording line, Spotify Code), so their
+   artwork is a small corner thumbnail. News cards carry less text and no code, so
+   the same image is shown as a full-width banner above the meta line. */
 .timeline-card-art {
   position: absolute;
   top: 32px;
   right: 8px;
   z-index: 2;
   overflow: hidden;
+  /* Music cards are packed, so this stays a small corner thumbnail; news cards
+     override it below with a full-width banner. */
   width: 46px;
   margin: 0;
   border-radius: 5px;
   box-shadow: 0 1px 5px rgba(66, 48, 32, 0.22);
 }
 
+.revealed-card.kind-news .timeline-card-art {
+  position: static;
+  width: auto;
+  margin: 0 0 6px;
+  box-shadow: none;
+}
+
 .timeline-card-art img {
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
+}
+
+.revealed-card.kind-news .timeline-card-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  max-height: 130px;
+  border-radius: 6px;
 }
 
 .timeline-card-art figcaption {

@@ -47,7 +47,7 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null, s
 
     return (
       <article
-        className={`timeline-card revealed-card${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}${shiftClass}`}
+        className={`timeline-card revealed-card kind-${card.kind || "music"}${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}${shiftClass}`}
         {...interactiveProps}
       >
         <div className="timeline-card-inner">
