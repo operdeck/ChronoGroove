@@ -197,15 +197,26 @@ def _attach_artwork(frame: pl.DataFrame, deck: Deck) -> pl.DataFrame:
 
     A deck without artwork keeps its exact catalog schema; only cards listed in
     the sidecar gain the columns' values. The image is embedded here so the app
-    and component never fetch an asset while a game is running.
+    and component never fetch an asset while a game is running. Decks that reuse
+    one image across many cards (composer portraits) encode each file once.
     """
     index = read_artwork_index(deck.path.parent)
     if not index:
         return frame
 
+    encoded: dict[Path, str] = {}
     entries = [index.get(str(card_id)) for card_id in frame.get_column("id").to_list()]
+    images = []
+    for entry in entries:
+        if not entry:
+            images.append("")
+            continue
+        asset = entry["asset"]
+        if asset not in encoded:
+            encoded[asset] = image_data_url(asset)
+        images.append(encoded[asset])
     return frame.with_columns(
-        pl.Series("artwork", [image_data_url(entry["asset"]) if entry else "" for entry in entries]),
+        pl.Series("artwork", images),
         pl.Series("artwork_alt", [entry["alt"] if entry else "" for entry in entries]),
         pl.Series("artwork_credit", [entry["credit"] if entry else "" for entry in entries]),
         pl.Series("artwork_source", [entry["source_url"] if entry else "" for entry in entries]),
