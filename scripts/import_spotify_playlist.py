@@ -429,7 +429,7 @@ def main(argv: list[str] | None = None) -> int:
 
     years = [row["year"] for row in rows]
     playable = [row for row in rows if row["year_status"] == "verified"]
-    print(f"Imported {len(rows)} tracks from {playlist['title']!r} into {output_path}")
+    print(f"Imported {len(rows)} tracks from {playlist['title']!r} into {output_path} (one deck per playlist)")
     print(f"Years {min(years)}-{max(years)}; each card uses its first-release year as the year anchor.")
     print(f"{len(playable)} of {len(rows)} tracks have a verified first-release year.")
     for row in rows:

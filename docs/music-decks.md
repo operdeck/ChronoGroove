@@ -7,7 +7,7 @@ Music decks load `data/<deck-id>/works.csv` and declare a **family** in `chrono_
 
 The deck also declares its allowed `year_bases`; `catalog.load_deck()` rejects a playable card whose basis does not match, so a release year can never silently enter a classical deck (or a composition year a popular one).
 
-## Two source paths, one manifest
+## Two source paths, one manifest per deck
 
 Both paths write the shared `works.csv` schema from `scripts/works_manifest.py`:
 

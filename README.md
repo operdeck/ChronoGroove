@@ -2,6 +2,8 @@
 
 **Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen timeline game with three bundled decks: two music playlists and a news collection. In a music deck you scan a track, listen, and place its hidden card in time. In the news deck you read a question about a historical event and place the hidden event card in time. Either way, you reveal the year to see whether the placement was right.
 
+One groove per deck, one timeline per deck — and, since the surname behind this repo is Perdeck, one pun per deck.
+
 <p align="center">
   <img src="docs/images/chrono-groove-game.png" alt="Six revealed classical tracks in chronological order, with a seventh unrevealed card showing its question mark and QR code" width="100%">
 </p>

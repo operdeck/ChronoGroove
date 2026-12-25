@@ -263,7 +263,7 @@ def _deck_category(missed_cards: list[dict], deck) -> tuple[str, str] | None:
 def practice_suggestion(missed_cards: list[dict], deck_id: str | None = None) -> str:
     """Suggest practice from the deck's own categories, with a playful fallback."""
     if not missed_cards:
-        return "No missed cards—keep the groove going!"
+        return "No missed cards—one clean groove per deck!"
 
     deck = DECKS.get(deck_id) if deck_id else None
     if deck is not None:
@@ -307,6 +307,7 @@ def _missed_cards_markup(cards: list[dict], deck_id: str | None = None) -> str:
 
 def _render_results(game: GameState) -> None:
     st.markdown('<h2 class="game-heading">Results</h2>', unsafe_allow_html=True)
+    st.caption("One timeline per deck, one practice tip per seat.")
     for index, seat in enumerate(game.seats):
         attempts = [attempt for attempt in game.attempts if attempt.seat_index == index]
         missed = [attempt.card for attempt in attempts if not attempt.correct]
@@ -338,14 +339,14 @@ def _render_results(game: GameState) -> None:
 def _render_game_status(game: GameState | None) -> None:
     """Render the persistent instruction/result line above the active timeline."""
     if game is None:
-        text, tone = "Choose your source, teams, and target, then start the game.", ""
+        text, tone = "Choose your source, teams, and target, then start the game. One groove per deck.", ""
     elif game.phase == "revealed" and game.last_flagged:
         text, tone = "Card flagged and removed. The same team can play again.", ""
     elif game.phase == "playing":
         if game.active_card.get("kind") == "news":
-            text = "Read the question, place the hidden card, then reveal its year."
+            text = "Read the question, place the hidden card, then reveal its year — one card per turn, one timeline per deck."
         else:
-            text = "Scan the track with a separate phone, place the hidden card, then reveal its year."
+            text = "Scan the track with a separate phone, place the hidden card, then reveal its year — one card per turn, one timeline per deck."
         tone = ""
     elif game.phase == "revealed":
         if game.last_correct:
@@ -369,7 +370,7 @@ def render_game_view() -> None:
     st.markdown(f"<style>{GAME_STYLES}</style>", unsafe_allow_html=True)
     with st.container(key="game_view", gap="small"):
         st.markdown(
-            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game</div>'
+            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game · one groove per deck</div>'
             '<div class="game-title" role="heading" aria-level="1">Build the timeline</div></div></div>',
             unsafe_allow_html=True,
         )
@@ -410,6 +411,7 @@ def _render_setup() -> None:
         key="setup_deck_id",
     )
     st.caption(DECKS[deck_id].description)
+    st.caption("One deck per game, one timeline per deck — name the seats and start the groove.")
     teams_column, target_column = st.columns(2)
     with teams_column:
         seat_count = st.selectbox(

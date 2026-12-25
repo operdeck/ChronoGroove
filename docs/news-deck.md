@@ -13,7 +13,7 @@ The news deck is one selectable source alongside the Spotify playlists. Its card
 - Revealing shows `year`, `event_title`, `background`, the source reference, and the year basis.
 - Placement uses only `year`; equal years may be placed before or after each other.
 - No card carries Spotify fields, audio, or a pre-reveal QR. Revealed cards flip to a QR code for their primary source.
-- Only `verified` records become playable cards. `candidate`, `needs_review`, and `hold` records never reach a game.
+- One review gate per deck: only `verified` records become playable cards. `candidate`, `needs_review`, and `hold` records never reach a game.
 
 ## Card artwork
 

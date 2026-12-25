@@ -369,7 +369,7 @@ def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
     romantic = {"period": "Romantic", "genre": "Orchestral"}
     modern = {"period": "Modern/Contemporary", "genre": "Chamber"}
 
-    assert practice_suggestion([]) == "No missed cards—keep the groove going!"
+    assert practice_suggestion([]) == "No missed cards—one clean groove per deck!"
     assert practice_suggestion([romantic, romantic, modern]) == "Practice placing Romantic-era tracks."
     assert practice_suggestion([modern]) == "Practice placing Modern/Contemporary tracks."
     assert practice_suggestion([{"period": "", "genre": "Chamber"}, {"genre": "Chamber"}]) == (
@@ -397,7 +397,7 @@ def test_practice_suggestions_use_the_deck_categories_and_noun():
     assert practice_suggestion(news, deck_id=NEWS_DECK_ID) == (
         "Practice placing politiek en bestuur events."
     )
-    assert practice_suggestion([], deck_id=NEWS_DECK_ID) == "No missed cards—keep the groove going!"
+    assert practice_suggestion([], deck_id=NEWS_DECK_ID) == "No missed cards—one clean groove per deck!"
 
 
 def test_missed_card_markup_uses_the_deck_display_fields():
