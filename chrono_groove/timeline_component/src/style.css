@@ -184,6 +184,7 @@ body {
 
 .timeline-card-note {
   display: -webkit-box;
+  min-height: 0;
   margin-top: auto;
   padding-top: 9px;
   overflow: hidden;
@@ -192,6 +193,32 @@ body {
   line-height: 1.35;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+}
+
+/* Optional revealed-card illustration. It is capped so the year, title, note,
+   and Spotify Code keep their space; the caption carries the image credit. */
+.timeline-card-art {
+  flex: 0 0 auto;
+  margin: 8px 0 0;
+}
+
+.timeline-card-art img {
+  display: block;
+  width: 100%;
+  max-height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #eee7db;
+}
+
+.timeline-card-art figcaption {
+  margin-top: 3px;
+  overflow: hidden;
+  color: #7a857e;
+  font-size: 8px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .timeline-card-recording {
@@ -360,5 +387,7 @@ body {
     width: var(--timeline-card-width, 164px);
     padding: 11px;
   }
-
+  .timeline-card-art img {
+    max-height: 52px;
+  }
 }

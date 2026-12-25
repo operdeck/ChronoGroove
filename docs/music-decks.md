@@ -100,6 +100,22 @@ Playlist matching is heuristic, so a deck can pin reviewed exact tracks in `data
 
 `scripts/enrich_spotify_playlist.py` reads the file from the directory of the `--data-path` it enriches; a deck without the file uses title/composer matching only. Every entry needs a `spotify:track:` URI, and the loader rejects anything else so a typo cannot silently unlink a card. Keep the deck's reviewed tracks here rather than in script code.
 
+## Card artwork
+
+A revealed card may show one optional illustration of its credited artist or composer. Curation lives in `data/<deck-id>/artwork.csv`, keyed by the catalog's card id:
+
+```csv
+id,image,alt,credit,source_url
+84,artwork/bach-portrait.jpg,"Portrait of Johann Sebastian Bach by Elias Gottlob Haussmann","Elias Gottlob Haussmann (1746), public domain, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg
+```
+
+- `image` is a path inside `data/<deck-id>/`; `alt`, `credit`, and `source_url` are required on every row.
+- Keep the optimized file next to the sidecar under `data/<deck-id>/artwork/`: a wide banner crop (2.4:1), JPEG/PNG/WebP, roughly 15–40 kB.
+- The sidecar is separate from `works.csv` on purpose, so re-running an importer, year curation, or enrichment cannot erase curated artwork.
+- The app never fetches or hotlinks an image. `catalog.load_deck()` inlines each file as a data URL, and only the revealed card face renders it.
+- A row that names a local file that does not exist fails the deck load with a clear `ValueError`; a card without a row stays text-only.
+- Prefer public-domain files, and record the licence and the source page in `credit` and `source_url` for anything else. Keep the sample small instead of illustrating every card; the bundled decks ship a few examples across classical, popular, and news.
+
 ## QRSong export
 
 ```bash

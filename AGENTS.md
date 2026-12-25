@@ -31,6 +31,7 @@
 - Export a deck for QRSong: `uv run python scripts/export_qrsong.py --deck-id <deck-id>` writes `exports/qrsong_<deck-id>.csv`; pass `--data-path`/`--output` for a one-off path.
 - Build the macOS app shortcut: `uv run python scripts/install_macos_app.py --force` (writes `~/Applications/Chrono Groove.app`; see `docs/macos-app.md`).
 - Card flags: `uv run python scripts/review_card_flags.py` lists open player flags; clear a groomed card with `--clear DECK_ID:CARD_ID --resolution "..."`.
+- Curate card illustrations in `data/<deck>/artwork.csv` (`id,image,alt,credit,source_url`) with the optimized file under `data/<deck>/artwork/`. Keep artwork out of generated catalogs so importers, year curation, and the news publisher cannot erase it; never fetch or hotlink an image at runtime; record the credit and source page for every entry; and let a reference to a missing local file fail the load with a clear `ValueError`. Artwork is optional and renders only on a revealed card.
 - For drag or responsive UI changes, run the app and verify the interaction in a browser at desktop and mobile widths.
 - CI (`.github/workflows/ci.yml`) runs `uv run pytest` and the timeline component rebuild check on every pull request and every push to `main`, so merges are always validated.
 

@@ -15,6 +15,10 @@ The news deck is one selectable source alongside the Spotify playlists. Its card
 - No card carries Spotify fields, audio, or a pre-reveal QR. Revealed cards flip to a QR code for their primary source.
 - Only `verified` records become playable cards. `candidate`, `needs_review`, and `hold` records never reach a game.
 
+## Card artwork
+
+News cards may carry one optional illustration of the event from `data/historie_1970_2026/artwork.csv`, keyed by card id. It appears on the revealed face only: the question face and the source-QR flip stay unchanged. The sidecar fields, asset location, and "missing file is a data error" rule are shared with the music decks; see [music decks](music-decks.md#card-artwork).
+
 The deck declares `item_noun="events"`, `category_fields=("category", "region")`, and `display_fields=("region", "category")`. The results page shows region and category for each missed event, and practice advice uses the most common missed category, falling back to region.
 
 ## Record schema

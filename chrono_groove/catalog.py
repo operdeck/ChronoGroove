@@ -5,6 +5,7 @@ from pathlib import Path
 
 import polars as pl
 
+from .artwork import image_data_url, read_artwork_index
 from .news import NEWS_COLUMNS, playable_news_records, read_news_records
 
 MUSIC_KIND = "music"
@@ -154,7 +155,7 @@ def _load_music_deck(deck: Deck) -> pl.DataFrame:
         )
     if works.is_empty():
         raise ValueError(f"Deck '{deck.label}' has no verified playable cards")
-    return works
+    return _attach_artwork(works, deck)
 
 
 def _load_news_deck(deck: Deck) -> pl.DataFrame:
@@ -184,4 +185,24 @@ def _load_news_deck(deck: Deck) -> pl.DataFrame:
         )
     if frame.is_empty():
         raise ValueError(f"Deck '{deck.label}' has no verified playable cards")
-    return frame
+    return _attach_artwork(frame, deck)
+
+
+def _attach_artwork(frame: pl.DataFrame, deck: Deck) -> pl.DataFrame:
+    """Add the optional artwork columns for cards with a curated illustration.
+
+    A deck without artwork keeps its exact catalog schema; only cards listed in
+    the sidecar gain the columns' values. The image is embedded here so the app
+    and component never fetch an asset while a game is running.
+    """
+    index = read_artwork_index(deck.path.parent)
+    if not index:
+        return frame
+
+    entries = [index.get(str(card_id)) for card_id in frame.get_column("id").to_list()]
+    return frame.with_columns(
+        pl.Series("artwork", [image_data_url(entry["asset"]) if entry else "" for entry in entries]),
+        pl.Series("artwork_alt", [entry["alt"] if entry else "" for entry in entries]),
+        pl.Series("artwork_credit", [entry["credit"] if entry else "" for entry in entries]),
+        pl.Series("artwork_source", [entry["source_url"] if entry else "" for entry in entries]),
+    )

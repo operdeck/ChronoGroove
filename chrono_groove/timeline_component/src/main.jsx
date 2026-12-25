@@ -56,6 +56,12 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null, s
             <div className="timeline-card-year">{card.year}</div>
             <div className="timeline-card-title">{card.title}</div>
             {card.composer && <div className="timeline-card-composer">{card.composer}</div>}
+            {card.artwork && (
+              <figure className="timeline-card-art">
+                <img src={card.artwork.image} alt={card.artwork.alt} />
+                {card.artwork.credit && <figcaption>{card.artwork.credit}</figcaption>}
+              </figure>
+            )}
             <div className="timeline-card-note">{card.note}</div>
             {card.recording && <div className="timeline-card-recording">Listen to: {card.recording}</div>}
             {card.spotify_code && (

@@ -16,6 +16,7 @@ MusicBrainz, or any other network service, and never reads credentials.
 - Preserve source order and provenance in `source_rank`, `spotify_source`, `year_source`, and `year_note`. Report enrichment and match counts whenever you run an importer or enricher.
 - Review the data diff before committing: enrichment rewrites `works.csv`, so confirm that only the intended deck changed.
 - Never commit `.spotify_credentials.json`, API keys, or tokens; keep them in ignored local configuration or environment variables.
+- Keep curated card artwork in `data/<deck_id>/artwork.csv` plus the optimized files in `data/<deck_id>/artwork/`, never inside `works.csv`/`events.csv` or in script code. Every row needs `alt`, `credit`, and a `source_url`, and its local file must exist; the loader inlines it and fails loudly when it does not.
 - `chrono_groove/catalog.py` must fail with a clear `ValueError` for an unknown, missing, unreadable, empty, or unverified deck. Keep that contract tested.
 
 ## End-to-end workflow for a new deck
