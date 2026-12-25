@@ -106,7 +106,7 @@ Playlist matching is heuristic, so a deck can pin reviewed exact tracks in `data
 uv run python scripts/export_qrsong.py --deck-id death_metal_top_100
 ```
 
-The script resolves the deck from `chrono_groove/catalog.py`, exports only `year_status=verified` rows with a direct Spotify track, and writes `exports/qrsong_<deck-id>.csv`, so one deck never overwrites another's handoff. Pass `--data-path` or `--output` for a one-off file or a different catalogue path.
+The script resolves the deck from `chrono_groove/catalog.py`, exports only `year_status=verified` rows with a direct Spotify track, and writes `exports/qrsong_<deck-id>.csv`, so one deck never overwrites another's handoff. It writes exactly one row per recording: when a deck lists the same recording on two cards, only the earlier rank is exported and the script prints the skipped rank with the rank that already owns that track. Both cards stay in the deck, because the source chart may legitimately place a work twice; only the handoff needs distinct tracks, since a repeated track cannot identify two cards in QRSong. Pass `--data-path` or `--output` for a one-off file or a different catalogue path.
 
 ## Schema notes
 

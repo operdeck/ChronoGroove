@@ -417,6 +417,85 @@ def test_qrsong_export_writes_the_selected_deck(tmp_path, capsys):
     assert "qrsong_death_metal_top_100.csv" in capsys.readouterr().out
 
 
+MUSIC_DECK_IDS = sorted(deck_id for deck_id, deck in catalog.DECKS.items() if deck.is_music)
+
+
+@pytest.mark.parametrize("deck_id", MUSIC_DECK_IDS)
+def test_qrsong_export_never_repeats_a_recording(deck_id, tmp_path):
+    output = tmp_path / f"qrsong_{deck_id}.csv"
+
+    assert qrsong.main(["--deck-id", deck_id, "--output", str(output)]) == 0
+
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    track_ids = [row["spotify_track_id"] for row in rows]
+
+    assert track_ids
+    assert len(track_ids) == len(set(track_ids))
+
+
+def test_qrsong_handoff_writes_one_row_per_unique_recording(tmp_path, capsys):
+    output = tmp_path / "qrsong_default.csv"
+    verified = verified_tracks()
+
+    assert qrsong.main(["--output", str(output)]) == 0
+
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    expected = len({row["spotify_track_id"] for row in verified})
+
+    assert len(rows) == expected
+    assert len(rows) == len({row["spotify_track_id"] for row in rows})
+    assert capsys.readouterr().out.count("Skipped rank") == len(verified) - expected
+
+
+def test_qrsong_export_reports_a_recording_shared_by_two_cards(tmp_path, capsys):
+    shared_recording = "4pFC6tuWErxbO61oFFq3BQ"
+    row = {
+        "id": "001",
+        "source_rank": 1,
+        "composer": "A",
+        "year": 2000,
+        "year_status": "verified",
+        "title": "T",
+        "period": "2000s",
+        "genre": "G",
+        "fact": "F",
+        "spotify_track_id": shared_recording,
+        "spotify_source": "s",
+        "spotify_recording": "r",
+        "year_basis": "release",
+        "year_source": "https://example.org/source",
+        "year_note": "n",
+    }
+    data_path = tmp_path / "works.csv"
+    write_works_csv([row, {**row, "id": "002", "source_rank": 2}], data_path)
+    output = tmp_path / "qrsong_duplicate.csv"
+
+    assert qrsong.main(["--data-path", str(data_path), "--output", str(output)]) == 0
+
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    report = capsys.readouterr().out
+
+    assert [written["rank"] for written in rows] == ["1"]
+    assert "Exported 1 verified Spotify tracks" in report
+    assert "Skipped rank 2: it uses the same recording as rank 1" in report
+
+
+def test_unique_recordings_keeps_the_first_card_and_pairs_the_skipped_rank():
+    rows = [
+        {"rank": "1", "spotify_track_id": "a"},
+        {"rank": "2", "spotify_track_id": "b"},
+        {"rank": "3", "spotify_track_id": "a"},
+    ]
+
+    kept, skipped = qrsong.unique_recordings(rows)
+
+    assert [row["rank"] for row in kept] == ["1", "2"]
+    assert skipped == [("3", "1")]
+
+
 def test_qrsong_export_rejects_news_and_unknown_decks():
     with pytest.raises(SystemExit):
         qrsong.main(["--deck-id", catalog.NEWS_DECK_ID])
