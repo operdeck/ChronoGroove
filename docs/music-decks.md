@@ -115,7 +115,7 @@ id,image,alt,credit,source_url
 - The app never fetches or hotlinks an image. `catalog.load_deck()` inlines each file as a data URL, and only the revealed card face renders it.
 - The component draws the thumbnail as a small overlay in the card's top-right corner, beside the year. It therefore takes no room from the year, title, note, recording line, or Spotify Code; cards narrower than 600px stay text-only because a corner thumbnail would cover the year there. The credit is printed on the image itself (with the full text in the image's tooltip) and `source_url` keeps the full provenance.
 - A row that names a local file that does not exist fails the deck load with a clear `ValueError`; a card without a row stays text-only.
-- Prefer public-domain files, and record the licence in `credit` and the source page in `source_url` for anything else. Keep the sample small instead of illustrating every card; the bundled decks ship a few examples across classical, popular, and news.
+- Prefer public-domain files, and record the licence in `credit` and the source page in `source_url` for anything else. A music deck ships a small sample rather than illustrating every card; the news deck is illustrated as far as free licences allow (see [news deck](news-deck.md#card-artwork)).
 
 ## QRSong export
 

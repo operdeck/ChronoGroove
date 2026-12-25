@@ -19,6 +19,10 @@ The news deck is one selectable source alongside the Spotify playlists. Its card
 
 News cards may carry one optional illustration of the event from `data/historie_1970_2026/artwork.csv`, keyed by card id. It appears on the revealed face only: the question face and the source-QR flip stay unchanged. The sidecar fields, asset location, and "missing file is a data error" rule are shared with the music decks; see [music decks](music-decks.md#card-artwork).
 
+This deck is illustrated as far as free licences allow: 148 of the 202 events carry an image. Each one is the lead image of the Wikipedia article the card already cites, or of the best match for its title, taken only when the file sits on Wikimedia Commons with a public-domain, CC0, CC BY, or CC BY-SA licence; files with fair-use or GFDL-only terms, and solid-colour or logo-only files, are rejected. The remaining 54 events stay text-only because their subject has no freely licensed image on Commons (most twentieth-century press photography is non-free). Re-running the curation for those needs a hand-picked replacement, not another automatic pass.
+
+Every entry records its Commons file page in `source_url` and its licence and author in `credit`, and the artwork is cropped to a 240×240 square before it is committed.
+
 The deck declares `item_noun="events"`, `category_fields=("category", "region")`, and `display_fields=("region", "category")`. The results page shows region and category for each missed event, and practice advice uses the most common missed category, falling back to region.
 
 ## Record schema
