@@ -110,11 +110,12 @@ id,image,alt,credit,source_url
 ```
 
 - `image` is a path inside `data/<deck-id>/`; `alt`, `credit`, and `source_url` are required on every row.
-- Keep the optimized file next to the sidecar under `data/<deck-id>/artwork/`: a wide banner crop (2.4:1), JPEG/PNG/WebP, roughly 15–40 kB.
+- Keep the optimized file next to the sidecar under `data/<deck-id>/artwork/`: a square thumbnail crop (roughly 240×240), JPEG/PNG/WebP, roughly 7–21 kB.
 - The sidecar is separate from `works.csv` on purpose, so re-running an importer, year curation, or enrichment cannot erase curated artwork.
 - The app never fetches or hotlinks an image. `catalog.load_deck()` inlines each file as a data URL, and only the revealed card face renders it.
+- The component draws the thumbnail as a small overlay in the card's top-right corner, beside the year. It therefore takes no room from the year, title, note, recording line, or Spotify Code; cards narrower than 600px stay text-only because a corner thumbnail would cover the year there. The credit is printed on the image itself (with the full text in the image's tooltip) and `source_url` keeps the full provenance.
 - A row that names a local file that does not exist fails the deck load with a clear `ValueError`; a card without a row stays text-only.
-- Prefer public-domain files, and record the licence and the source page in `credit` and `source_url` for anything else. Keep the sample small instead of illustrating every card; the bundled decks ship a few examples across classical, popular, and news.
+- Prefer public-domain files, and record the licence in `credit` and the source page in `source_url` for anything else. Keep the sample small instead of illustrating every card; the bundled decks ship a few examples across classical, popular, and news.
 
 ## QRSong export
 
