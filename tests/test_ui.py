@@ -7,7 +7,6 @@ from streamlit.testing.v1 import AppTest
 import chrono_groove.game_ui as game_ui
 from chrono_groove.flags import append_flag, read_flags
 
-
 APP_PATH = Path(__file__).parents[1] / "app.py"
 
 

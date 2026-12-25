@@ -4,7 +4,6 @@ import streamlit as st
 
 from .game_ui import render_game_view
 
-
 APP_STYLES = """
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
 :root { --ink: #17221f; --paper: #f6f1e8; --orange: #c95f3d; --sage: #9cae91; }

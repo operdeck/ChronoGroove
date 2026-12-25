@@ -4,7 +4,6 @@ import csv
 from datetime import UTC, datetime
 from pathlib import Path
 
-
 FLAGS_PATH = Path(__file__).parents[1] / "data" / "card_flags.csv"
 FLAG_COLUMNS = [
     "deck_id",

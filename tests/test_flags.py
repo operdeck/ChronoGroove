@@ -13,7 +13,6 @@ from chrono_groove.flags import (
     unflagged_cards,
 )
 
-
 CARD = {"id": "historie-001", "event_title": "Eerste Earth Day", "year": 1970}
 NOW = datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
 

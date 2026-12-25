@@ -13,7 +13,6 @@ import html
 import json
 import re
 import ssl
-import sys
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -57,7 +56,7 @@ STOPWORDS = {
     "aan", "als", "bij", "dat", "deze", "door", "een", "eerst", "eerste", "het", "hun",
     "naar", "niet", "onder", "over", "tijdens", "voor", "vooral", "waar", "waren", "werd",
     "werden", "wordt", "zijn", "with", "from", "that", "this", "their", "were", "when",
-    "which", "after", "before", "into", "over", "under", "during",
+    "which", "after", "before", "into", "under", "during",
 }
 TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 SCRIPT_STYLE = re.compile(r"<(script|style|noscript)[^>]*>.*?</\1>", re.S | re.I)

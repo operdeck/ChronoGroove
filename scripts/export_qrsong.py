@@ -9,13 +9,11 @@ import csv
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).parents[1]
 if str(ROOT) not in sys.path:  # keep `uv run python scripts/...` working
     sys.path.insert(0, str(ROOT))
 
 from chrono_groove.catalog import DECKS, DEFAULT_DECK_ID  # noqa: E402
-
 
 EXPORT_DIR = ROOT / "exports"
 

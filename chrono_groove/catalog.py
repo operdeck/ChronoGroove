@@ -7,7 +7,6 @@ import polars as pl
 
 from .news import NEWS_COLUMNS, playable_news_records, read_news_records
 
-
 MUSIC_KIND = "music"
 NEWS_KIND = "news"
 

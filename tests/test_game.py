@@ -13,9 +13,8 @@ from chrono_groove.game import (
     create_game,
     end_game,
     placement_is_correct,
-    reveal_card,
     restart_game,
-    set_insertion_index,
+    reveal_card,
     void_flagged_attempt,
 )
 from chrono_groove.game_ui import (

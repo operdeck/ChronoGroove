@@ -28,7 +28,6 @@ from scripts.publish_news_deck import (
     read_overrides,
 )
 
-
 NEWS_DATA_PATH = catalog.NEWS_DATA_PATH
 SOURCE_REPORT_PATH = NEWS_DATA_PATH.parent / "source_check.csv"
 

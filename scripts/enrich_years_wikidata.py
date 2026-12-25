@@ -8,7 +8,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-
 ROOT = Path(__file__).parents[1]
 TRACKLIST_DATA_DIR = ROOT / "data" / "npo_klassiek_top_400_2025"
 DATA_PATH = TRACKLIST_DATA_DIR / "works.csv"

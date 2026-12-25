@@ -17,7 +17,6 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-
 ROOT = Path(__file__).parents[1]
 DEFAULT_APP_PATH = Path.home() / "Applications" / "Chrono Groove.app"
 DEFAULT_APP_PORT = 8600

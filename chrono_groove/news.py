@@ -5,7 +5,6 @@ from pathlib import Path
 
 import polars as pl
 
-
 NEWS_COLUMNS = [
     "id",
     "year",

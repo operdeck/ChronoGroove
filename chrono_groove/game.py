@@ -3,7 +3,6 @@
 from dataclasses import dataclass, field
 from random import Random, SystemRandom
 
-
 MIN_TARGET = 1
 MAX_TARGET = 15
 MAX_SEATS = 5
