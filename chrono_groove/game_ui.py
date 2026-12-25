@@ -344,9 +344,9 @@ def _render_game_status(game: GameState | None) -> None:
         text, tone = "Card flagged and removed. The same team can play again.", ""
     elif game.phase == "playing":
         if game.active_card.get("kind") == "news":
-            text = "Read the question, place the hidden card, then reveal its year — one card per turn, one timeline per deck."
+            text = "Read the question — one timeline per deck."
         else:
-            text = "Scan the track with a separate phone, place the hidden card, then reveal its year — one card per turn, one timeline per deck."
+            text = "Scan the track — one timeline per deck."
         tone = ""
     elif game.phase == "revealed":
         if game.last_correct:
