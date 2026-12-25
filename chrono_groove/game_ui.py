@@ -31,6 +31,11 @@ GAME_STYLES = """
 .game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid #d8cbbb; }
 .game-hero .game-title { margin: .05rem 0 0; color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
 .game-hero .eyebrow { font-size: .64rem; }
+/* A single word space at this size reads as no gap next to bold text, so the
+   "per deck" pun gets a little extra room. */
+.game-hero .eyebrow strong,
+.game-status strong,
+.practice-tip strong { margin-left: .22em; }
 .game-status { display: flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; color: #52605a; background: rgba(255, 253, 248, .72); border-left: 4px solid #a5b49a; font-size: .92rem; font-weight: 700; line-height: 1.35; }
 .game-status.correct { color: #29492f; background: #e4eadf; border-left-color: #567958; }
 .game-status.wrong { color: #7b3024; background: #f5dfd9; border-left-color: #b34a37; }
@@ -106,7 +111,7 @@ GAME_STYLES = """
 }
 /* Setup deck picker: every deck is one illustrated tile, and the whole tile is the
    click target (an invisible button is stretched over the artwork and copy). */
-.deck-tile-label { margin: .2rem 0 .45rem; color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.deck-tile-label { margin: .1rem 0 .5rem; color: #17221f; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
 .deck-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 172px; overflow: hidden; border: 1px solid #ded4c7; border-radius: 14px; background: linear-gradient(160deg, #e9dfd0, #d8cbbb); box-shadow: 0 6px 18px rgba(66, 48, 32, .12); }
 .deck-tile > .deck-tile-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .deck-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 34, 31, .05) 0%, rgba(23, 34, 31, .55) 55%, rgba(23, 34, 31, .92) 100%); }
@@ -473,7 +478,7 @@ def _render_deck_picker(deck_id: str) -> str:
     chosen = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
     if chosen not in DECKS:
         chosen = DEFAULT_DECK_ID
-    st.markdown('<div class="deck-tile-label">Choose a deck</div>', unsafe_allow_html=True)
+    st.markdown('<div class="deck-tile-label">Per Deck:</div>', unsafe_allow_html=True)
     with st.container(key="deck_picker"):
         columns = st.columns(len(deck_ids))
         for column, candidate in zip(columns, deck_ids, strict=True):
