@@ -5,7 +5,7 @@ from html import escape
 
 import streamlit as st
 
-from .artwork import artwork_payload
+from .artwork import artwork_payload, image_data_url
 from .cards import qr_data_url, spotify_code_url, spotify_track_url
 from .catalog import DECKS, DEFAULT_DECK_ID, load_deck
 from .flags import append_flag, unflagged_cards
@@ -103,6 +103,30 @@ GAME_STYLES = """
 @media (min-width: 768px) {
   .game-status .status-narrow { display: none; }
   .game-status .status-wide { display: inline; }
+}
+/* Setup deck picker: every deck is one illustrated tile, and the whole tile is the
+   click target (an invisible button is stretched over the artwork and copy). */
+.deck-tile-label { margin: .2rem 0 .45rem; color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.deck-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 172px; overflow: hidden; border: 1px solid #ded4c7; border-radius: 14px; background: linear-gradient(160deg, #e9dfd0, #d8cbbb); box-shadow: 0 6px 18px rgba(66, 48, 32, .12); }
+.deck-tile > .deck-tile-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.deck-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 34, 31, .05) 0%, rgba(23, 34, 31, .55) 55%, rgba(23, 34, 31, .92) 100%); }
+.deck-tile-body { position: relative; z-index: 1; padding: .7rem .8rem .75rem; color: #fffdf8; }
+.deck-tile-kind { display: inline-block; margin-bottom: .3rem; padding: .1rem .38rem; border-radius: 999px; background: rgba(255, 253, 248, .22); font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.deck-tile-name { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.15; }
+.deck-tile-desc { margin-top: .2rem; color: rgba(255, 253, 248, .82); font-size: .68rem; line-height: 1.3; }
+.deck-tile-selected { position: absolute; top: .5rem; right: .55rem; padding: .12rem .4rem; border-radius: 999px; background: #c95f3d; color: #fffdf8; font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.deck-tile.selected { border-color: #c95f3d; box-shadow: 0 0 0 2px #c95f3d, 0 8px 22px rgba(201, 95, 61, .28); }
+.deck-tile.kind-news::after { background: linear-gradient(180deg, rgba(16, 42, 46, .1) 0%, rgba(16, 42, 46, .6) 55%, rgba(12, 32, 35, .94) 100%); }
+.deck-tile.kind-popular::after { background: linear-gradient(180deg, rgba(40, 12, 14, .1) 0%, rgba(40, 12, 14, .6) 55%, rgba(28, 8, 10, .94) 100%); }
+[class*="st-key-deck_tile_"] { position: relative; }
+[class*="st-key-deck_tile_"] [data-testid="stElementContainer"]:has([data-testid="stButton"]) { position: absolute; inset: 0; z-index: 3; margin: 0; }
+[class*="st-key-deck_tile_"] [data-testid="stButton"] { width: 100%; height: 100%; margin: 0; }
+[class*="st-key-deck_tile_"] [data-testid="stButton"] button { width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+[class*="st-key-deck_tile_"] [data-testid="stButton"] button:hover { opacity: 0; }
+@media (max-width: 760px) {
+  .st-key-deck_picker [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-deck_picker [data-testid="stColumn"] { flex: 1 1 100%; max-width: 100%; }
+  .deck-tile { min-height: 148px; }
 }
 """
 
@@ -315,7 +339,7 @@ def _missed_cards_markup(cards: list[dict], deck_id: str | None = None) -> str:
 
 def _render_results(game: GameState) -> None:
     st.markdown('<h2 class="game-heading">Results</h2>', unsafe_allow_html=True)
-    st.caption("One timeline per deck, one practice tip per seat.")
+    st.caption("One timeline **per deck**, one practice tip per seat.")
     for index, seat in enumerate(game.seats):
         attempts = [attempt for attempt in game.attempts if attempt.seat_index == index]
         missed = [attempt.card for attempt in attempts if not attempt.correct]
@@ -325,7 +349,7 @@ def _render_results(game: GameState) -> None:
         st.caption(f"{len(seat.cards)} correct {card_label} · {len(missed)} {miss_label}")
         st.markdown(
             f'<div class="practice-tip"><span class="practice-note" aria-hidden="true">♪</span> '
-            f"{escape(practice_suggestion(missed, game.deck_id))}</div>",
+            f'{escape(practice_suggestion(missed, game.deck_id)).replace("per deck", "<strong>per deck</strong>")}</div>',
             unsafe_allow_html=True,
         )
         st.markdown('<div class="result-section-label">Correct cards</div>', unsafe_allow_html=True)
@@ -382,9 +406,11 @@ def _render_game_status(game: GameState | None) -> None:
             text = "Game ended by the players. No winner was declared."
         tone = " ended"
     if narrow is None:
-        body = escape(text)
+        body = escape(text).replace("per deck", "<strong>per deck</strong>")
     else:
-        body = f'<span class="status-wide">{escape(text)}</span><span class="status-narrow">{escape(narrow)}</span>'
+        wide = escape(text).replace("per deck", "<strong>per deck</strong>")
+        short = escape(narrow).replace("per deck", "<strong>per deck</strong>")
+        body = f'<span class="status-wide">{wide}</span><span class="status-narrow">{short}</span>'
     st.markdown(f'<div class="game-status{tone}">{body}</div>', unsafe_allow_html=True)
 
 
@@ -392,8 +418,8 @@ def render_game_view() -> None:
     st.markdown(f"<style>{GAME_STYLES}</style>", unsafe_allow_html=True)
     with st.container(key="game_view", gap="small"):
         st.markdown(
-            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game · one groove per deck</div>'
-            '<div class="game-title" role="heading" aria-level="1">Build the timeline</div></div></div>',
+            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game · one groove <strong>per deck</strong></div>'
+            '<div class="game-title" role="heading" aria-level="1">Timeline Game</div></div></div>',
             unsafe_allow_html=True,
         )
         game: GameState | None = st.session_state.get("game_state")
@@ -420,20 +446,53 @@ def render_game_view() -> None:
         _render_game_controls(game)
 
 
-def _render_setup() -> None:
-    deck_ids = tuple(DECKS)
-    deck_id = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
-    if deck_id not in DECKS:
-        deck_id = DEFAULT_DECK_ID
-    deck_id = st.selectbox(
-        "Source",
-        deck_ids,
-        index=deck_ids.index(deck_id),
-        format_func=lambda item: DECKS[item].label,
-        key="setup_deck_id",
+def _deck_tile_markup(deck_id: str, selected: bool) -> str:
+    """Return the presentational markup for one selectable deck tile."""
+    deck = DECKS[deck_id]
+    art = ""
+    if deck.tile_image:
+        asset = deck.path.parent / deck.tile_image
+        if not asset.is_file():
+            raise ValueError(f"Deck '{deck.label}' is missing its tile image: {asset}")
+        art = f'<img class="deck-tile-art" src="{image_data_url(asset)}" alt="" aria-hidden="true">'
+    badge = f'<div class="deck-tile-kind">{escape(deck.family)}</div>' if deck.family else ""
+    chip = '<div class="deck-tile-selected">Selected</div>' if selected else ""
+    return (
+        f'<div class="deck-tile kind-{escape(deck.family)}{" selected" if selected else ""}">'
+        f"{art}"
+        f'<div class="deck-tile-body">{badge}{chip}'
+        f'<div class="deck-tile-name">{escape(deck.label)}</div>'
+        f'<div class="deck-tile-desc">{escape(deck.description)}</div>'
+        f"</div></div>"
     )
-    st.caption(DECKS[deck_id].description)
-    st.caption("One deck per game, one timeline per deck — name the seats and start the groove.")
+
+
+def _render_deck_picker(deck_id: str) -> str:
+    """Show every deck at once as a clickable tile and return the chosen deck."""
+    deck_ids = tuple(DECKS)
+    chosen = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
+    if chosen not in DECKS:
+        chosen = DEFAULT_DECK_ID
+    st.markdown('<div class="deck-tile-label">Choose a deck</div>', unsafe_allow_html=True)
+    with st.container(key="deck_picker"):
+        columns = st.columns(len(deck_ids))
+        for column, candidate in zip(columns, deck_ids, strict=True):
+            with column:
+                with st.container(key=f"deck_tile_{candidate}"):
+                    st.markdown(_deck_tile_markup(candidate, candidate == chosen), unsafe_allow_html=True)
+                    if st.button(
+                        f"Play {DECKS[candidate].label}",
+                        key=f"deck_choice_{candidate}",
+                        use_container_width=True,
+                    ):
+                        st.session_state.selected_deck_id = candidate
+                        st.rerun()
+    return chosen
+
+
+def _render_setup() -> None:
+    deck_id = _render_deck_picker(st.session_state.get("selected_deck_id", DEFAULT_DECK_ID))
+    st.caption("One deck per game, **one timeline per deck** — name the seats and start the groove.")
     teams_column, target_column = st.columns(2)
     with teams_column:
         seat_count = st.selectbox(

@@ -57,6 +57,7 @@ class Deck:
     category_fields: tuple[str, ...] = ()
     display_fields: tuple[str, ...] = ()
     year_bases: tuple[str, ...] = ()
+    tile_image: str | None = None
 
     def __post_init__(self) -> None:
         if self.family not in FAMILY_KINDS:
@@ -89,6 +90,7 @@ DECKS = {
         category_fields=("period", "genre"),
         display_fields=("composer", "period", "genre"),
         year_bases=("composition", "premiere"),
+        tile_image="artwork/bach-portrait.jpg",
     ),
     NEWS_DECK_ID: Deck(
         "Historische gebeurtenissen 1970–2026",
@@ -100,6 +102,7 @@ DECKS = {
         category_fields=("category", "region"),
         display_fields=("region", "category"),
         year_bases=("event",),
+        tile_image="artwork/berlin-wall-1989.jpg",
     ),
     DEATH_METAL_DECK_ID: Deck(
         "Death Metal Top 100",
@@ -111,6 +114,7 @@ DECKS = {
         category_fields=("period", "genre"),
         display_fields=("composer", "period", "genre"),
         year_bases=("release",),
+        tile_image="artwork/cannibal-corpse.jpg",
     ),
 }
 

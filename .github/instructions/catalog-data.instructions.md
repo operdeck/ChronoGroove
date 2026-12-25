@@ -26,5 +26,5 @@ MusicBrainz, or any other network service, and never reads credentials.
 3. Import the source rows while preserving source order: `scripts/import_spotify_playlist.py` for a public playlist, `scripts/import_works_manifest.py` for a committed classical list.
 4. Curate classical years in `year_curation.csv`, then apply them with `scripts/apply_year_curation.py --data-path data/<deck_id>/works.csv --curation-path data/<deck_id>/year_curation.csv --allowed-bases composition,premiere`.
 5. Enrich tracks with `scripts/enrich_spotify_playlist.py --data-path data/<deck_id>/works.csv --playlist-url <url>`, review the exact matches, and record only reviewed exceptions in `spotify_overrides.json`. Use `scripts/enrich_spotify_api.py` only for rows that remain unresolved.
-6. Run `uv run pytest`, then the app: check that the deck appears in the Source selector, a game starts and restarts on the same deck, and `scripts/export_qrsong.py --deck-id <deck_id>` writes `exports/qrsong_<deck_id>.csv`.
+6. Run `uv run pytest`, then the app: check that the deck appears as its own tile on the setup page, a game starts and restarts on the same deck, and `scripts/export_qrsong.py --deck-id <deck_id>` writes `exports/qrsong_<deck_id>.csv`.
 7. Update `README.md`, `docs/music-decks.md` or `docs/year-curation.md`, and this guidance in the same change.

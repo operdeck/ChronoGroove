@@ -5,33 +5,43 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import chrono_groove.game_ui as game_ui
+from chrono_groove.catalog import DECKS
 from chrono_groove.flags import append_flag, read_flags
 
 APP_PATH = Path(__file__).parents[1] / "app.py"
 
 
-def _source_selectbox(app: AppTest):
-    return next(selectbox for selectbox in app.selectbox if selectbox.label == "Source")
+def _deck_tile(app: AppTest, deck_id: str):
+    label = f"Play {DECKS[deck_id].label}"
+    return next(button for button in app.button if button.label == label)
 
 
-def test_app_opens_on_game_setup_with_source_selection():
+def _choose_deck(app: AppTest, deck_id: str) -> AppTest:
+    """Click a deck tile, which is the whole click target on the setup page."""
+    return _deck_tile(app, deck_id).click().run()
+
+
+def test_app_opens_on_setup_with_a_tile_per_deck():
     app = AppTest.from_file(str(APP_PATH)).run()
 
     assert not app.exception
-    assert [selectbox.label for selectbox in app.main.selectbox] == ["Source", "Teams"]
+    assert [selectbox.label for selectbox in app.main.selectbox] == ["Teams"]
     assert [slider.label for slider in app.main.select_slider] == ["Cards to win"]
     assert not app.sidebar.selectbox
     assert not app.sidebar.select_slider
     assert [field.label for field in app.text_input] == ["Seat 1", "Seat 2"]
+    assert [button.label for button in app.button if button.label.startswith("Play ")] == [
+        "Play NPO Klassiek Top 400 (2025)",
+        "Play Historische gebeurtenissen 1970–2026",
+        "Play Death Metal Top 100",
+    ]
     assert "Start game" in [button.label for button in app.button]
     assert not app.sidebar.button
 
-    source = _source_selectbox(app)
-    assert list(source.options) == [
-        "NPO Klassiek Top 400 (2025)",
-        "Historische gebeurtenissen 1970–2026",
-        "Death Metal Top 100",
-    ]
+    tiles = [markdown.value for markdown in app.markdown if 'class="deck-tile kind-' in markdown.value]
+    assert len(tiles) == 3
+    assert sum('class="deck-tile-art"' in tile for tile in tiles) == 3
+    assert sum("deck-tile-selected" in tile for tile in tiles) == 1
 
 
 def test_setup_controls_team_count_and_target():
@@ -75,12 +85,12 @@ def test_turn_instruction_ships_a_wide_and_a_narrow_variant():
     assert '<span class="status-wide">' in instruction
     assert '<span class="status-narrow">' in instruction
     assert "Scan the track with a separate phone, place the hidden card, then reveal its year" in instruction
-    assert "Scan the track — one timeline per deck." in instruction
+    assert "one timeline <strong>per deck</strong>." in instruction
 
 
 def test_news_game_starts_reveals_and_offers_a_flag_dialog():
     app = AppTest.from_file(str(APP_PATH)).run()
-    _source_selectbox(app).set_value("historie_1970_2026").run()
+    _choose_deck(app, "historie_1970_2026")
     next(button for button in app.button if button.label == "Start game").click().run()
 
     game = app.session_state["game_state"]
@@ -228,7 +238,7 @@ def test_failed_flag_save_keeps_game_unchanged(tmp_path, monkeypatch):
 )
 def test_score_staff_uses_deck_family_symbol_and_keeps_notes(deck_id, symbol):
     app = AppTest.from_file(str(APP_PATH)).run()
-    _source_selectbox(app).set_value(deck_id).run()
+    _choose_deck(app, deck_id)
     next(button for button in app.button if button.label == "Start game").click().run()
     next(button for button in app.button if button.label == "Reveal card").click().run()
 
@@ -241,7 +251,7 @@ def test_score_staff_uses_deck_family_symbol_and_keeps_notes(deck_id, symbol):
 
 def test_death_metal_game_starts_with_track_qr_cards():
     app = AppTest.from_file(str(APP_PATH)).run()
-    _source_selectbox(app).set_value("death_metal_top_100").run()
+    _choose_deck(app, "death_metal_top_100")
     next(button for button in app.button if button.label == "Start game").click().run()
 
     game = app.session_state["game_state"]
