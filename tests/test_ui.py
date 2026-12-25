@@ -62,6 +62,22 @@ def test_setup_controls_team_count_and_target():
     assert restarted.deck_id == game.deck_id
 
 
+def test_turn_instruction_ships_a_wide_and_a_narrow_variant():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    instruction = next(
+        markdown.value
+        for markdown in app.markdown
+        if '<div class="game-status' in markdown.value and "status-wide" in markdown.value
+    )
+
+    assert '<span class="status-wide">' in instruction
+    assert '<span class="status-narrow">' in instruction
+    assert "Scan the track with a separate phone, place the hidden card, then reveal its year" in instruction
+    assert "Scan the track — one timeline per deck." in instruction
+
+
 def test_news_game_starts_reveals_and_offers_a_flag_dialog():
     app = AppTest.from_file(str(APP_PATH)).run()
     _source_selectbox(app).set_value("historie_1970_2026").run()

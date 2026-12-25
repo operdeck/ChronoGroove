@@ -35,6 +35,10 @@ GAME_STYLES = """
 .game-status.correct { color: #29492f; background: #e4eadf; border-left-color: #567958; }
 .game-status.wrong { color: #7b3024; background: #f5dfd9; border-left-color: #b34a37; }
 .game-status.ended { color: #52605a; background: #eef1e6; border-left-color: #8a948d; }
+/* The turn instruction ships in two lengths: the short one below 768px keeps the
+   status bar on a single line, the full one fits from 768px up. */
+.game-status .status-narrow { display: inline; }
+.game-status .status-wide { display: none; }
 .turn-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; }
 .turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
 .turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
@@ -95,6 +99,10 @@ GAME_STYLES = """
   .st-key-turn_actions [data-testid="stButton"] button * { white-space: normal !important; }
   .st-key-turn_actions [data-testid="stButton"] button,
   .st-key-reveal_action [data-testid="stButton"] button { min-height: 3.55rem; }
+}
+@media (min-width: 768px) {
+  .game-status .status-narrow { display: none; }
+  .game-status .status-wide { display: inline; }
 }
 """
 
@@ -336,17 +344,27 @@ def _render_results(game: GameState) -> None:
             st.caption("No missed cards.")
 
 
+INSTRUCTION_WIDE = {
+    "news": "Read the question, place the hidden card, then reveal its year — one timeline per deck.",
+    "music": "Scan the track with a separate phone, place the hidden card, then reveal its year — one timeline per deck.",
+}
+INSTRUCTION_NARROW = {
+    "news": "Read the question — one timeline per deck.",
+    "music": "Scan the track — one timeline per deck.",
+}
+
+
 def _render_game_status(game: GameState | None) -> None:
     """Render the persistent instruction/result line above the active timeline."""
+    narrow = None
     if game is None:
         text, tone = "Choose your source, teams, and target, then start the game. One groove per deck.", ""
     elif game.phase == "revealed" and game.last_flagged:
         text, tone = "Card flagged and removed. The same team can play again.", ""
     elif game.phase == "playing":
-        if game.active_card.get("kind") == "news":
-            text = "Read the question — one timeline per deck."
-        else:
-            text = "Scan the track — one timeline per deck."
+        family = "news" if game.active_card.get("kind") == "news" else "music"
+        text = INSTRUCTION_WIDE[family]
+        narrow = INSTRUCTION_NARROW[family]
         tone = ""
     elif game.phase == "revealed":
         if game.last_correct:
@@ -363,7 +381,11 @@ def _render_game_status(game: GameState | None) -> None:
         else:
             text = "Game ended by the players. No winner was declared."
         tone = " ended"
-    st.markdown(f'<div class="game-status{tone}">{escape(text)}</div>', unsafe_allow_html=True)
+    if narrow is None:
+        body = escape(text)
+    else:
+        body = f'<span class="status-wide">{escape(text)}</span><span class="status-narrow">{escape(narrow)}</span>'
+    st.markdown(f'<div class="game-status{tone}">{body}</div>', unsafe_allow_html=True)
 
 
 def render_game_view() -> None:
