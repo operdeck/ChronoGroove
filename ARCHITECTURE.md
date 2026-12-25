@@ -65,6 +65,7 @@ The news deck is the "Historische gebeurtenissen 1970–2026" collection. `data/
 ## Validation
 
 - Python rule and UI tests: `uv run pytest`
+- Python lint: `uv run ruff check .` (configured in `pyproject.toml`)
 - Streamlit smoke test: `uv run streamlit run app.py` or the existing `AppTest` pattern in tests.
 - React component build: `cd chrono_groove/timeline_component && npm ci && npm run build`
 - React component logic tests: `cd chrono_groove/timeline_component && npm test`

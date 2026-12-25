@@ -18,6 +18,7 @@
 ## Build and Test
 
 - Python dependencies: `uv sync`
+- Python lint: `uv run ruff check .` (rules live in `pyproject.toml`; E501 stays off because curated facts and Dutch card text run long)
 - Python tests: `uv run pytest`
 - Run the app: `uv run streamlit run app.py`
 - Build the drag component: `cd chrono_groove/timeline_component && npm ci && npm run build`
