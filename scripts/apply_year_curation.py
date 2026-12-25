@@ -4,7 +4,6 @@ import argparse
 import csv
 from pathlib import Path
 
-
 ROOT = Path(__file__).parents[1]
 DEFAULT_DATA_PATH = ROOT / "data" / "npo_klassiek_top_400_2025" / "works.csv"
 DEFAULT_CURATION_PATH = ROOT / "data" / "npo_klassiek_top_400_2025" / "year_curation.csv"

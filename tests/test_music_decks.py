@@ -8,16 +8,14 @@ import pytest
 from chrono_groove import catalog
 from scripts import export_qrsong as qrsong
 from scripts import import_spotify_playlist as importer
+from scripts.apply_year_curation import apply_curation, curated_years
+from scripts.apply_year_curation import main as apply_year_curation_main
 from scripts.export_qrsong import verified_tracks
-from scripts.apply_year_curation import apply_curation, curated_years, main as apply_year_curation_main
-from scripts.import_works_manifest import (
-    DEFAULT_DATA_PATH as CLASSICAL_DATA_PATH,
-    DEFAULT_MANIFEST as CLASSICAL_MANIFEST,
-    build_rows as build_manifest_rows,
-    read_manifest,
-)
+from scripts.import_works_manifest import DEFAULT_DATA_PATH as CLASSICAL_DATA_PATH
+from scripts.import_works_manifest import DEFAULT_MANIFEST as CLASSICAL_MANIFEST
+from scripts.import_works_manifest import build_rows as build_manifest_rows
+from scripts.import_works_manifest import read_manifest
 from scripts.works_manifest import WORKS_COLUMNS, read_works_csv, write_works_csv
-
 
 PLAYLIST_ID = "3Wu5a8j0WzMtxHGsa8vOKa"
 

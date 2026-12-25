@@ -2,10 +2,10 @@
 
 import argparse
 import csv
-from difflib import SequenceMatcher
 import json
 import re
 import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 if __package__:

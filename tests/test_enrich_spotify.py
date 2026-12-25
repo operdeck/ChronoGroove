@@ -6,7 +6,6 @@ import pytest
 
 from scripts import enrich_spotify_api, enrich_spotify_playlist
 
-
 FIELDS = ["id", "composer", "title", "spotify_track_id", "spotify_source", "spotify_recording"]
 
 

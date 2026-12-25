@@ -1,5 +1,3 @@
-from pathlib import Path
-import re
 from urllib.parse import quote_plus
 
 import polars as pl
@@ -7,20 +5,18 @@ import pytest
 
 from chrono_groove import catalog
 from chrono_groove.catalog import load_deck
-from scripts.export_qrsong import verified_tracks
 from scripts import enrich_spotify_playlist
+from scripts.apply_year_curation import curated_years
 from scripts.enrich_spotify_playlist import (
     apply_track_overrides,
     extract_catalog_number_map,
-    extract_catalog_numbers,
     load_track_overrides,
     matching_track,
     matching_tracks_in_order,
     matching_tracks_unique,
-    normalize,
     playlist_id,
 )
-from scripts.apply_year_curation import curated_years
+from scripts.export_qrsong import verified_tracks
 from scripts.playlist_sources import SpotifyPlaylistSource, source_for_playlist
 
 DATA_PATH = catalog.DECKS[catalog.DEFAULT_DECK_ID].path
@@ -400,8 +396,8 @@ def test_catalog_spotify_tracks_do_not_conflict_with_work_numbers():
     for row in works.iter_rows(named=True):
         work_numbers = extract_catalog_number_map(row["title"])
         recording_numbers = extract_catalog_number_map(row["spotify_recording"])
-        for catalog in work_numbers.keys() & recording_numbers.keys():
-            assert work_numbers[catalog].intersection(recording_numbers[catalog]), row["id"]
+        for catalog_number in work_numbers.keys() & recording_numbers.keys():
+            assert work_numbers[catalog_number].intersection(recording_numbers[catalog_number]), row["id"]
 
 
 def test_catalog_special_spotify_mappings_are_explicit():

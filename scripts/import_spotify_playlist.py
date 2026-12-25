@@ -9,7 +9,6 @@ the card's year anchor.
 import argparse
 import json
 import re
-import sys
 import time
 import unicodedata
 from html import unescape
@@ -19,9 +18,13 @@ from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 if __package__:
-    from .works_manifest import WORKS_COLUMNS, write_works_csv
+    # WORKS_COLUMNS is re-exported on purpose: tests assert that both importers
+    # reference the single shared manifest schema.
+    from .works_manifest import WORKS_COLUMNS as WORKS_COLUMNS
+    from .works_manifest import write_works_csv
 else:
-    from works_manifest import WORKS_COLUMNS, write_works_csv
+    from works_manifest import WORKS_COLUMNS as WORKS_COLUMNS
+    from works_manifest import write_works_csv
 
 
 ROOT = Path(__file__).parents[1]

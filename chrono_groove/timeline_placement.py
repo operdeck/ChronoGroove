@@ -4,7 +4,6 @@ from pathlib import Path
 
 import streamlit.components.v1 as components
 
-
 COMPONENT_BUILD = Path(__file__).parent / "timeline_component" / "build"
 _timeline_component = components.declare_component(
     "chronogroove_timeline_placement",

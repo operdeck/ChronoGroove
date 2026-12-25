@@ -3,7 +3,6 @@
 from re import sub
 from urllib.parse import urlparse
 
-
 REGION_KEYWORDS = (
     ("Nederland", (
         "nederland", "nederlandse", "amsterdam", "den haag", "rotterdam", "bijlmer", "enschede",

@@ -23,16 +23,20 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install uv and Python 3.13
-        uses: astral-sh/setup-uv@v6
+        # setup-uv publishes no moving major tag, so this pins the release.
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.13"
           enable-cache: true
 
       - name: Install dependencies
         run: uv sync --frozen --python 3.13
+
+      - name: Lint with ruff
+        run: uv run --python 3.13 ruff check .
 
       - name: Run Python tests
         run: uv run --python 3.13 pytest
@@ -43,10 +47,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm

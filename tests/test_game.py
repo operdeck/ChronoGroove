@@ -15,7 +15,6 @@ from chrono_groove.game import (
     placement_is_correct,
     restart_game,
     reveal_card,
-    set_insertion_index,
     void_flagged_attempt,
 )
 from chrono_groove.game_ui import (

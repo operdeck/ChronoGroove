@@ -1,15 +1,14 @@
 """Playlist-source abstractions used by catalog importers."""
 
 import base64
-from dataclasses import dataclass
 import json
 import os
 import re
-from typing import Protocol
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
-
 
 SPOTIFY_PLAYLIST_ID_PATTERN = re.compile(r"^[A-Za-z0-9]{22}$")
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
