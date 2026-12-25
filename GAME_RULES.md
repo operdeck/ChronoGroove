@@ -23,7 +23,7 @@ Play a shared-screen timeline game with one of the supported decks. Each deck is
 ## Turn flow
 
 1. The active seat sees one new card face down. For a music deck the front shows a QR code to scan with a separate phone. For the news deck the front shows the card's question and no QR code. The card's year and answer details remain hidden in both decks.
-2. The active seat learns the card's subject and drags the face-down card into its prominent timeline. For music, the track is played by an external phone; players may replay it as often as they like, and the game neither controls nor tracks playback. With no cards in the timeline, there is only one possible position.
+2. The active seat learns the card's subject and drags the face-down card into its prominent timeline. Every turn starts with the new card in the left-most slot, whatever position was chosen on earlier turns. For music, the track is played by an external phone; players may replay it as often as they like, and the game neither controls nor tracks playback. With no cards in the timeline, there is only one possible position.
 3. The active seat selects **Reveal card**. The card's year and details appear, and the game checks the placement.
 4. If the placement is correct, the card is added to the seat's timeline in chronological order and is highlighted with a subtle green border.
 5. If the placement is wrong, the attempted card stays in that seat's timeline at the chosen position with a subtle red outline and a red cross, but it is not added to the collection. Advancing to the next turn removes it; the accepted collection is unchanged.

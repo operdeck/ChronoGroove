@@ -13,8 +13,8 @@ from chrono_groove.game import (
     create_game,
     end_game,
     placement_is_correct,
-    reveal_card,
     restart_game,
+    reveal_card,
     set_insertion_index,
     void_flagged_attempt,
 )
@@ -22,6 +22,7 @@ from chrono_groove.game_ui import (
     _missed_cards_markup,
     _score_card_lists,
     _score_staff_svg,
+    active_timeline_key,
     correct_reveal_highlight_id,
     incorrect_reveal_highlight_id,
     practice_suggestion,
@@ -59,6 +60,35 @@ def news_card(card_id: str, year: int) -> dict:
 
 def game_with(seats: list[GameSeat], *, target: int = 8) -> GameState:
     return GameState(seats, target, [card("next", 1800)], 0, card("current", 1800))
+
+
+def test_new_turn_starts_with_the_card_in_the_leftmost_position():
+    game = game_with([GameSeat("A", [card("left", 1600)]), GameSeat("B")])
+    game.active_card = card("first", 1500)
+    game.insertion_index = 1
+
+    reveal_card(game)
+    advance_turn(game, same_seat=True)
+
+    assert game.insertion_index == 0
+
+
+def test_each_turn_and_game_uses_its_own_timeline_component_key():
+    game = game_with([GameSeat("A", [card("left", 1600)]), GameSeat("B")])
+    first_key = active_timeline_key(game)
+
+    # Stable within a turn, so reruns keep the picked position...
+    assert active_timeline_key(game) == first_key
+    reveal_card(game)
+    # ...and the revealed view shares the key, so the component stays in place.
+    assert active_timeline_key(game) == first_key
+
+    advance_turn(game, same_seat=True)
+
+    # Streamlit replays the last value for a key, so a fresh key per turn is what
+    # stops the previous choice from being read as this turn's position.
+    assert active_timeline_key(game) != first_key
+    assert active_timeline_key(restart_game(game, [card("other", 1700)])) != first_key
 
 
 def test_create_game_randomizes_start_and_draws_only_playable_cards():
