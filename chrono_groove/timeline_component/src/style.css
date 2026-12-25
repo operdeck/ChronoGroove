@@ -326,6 +326,34 @@ body {
   border: 2px solid #547858;
 }
 
+/* While a card is dragged, the cards and slots around the active slot slide apart
+   so the drop zone gains room. Only transforms change: the row never reflows, the
+   dragged card keeps tracking the pointer, and long timelines stay smooth. */
+.timeline-row.is-dragging .timeline-card:not(.new-card),
+.timeline-row.is-dragging .insertion-slot {
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.timeline-row.is-dragging .drop-before {
+  transform: translateX(calc(var(--drop-gap, 96px) / -2));
+}
+
+.timeline-row.is-dragging .drop-after {
+  transform: translateX(calc(var(--drop-gap, 96px) / 2));
+}
+
+.timeline-row.is-dragging .insertion-slot {
+  opacity: 0.55;
+}
+
+.timeline-row.is-dragging .insertion-slot.drop-target {
+  opacity: 1;
+}
+
+.insertion-slot.drop-target {
+  box-shadow: 0 0 0 3px rgba(84, 120, 88, 0.35);
+}
+
 @media (max-width: 600px) {
   .timeline-card {
     flex-basis: var(--timeline-card-width, 164px);

@@ -56,6 +56,10 @@ jobs:
         working-directory: chrono_groove/timeline_component
         run: npm ci
 
+      - name: Run component logic tests
+        working-directory: chrono_groove/timeline_component
+        run: npm test
+
       - name: Rebuild the timeline component
         working-directory: chrono_groove/timeline_component
         run: npm run build
