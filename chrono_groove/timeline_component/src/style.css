@@ -3,7 +3,7 @@
 :root {
   font-family: "DM Sans", sans-serif;
   color: #17221f;
-  background: #f6f1e8;
+  background: transparent;
   font-synthesis: none;
 }
 
@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  background: #f6f1e8;
+  background: transparent;
 }
 
 .timeline-scroll {

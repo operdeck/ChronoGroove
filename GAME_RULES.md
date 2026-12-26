@@ -59,8 +59,9 @@ Keep the instruction and reveal result in one persistent status area above the a
 - No further turn is started after a winner is declared unless the winning card is flagged and the win revoked.
 - The target is fixed for the game and its restarts; it cannot change during play.
 - In a one-seat game, the same rules form a solo challenge. Reaching the target is the only success condition; there is no turn or card limit. The turn-advance control should read **Next turn** instead of **Next team**.
-- An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the results page. This also covers a player or team choosing to abandon the game.
-- A **Restart Game** button is available during play and after the game ends. After confirmation, it starts a fresh shuffled game from the same deck with the same seats and current target, clears all collections, scores, and attempt history, and randomly selects a new starting seat.
+- An **End game** button is available during an active game. It ends the game without declaring a winner and goes straight to the results page; there is no confirmation step. This also covers a player or team choosing to abandon the game.
+- A **Restart game** button starts a fresh shuffled game immediately from the same deck with the same seats and current target, clears all collections, scores, and attempt history, and randomly selects a new starting seat.
+- On the results page two controls remain: **Restart same game with same teams** keeps deck, seats, icons, and target and reshuffles, while **New setup** returns to the deck tiles.
 
 ## Scores and results
 
@@ -82,7 +83,7 @@ The interface should make the current state and available action clear:
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
 5. **Complete:** show the winning seat and the results page.
-6. **Ended:** show the results page when players choose **End Game** or the draw pile is exhausted, without naming a winner.
+6. **Ended:** show the results page when players choose **End game** or the draw pile is exhausted, without naming a winner.
 
 ## Open design questions
 

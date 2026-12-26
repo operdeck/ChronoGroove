@@ -90,8 +90,7 @@ def test_setup_controls_team_count_and_target():
     assert not app.selectbox
     assert not app.select_slider
 
-    next(button for button in app.button if button.label == "Restart Game").click().run()
-    next(button for button in app.button if button.label == "Confirm restart").click().run()
+    next(button for button in app.button if button.label == "Restart game").click().run()
 
     assert not app.exception
     restarted = app.session_state["game_state"]
@@ -117,7 +116,35 @@ def test_turn_instruction_ships_a_wide_and_a_narrow_variant():
     assert "one timeline <strong>per deck</strong>." in instruction
 
 
-def test_news_game_starts_reveals_and_offers_a_flag_dialog():
+def test_ending_a_game_goes_straight_to_results():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+
+    next(button for button in app.button if button.label == "End game").click().run()
+
+    assert not app.exception
+    assert app.session_state["game_state"].phase == "ended"
+    labels = [button.label for button in app.button]
+    assert not [label for label in labels if "Confirm" in label or "Keep playing" in label]
+    assert "Restart same game with same teams" in labels
+    assert "New setup" in labels
+    assert any("Results" in markdown.value for markdown in app.markdown)
+
+
+def test_new_setup_returns_to_the_deck_tiles():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    next(button for button in app.button if button.label == "Start game").click().run()
+    next(button for button in app.button if button.label == "End game").click().run()
+    next(button for button in app.button if button.label == "New setup").click().run()
+
+    assert app.session_state["game_state"] is None
+    assert [button.label for button in app.button if button.label.startswith("Play ")] == [
+        "Play NPO Klassiek Top 400 (2025)",
+        "Play Historische gebeurtenissen 1970–2026",
+        "Play Death Metal Top 100",
+    ]
+
+
     app = AppTest.from_file(str(APP_PATH)).run()
     _choose_deck(app, "historie_1970_2026")
     next(button for button in app.button if button.label == "Start game").click().run()

@@ -24,19 +24,46 @@ from .game import (
 from .timeline_placement import timeline_placement
 
 GAME_STYLES = """
+
+/* Per-deck palettes. A hidden marker (injected by render_game_view) selects the
+   theme, so switching decks repaints the page without touching the widgets. */
+[data-testid="stAppViewContainer"]:has(.theme-classical) {
+  --ink: #17273f; --muted: #4b5f7a; --panel: rgba(255, 255, 255, .74); --panel-border: #c3d2e6;
+  background: radial-gradient(130% 95% at 50% 0%, #eef4fc 0%, #dfe8f6 55%, #d3dff0 100%);
+}
+[data-testid="stAppViewContainer"]:has(.theme-news) {
+  --ink: #3b3320; --muted: #7a6a44; --panel: rgba(255, 253, 244, .84); --panel-border: #e6d9b4;
+  background: radial-gradient(130% 95% at 50% 0%, #fffdf3 0%, #fdf4d8 55%, #f7eabd 100%);
+}
+[data-testid="stAppViewContainer"]:has(.theme-popular) {
+  --ink: #f4f1e8; --muted: #b9b2a4; --panel: rgba(255, 255, 255, .07); --panel-border: #3c3c42;
+  background: radial-gradient(130% 95% at 50% 0%, #1e1e23 0%, #121215 55%, #07070a 100%);
+}
+[data-testid="stAppViewContainer"] {
+  --ink: #17221f; --muted: #52605a; --panel: rgba(255, 253, 248, .72); --panel-border: #ded4c7;
+}
+/* Streamlit's own header is white by default; let the deck palette show through it. */
+[data-testid="stHeader"] { background: transparent; }
+/* The dark deck needs light text in the places Streamlit paints itself. */
+[data-testid="stAppViewContainer"]:has(.theme-popular) h1,
+[data-testid="stAppViewContainer"]:has(.theme-popular) h2,
+[data-testid="stAppViewContainer"]:has(.theme-popular) h3,
+[data-testid="stAppViewContainer"]:has(.theme-popular) h4,
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stWidgetLabel"] p,
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stCaptionContainer"] p { color: var(--ink); }
 .st-key-game_view [data-testid="stVerticalBlock"] { gap: .4rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 4rem; padding-bottom: 2rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) > [data-testid="stVerticalBlock"] { gap: .5rem; }
 .st-key-game_view [data-testid="stButton"] button { min-height: 2.4rem; padding-top: .3rem; padding-bottom: .3rem; }
-.game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid #d8cbbb; }
-.game-hero .game-title { margin: .05rem 0 0; color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
+.game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid var(--panel-border); }
+.game-hero .game-title { margin: .05rem 0 0; color: var(--ink); font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
 .game-hero .eyebrow { font-size: .64rem; }
 /* A single word space at this size reads as no gap next to bold text, so the
    "per deck" pun gets a little extra room. */
 .game-hero .eyebrow strong,
 .game-status strong,
 .practice-tip strong { margin-left: .22em; }
-.game-status { display: flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; color: #52605a; background: rgba(255, 253, 248, .72); border-left: 4px solid #a5b49a; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+.game-status { display: flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; color: var(--muted); background: var(--panel); border-left: 4px solid #a5b49a; font-size: .92rem; font-weight: 700; line-height: 1.35; }
 .game-status.correct { color: #29492f; background: #e4eadf; border-left-color: #567958; }
 .game-status.wrong { color: #7b3024; background: #f5dfd9; border-left-color: #b34a37; }
 .game-status.ended { color: #52605a; background: #eef1e6; border-left-color: #8a948d; }
@@ -45,20 +72,20 @@ GAME_STYLES = """
 .game-status .status-narrow { display: inline; }
 .game-status .status-wide { display: none; }
 .turn-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; }
-.turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
-.turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
+.turn-heading .turn-title { color: var(--ink); font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
+.turn-heading span { color: var(--muted); font-size: .78rem; font-weight: 700; }
 /* Seat icons are inline so the turn heading and status bar keep their height. */
 .seat-icon { margin-right: .4rem; font-size: 1.05em; line-height: 1; }
 .game-status .seat-icon { margin-right: .55rem; font-size: 1.45rem; }
 .score-name .seat-icon { margin-right: .3rem; font-size: 1.1em; }
-.game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: #17221f; }
-.scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: #52605a; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: var(--ink); }
+.scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .scoreboard-heading span { color: #8a948d; font-size: .66rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .4rem; margin-bottom: .4rem; }
-.score-team { min-width: 0; padding: .42rem .6rem .18rem; background: rgba(255, 253, 248, .72); border: 1px solid #ded4c7; border-radius: 8px; }
+.score-team { min-width: 0; padding: .42rem .6rem .18rem; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; }
 .score-team.active { background: #fffaf3; border-color: #c95f3d; box-shadow: 0 0 0 1px rgba(201, 95, 61, .35); }
 .score-team-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
-.score-name { color: #17221f; font-size: .8rem; font-weight: 700; }
+.score-name { color: var(--ink); font-size: .8rem; font-weight: 700; }
 .score-playing { margin-left: .35rem; padding: .06rem .3rem; border-radius: 999px; color: #fffdf8; background: #c95f3d; font-size: .56rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: .12rem; }
 .score-count { color: #c95f3d; font-family: 'Playfair Display', serif; font-size: 1.12rem; line-height: 1; white-space: nowrap; }
 .score-target { color: #8a948d; font-family: 'DM Sans', sans-serif; font-size: .66rem; font-weight: 500; }
@@ -77,7 +104,7 @@ GAME_STYLES = """
 .score-staff .score-clef { fill: #52605a; font-family: 'Noto Music', 'Bravura', 'Apple Symbols', 'Arial Unicode MS', serif; font-size: 56px; }
 .practice-tip { display: flex; gap: .45rem; align-items: flex-start; margin: .35rem 0 .8rem; padding: .6rem .8rem; color: #3e5143; background: #eef1e6; border-left: 4px solid #9cae91; font-weight: 700; }
 .practice-note { color: #c95f3d; font-size: 1.1rem; line-height: 1.2; }
-.result-section-label { margin: .9rem 0 .4rem; color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.result-section-label { margin: .9rem 0 .4rem; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .result-missed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; margin-bottom: .9rem; }
 .result-missed-card { display: flex; gap: .7rem; align-items: flex-start; min-width: 0; padding: .55rem .7rem; background: #fbf1ee; border-left: 3px solid #b34a37; border-radius: 4px; }
 .result-missed-year { color: #b34a37; font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1; }
@@ -115,7 +142,7 @@ GAME_STYLES = """
 }
 /* Setup deck picker: every deck is one illustrated tile, and the whole tile is the
    click target (an invisible button is stretched over the artwork and copy). */
-.deck-tile-label { margin: .1rem 0 .5rem; color: #17221f; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+.deck-tile-label { margin: .1rem 0 .5rem; color: var(--ink); font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
 .deck-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 172px; overflow: hidden; border: 1px solid #ded4c7; border-radius: 14px; background: linear-gradient(160deg, #e9dfd0, #d8cbbb); box-shadow: 0 6px 18px rgba(66, 48, 32, .12); }
 .deck-tile > .deck-tile-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .deck-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 34, 31, .05) 0%, rgba(23, 34, 31, .55) 55%, rgba(23, 34, 31, .92) 100%); }
@@ -125,6 +152,8 @@ GAME_STYLES = """
 .deck-tile-desc { margin-top: .2rem; color: rgba(255, 253, 248, .82); font-size: .68rem; line-height: 1.3; }
 .deck-tile-selected { position: absolute; top: .5rem; right: .55rem; padding: .12rem .4rem; border-radius: 999px; background: #c95f3d; color: #fffdf8; font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .deck-tile.selected { border-color: #c95f3d; box-shadow: 0 0 0 2px #c95f3d, 0 8px 22px rgba(201, 95, 61, .28); }
+/* The theme marker is invisible; the palette rules key off its class. */
+.deck-theme { display: none; }
 .deck-tile.kind-news::after { background: linear-gradient(180deg, rgba(16, 42, 46, .1) 0%, rgba(16, 42, 46, .6) 55%, rgba(12, 32, 35, .94) 100%); }
 .deck-tile.kind-popular::after { background: linear-gradient(180deg, rgba(40, 12, 14, .1) 0%, rgba(40, 12, 14, .6) 55%, rgba(28, 8, 10, .94) 100%); }
 [class*="st-key-deck_tile_"] { position: relative; }
@@ -444,8 +473,17 @@ def _render_game_status(game: GameState | None) -> None:
     st.markdown(f'<div class="game-status{tone}">{badge}{body}</div>', unsafe_allow_html=True)
 
 
+def _render_theme_marker() -> None:
+    """Mark the page with the active deck's family so the palette can follow it."""
+    game = st.session_state.get("game_state")
+    deck_id = (getattr(game, "deck_id", None) or st.session_state.get("selected_deck_id") or DEFAULT_DECK_ID)
+    family = DECKS[deck_id].family if deck_id in DECKS else DECKS[DEFAULT_DECK_ID].family
+    st.markdown(f'<div class="deck-theme theme-{family}" aria-hidden="true"></div>', unsafe_allow_html=True)
+
+
 def render_game_view() -> None:
     st.markdown(f"<style>{GAME_STYLES}</style>", unsafe_allow_html=True)
+    _render_theme_marker()
     with st.container(key="game_view", gap="small"):
         st.markdown(
             '<div class="game-hero"><div><div class="eyebrow">Shared-screen game · one groove <strong>per deck</strong></div>'
@@ -571,7 +609,6 @@ def _render_setup() -> None:
         st.session_state.selected_deck_id = deck_id
         st.session_state.game_state = game
         st.session_state.pop("flag_dialog_open", None)
-        st.session_state.end_game_confirmation = False
         st.rerun()
 
 
@@ -804,51 +841,31 @@ def timeline_card_payload(card: dict) -> dict:
 
 
 def _render_game_controls(game: GameState) -> None:
-    confirmation = st.session_state.get("game_confirmation")
-    if confirmation == "end":
-        st.warning("End this game now? No winner will be declared.")
-        confirm, cancel = st.columns(2)
-        if confirm.button("Confirm end", type="primary"):
-            end_game(game)
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        if cancel.button("Keep playing"):
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        return
-
-    if confirmation == "restart":
-        st.warning("Restart this game? Collections will be cleared; seats and target will stay the same.")
-        confirm, cancel = st.columns(2)
-        if confirm.button("Confirm restart", type="primary"):
-            deck_id = game.deck_id or DEFAULT_DECK_ID
-            st.session_state.game_state = restart_game(
-                game,
-                unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id),
-            )
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        if cancel.button("Keep playing"):
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        return
-
+    """Show the game actions; ending a game goes straight to its results."""
     if game.phase in {"playing", "revealed"}:
         end_column, restart_column = st.columns(2)
-        if end_column.button("End Game"):
-            st.session_state.game_confirmation = "end"
+        if end_column.button("End game"):
+            end_game(game)
             st.rerun()
-        if restart_column.button("Restart Game"):
-            st.session_state.game_confirmation = "restart"
+        if restart_column.button("Restart game"):
+            _restart(game)
             st.rerun()
         return
 
     restart_column, new_game_column = st.columns(2)
-    if restart_column.button("Restart Game"):
-        st.session_state.game_confirmation = "restart"
+    if restart_column.button("Restart same game with same teams"):
+        _restart(game)
         st.rerun()
-    if new_game_column.button("New game", type="primary"):
+    if new_game_column.button("New setup", type="primary"):
         st.session_state.game_state = None
-        st.session_state.pop("game_confirmation", None)
         st.session_state.pop("setup_target", None)
         st.rerun()
+
+
+def _restart(game: GameState) -> None:
+    """Restart the current game with the same deck, seats, icons, and target."""
+    deck_id = game.deck_id or DEFAULT_DECK_ID
+    st.session_state.game_state = restart_game(
+        game,
+        unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id),
+    )
