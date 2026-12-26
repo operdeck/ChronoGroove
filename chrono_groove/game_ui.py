@@ -42,6 +42,14 @@ GAME_STYLES = """
 [data-testid="stAppViewContainer"] {
   --ink: #17221f; --muted: #52605a; --panel: rgba(255, 253, 248, .72); --panel-border: #ded4c7;
 }
+/* Streamlit's default primary red carries white text at ~3.2:1; the app's deeper
+   accent keeps primary buttons legible in every deck palette. */
+[data-testid="stButton"] button[kind="primary"],
+[data-testid="stFormSubmitButton"] button {
+  background: #c9412f; border-color: #c9412f; color: #fffdf8;
+}
+[data-testid="stButton"] button[kind="primary"]:hover,
+[data-testid="stFormSubmitButton"] button:hover { background: #a8331f; border-color: #a8331f; color: #fffdf8; }
 /* Streamlit's own header is white by default; let the deck palette show through it. */
 [data-testid="stHeader"] { background: transparent; }
 /* The dark deck needs light text in the places Streamlit paints itself. */
@@ -51,6 +59,19 @@ GAME_STYLES = """
 [data-testid="stAppViewContainer"]:has(.theme-popular) h4,
 [data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stWidgetLabel"] p,
 [data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stCaptionContainer"] p { color: var(--ink); }
+/* The dark deck needs its own button colours: Streamlit's hover state paints a
+   translucent light tint, which leaves dark text invisible over the black page. */
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="secondary"] {
+  background: #f2eee1; color: #14141a; border-color: #d9d3c4;
+}
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="secondary"]:hover,
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="secondary"]:focus:not(:active) {
+  background: #e4ddc9; color: #14141a; border-color: #c95f3d;
+}
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="primary"],
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="primary"]:hover { color: #fffdf8; }
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stButtonGroup"] button { color: var(--ink); }
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stButtonGroup"] button[aria-checked="true"] { color: #14141a; }
 .st-key-game_view [data-testid="stVerticalBlock"] { gap: .4rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 4rem; padding-bottom: 2rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) > [data-testid="stVerticalBlock"] { gap: .5rem; }

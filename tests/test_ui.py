@@ -47,6 +47,18 @@ def test_app_opens_on_setup_with_a_tile_per_deck():
     assert all(len(group.options) == 6 for group in app.main.button_group)
 
 
+@pytest.mark.parametrize("family", ["classical", "news", "popular"])
+def test_every_deck_family_has_a_palette(family):
+    assert f":has(.theme-{family})" in game_ui.GAME_STYLES
+
+
+def test_dark_palette_keeps_buttons_readable_on_hover():
+    """Streamlit's hover tint turned dark text invisible on the black deck."""
+    styles = game_ui.GAME_STYLES
+    assert 'button[kind="secondary"]:hover' in styles
+    assert 'button[kind="primary"]' in styles
+
+
 def test_team_icon_choices_follow_the_deck_family():
     classical = game_ui.team_icons(DEFAULT_DECK_ID)
     popular = game_ui.team_icons("death_metal_top_100")
