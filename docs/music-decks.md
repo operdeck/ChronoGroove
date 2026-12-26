@@ -7,7 +7,7 @@ Music decks load `data/<deck-id>/works.csv` and declare a **family** in `chrono_
 
 The deck also declares its allowed `year_bases`; `catalog.load_deck()` rejects a playable card whose basis does not match, so a release year can never silently enter a classical deck (or a composition year a popular one).
 
-## Two source paths, one manifest
+## Two source paths, one manifest per deck
 
 Both paths write the shared `works.csv` schema from `scripts/works_manifest.py`:
 
@@ -78,7 +78,7 @@ DEATH_METAL_DECK_ID: Deck(
 ),
 ```
 
-The game setup source selector, game deck binding, QRSong export script, scoring, and results pick it up without further changes.
+The setup page deck tiles, game deck binding, QRSong export script, scoring, and results pick it up without further changes.
 
 Results and practice advice also come from the deck declaration: `item_noun="tracks"`, `category_fields=("period", "genre")`, and `display_fields=("composer", "period", "genre")`. For playlist decks the release decade is therefore the practice category. If a deck's period is constant, reorder `category_fields` so the advice field actually distinguishes its cards.
 
@@ -99,6 +99,24 @@ Playlist matching is heuristic, so a deck can pin reviewed exact tracks in `data
 ```
 
 `scripts/enrich_spotify_playlist.py` reads the file from the directory of the `--data-path` it enriches; a deck without the file uses title/composer matching only. Every entry needs a `spotify:track:` URI, and the loader rejects anything else so a typo cannot silently unlink a card. Keep the deck's reviewed tracks here rather than in script code.
+
+## Card artwork
+
+A revealed card may show one optional illustration of its credited artist or composer. Curation lives in `data/<deck-id>/artwork.csv`, keyed by the catalog's card id:
+
+```csv
+id,image,alt,credit,source_url
+84,artwork/bach-portrait.jpg,"Portrait of Johann Sebastian Bach by Elias Gottlob Haussmann","Elias Gottlob Haussmann (1746), public domain, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg
+```
+
+- `image` is a path inside `data/<deck-id>/`; `alt`, `credit`, and `source_url` are required on every row.
+- Keep the optimized file next to the sidecar under `data/<deck-id>/artwork/`: a square thumbnail crop (roughly 240×240), JPEG/PNG/WebP, roughly 7–21 kB.
+- The classical deck illustrates the **credited composer**: one portrait per composer, reused by every card of that composer (383 of its 400 works are covered by 134 portraits). Playlist decks name each track's artist or composer, so their sample illustrates the artist.
+- The sidecar is separate from `works.csv` on purpose, so re-running an importer, year curation, or enrichment cannot erase curated artwork.
+- The app never fetches or hotlinks an image. `catalog.load_deck()` inlines each file as a data URL, and only the revealed card face renders it.
+- The component draws the thumbnail as a small overlay in the card's top-right corner, beside the year. It therefore takes no room from the year, title, note, recording line, or Spotify Code; cards narrower than 600px stay text-only because a corner thumbnail would cover the year there. News cards have more free space and no Spotify Code, so there the same image is drawn as a full-width banner above the meta line instead. The credit is printed on the image itself (with the full text in the image's tooltip) and `source_url` keeps the full provenance.
+- A row that names a local file that does not exist fails the deck load with a clear `ValueError`; a card without a row stays text-only.
+- Prefer public-domain files, and record the licence in `credit` and the source page in `source_url` for anything else. A music deck ships a small sample rather than illustrating every card; the news deck is illustrated as far as free licences allow (see [news deck](news-deck.md#card-artwork)).
 
 ## QRSong export
 

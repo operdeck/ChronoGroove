@@ -5,6 +5,7 @@ from html import escape
 
 import streamlit as st
 
+from .artwork import artwork_payload, image_data_url
 from .cards import qr_data_url, spotify_code_url, spotify_track_url
 from .catalog import DECKS, DEFAULT_DECK_ID, load_deck
 from .flags import append_flag, unflagged_cards
@@ -23,28 +24,89 @@ from .game import (
 from .timeline_placement import timeline_placement
 
 GAME_STYLES = """
+
+/* Per-deck palettes. A hidden marker (injected by render_game_view) selects the
+   theme, so switching decks repaints the page without touching the widgets. */
+[data-testid="stAppViewContainer"]:has(.theme-classical) {
+  --ink: #17273f; --muted: #4b5f7a; --panel: rgba(255, 255, 255, .74); --panel-border: #c3d2e6;
+  background: radial-gradient(130% 95% at 50% 0%, #eef4fc 0%, #dfe8f6 55%, #d3dff0 100%);
+}
+[data-testid="stAppViewContainer"]:has(.theme-news) {
+  --ink: #3b3320; --muted: #7a6a44; --panel: rgba(255, 253, 244, .84); --panel-border: #e6d9b4;
+  background: radial-gradient(130% 95% at 50% 0%, #fffdf3 0%, #fdf4d8 55%, #f7eabd 100%);
+}
+[data-testid="stAppViewContainer"]:has(.theme-popular) {
+  --ink: #f4f1e8; --muted: #b9b2a4; --panel: rgba(255, 255, 255, .07); --panel-border: #3c3c42;
+  background: radial-gradient(130% 95% at 50% 0%, #1e1e23 0%, #121215 55%, #07070a 100%);
+}
+[data-testid="stAppViewContainer"] {
+  --ink: #17221f; --muted: #52605a; --panel: rgba(255, 253, 248, .72); --panel-border: #ded4c7;
+}
+/* Streamlit's default primary red carries white text at ~3.2:1; the app's deeper
+   accent keeps primary buttons legible in every deck palette. */
+[data-testid="stButton"] button[kind="primary"],
+[data-testid="stFormSubmitButton"] button {
+  background: #c9412f; border-color: #c9412f; color: #fffdf8;
+}
+[data-testid="stButton"] button[kind="primary"]:hover,
+[data-testid="stFormSubmitButton"] button:hover { background: #a8331f; border-color: #a8331f; color: #fffdf8; }
+/* Streamlit's own header is white by default; let the deck palette show through it. */
+[data-testid="stHeader"] { background: transparent; }
+/* The dark deck needs light text in the places Streamlit paints itself. */
+[data-testid="stAppViewContainer"]:has(.theme-popular) h1,
+[data-testid="stAppViewContainer"]:has(.theme-popular) h2,
+[data-testid="stAppViewContainer"]:has(.theme-popular) h3,
+[data-testid="stAppViewContainer"]:has(.theme-popular) h4,
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stWidgetLabel"] p,
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stCaptionContainer"] p { color: var(--ink); }
+/* The dark deck needs its own button colours: Streamlit's hover state paints a
+   translucent light tint, which leaves dark text invisible over the black page. */
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="secondary"] {
+  background: #f2eee1; color: #14141a; border-color: #d9d3c4;
+}
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="secondary"]:hover,
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="secondary"]:focus:not(:active) {
+  background: #e4ddc9; color: #14141a; border-color: #c95f3d;
+}
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="primary"],
+[data-testid="stAppViewContainer"]:has(.theme-popular) button[kind="primary"]:hover { color: #fffdf8; }
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stButtonGroup"] button { color: var(--ink); }
+[data-testid="stAppViewContainer"]:has(.theme-popular) [data-testid="stButtonGroup"] button[aria-checked="true"] { color: #14141a; }
 .st-key-game_view [data-testid="stVerticalBlock"] { gap: .4rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) { padding-top: 4rem; padding-bottom: 2rem; }
 [data-testid="stMainBlockContainer"]:has(.st-key-game_view) > [data-testid="stVerticalBlock"] { gap: .5rem; }
 .st-key-game_view [data-testid="stButton"] button { min-height: 2.4rem; padding-top: .3rem; padding-bottom: .3rem; }
-.game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid #d8cbbb; }
-.game-hero .game-title { margin: .05rem 0 0; color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
+.game-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .2rem 1.5rem; padding: .05rem 0 .45rem; border-bottom: 1px solid var(--panel-border); }
+.game-hero .game-title { margin: .05rem 0 0; color: var(--ink); font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; }
 .game-hero .eyebrow { font-size: .64rem; }
-.game-status { display: flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; color: #52605a; background: rgba(255, 253, 248, .72); border-left: 4px solid #a5b49a; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+/* A single word space at this size reads as no gap next to bold text, so the
+   "per deck" pun gets a little extra room. */
+.game-hero .eyebrow strong,
+.game-status strong,
+.practice-tip strong { margin-left: .22em; }
+.game-status { display: flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; color: var(--muted); background: var(--panel); border-left: 4px solid #a5b49a; font-size: .92rem; font-weight: 700; line-height: 1.35; }
 .game-status.correct { color: #29492f; background: #e4eadf; border-left-color: #567958; }
 .game-status.wrong { color: #7b3024; background: #f5dfd9; border-left-color: #b34a37; }
 .game-status.ended { color: #52605a; background: #eef1e6; border-left-color: #8a948d; }
+/* The turn instruction ships in two lengths: the short one below 768px keeps the
+   status bar on a single line, the full one fits from 768px up. */
+.game-status .status-narrow { display: inline; }
+.game-status .status-wide { display: none; }
 .turn-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; }
-.turn-heading .turn-title { color: #17221f; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
-.turn-heading span { color: #52605a; font-size: .78rem; font-weight: 700; }
-.game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: #17221f; }
-.scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: #52605a; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.turn-heading .turn-title { color: var(--ink); font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.1; }
+.turn-heading span { color: var(--muted); font-size: .78rem; font-weight: 700; }
+/* Seat icons are inline so the turn heading and status bar keep their height. */
+.seat-icon { margin-right: .4rem; font-size: 1.05em; line-height: 1; }
+.game-status .seat-icon { margin-right: .55rem; font-size: 1.45rem; }
+.score-name .seat-icon { margin-right: .3rem; font-size: 1.1em; }
+.game-heading { margin: 1.5rem 0 .3rem; font-family: 'Playfair Display', serif; color: var(--ink); }
+.scoreboard-heading { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; margin: .4rem 0 .25rem; color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .scoreboard-heading span { color: #8a948d; font-size: .66rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .4rem; margin-bottom: .4rem; }
-.score-team { min-width: 0; padding: .42rem .6rem .18rem; background: rgba(255, 253, 248, .72); border: 1px solid #ded4c7; border-radius: 8px; }
+.score-team { min-width: 0; padding: .42rem .6rem .18rem; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; }
 .score-team.active { background: #fffaf3; border-color: #c95f3d; box-shadow: 0 0 0 1px rgba(201, 95, 61, .35); }
 .score-team-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
-.score-name { color: #17221f; font-size: .8rem; font-weight: 700; }
+.score-name { color: var(--ink); font-size: .8rem; font-weight: 700; }
 .score-playing { margin-left: .35rem; padding: .06rem .3rem; border-radius: 999px; color: #fffdf8; background: #c95f3d; font-size: .56rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: .12rem; }
 .score-count { color: #c95f3d; font-family: 'Playfair Display', serif; font-size: 1.12rem; line-height: 1; white-space: nowrap; }
 .score-target { color: #8a948d; font-family: 'DM Sans', sans-serif; font-size: .66rem; font-weight: 500; }
@@ -63,7 +125,7 @@ GAME_STYLES = """
 .score-staff .score-clef { fill: #52605a; font-family: 'Noto Music', 'Bravura', 'Apple Symbols', 'Arial Unicode MS', serif; font-size: 56px; }
 .practice-tip { display: flex; gap: .45rem; align-items: flex-start; margin: .35rem 0 .8rem; padding: .6rem .8rem; color: #3e5143; background: #eef1e6; border-left: 4px solid #9cae91; font-weight: 700; }
 .practice-note { color: #c95f3d; font-size: 1.1rem; line-height: 1.2; }
-.result-section-label { margin: .9rem 0 .4rem; color: #52605a; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.result-section-label { margin: .9rem 0 .4rem; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .result-missed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; margin-bottom: .9rem; }
 .result-missed-card { display: flex; gap: .7rem; align-items: flex-start; min-width: 0; padding: .55rem .7rem; background: #fbf1ee; border-left: 3px solid #b34a37; border-radius: 4px; }
 .result-missed-year { color: #b34a37; font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1; }
@@ -94,6 +156,36 @@ GAME_STYLES = """
   .st-key-turn_actions [data-testid="stButton"] button * { white-space: normal !important; }
   .st-key-turn_actions [data-testid="stButton"] button,
   .st-key-reveal_action [data-testid="stButton"] button { min-height: 3.55rem; }
+}
+@media (min-width: 768px) {
+  .game-status .status-narrow { display: none; }
+  .game-status .status-wide { display: inline; }
+}
+/* Setup deck picker: every deck is one illustrated tile, and the whole tile is the
+   click target (an invisible button is stretched over the artwork and copy). */
+.deck-tile-label { margin: .1rem 0 .5rem; color: var(--ink); font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+.deck-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 172px; overflow: hidden; border: 1px solid #ded4c7; border-radius: 14px; background: linear-gradient(160deg, #e9dfd0, #d8cbbb); box-shadow: 0 6px 18px rgba(66, 48, 32, .12); }
+.deck-tile > .deck-tile-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.deck-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 34, 31, .05) 0%, rgba(23, 34, 31, .55) 55%, rgba(23, 34, 31, .92) 100%); }
+.deck-tile-body { position: relative; z-index: 1; padding: .7rem .8rem .75rem; color: #fffdf8; }
+.deck-tile-kind { display: inline-block; margin-bottom: .3rem; padding: .1rem .38rem; border-radius: 999px; background: rgba(255, 253, 248, .22); font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.deck-tile-name { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.15; }
+.deck-tile-desc { margin-top: .2rem; color: rgba(255, 253, 248, .82); font-size: .68rem; line-height: 1.3; }
+.deck-tile-selected { position: absolute; top: .5rem; right: .55rem; padding: .12rem .4rem; border-radius: 999px; background: #c95f3d; color: #fffdf8; font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.deck-tile.selected { border-color: #c95f3d; box-shadow: 0 0 0 2px #c95f3d, 0 8px 22px rgba(201, 95, 61, .28); }
+/* The theme marker is invisible; the palette rules key off its class. */
+.deck-theme { display: none; }
+.deck-tile.kind-news::after { background: linear-gradient(180deg, rgba(16, 42, 46, .1) 0%, rgba(16, 42, 46, .6) 55%, rgba(12, 32, 35, .94) 100%); }
+.deck-tile.kind-popular::after { background: linear-gradient(180deg, rgba(40, 12, 14, .1) 0%, rgba(40, 12, 14, .6) 55%, rgba(28, 8, 10, .94) 100%); }
+[class*="st-key-deck_tile_"] { position: relative; }
+[class*="st-key-deck_tile_"] [data-testid="stElementContainer"]:has([data-testid="stButton"]) { position: absolute; inset: 0; z-index: 3; margin: 0; }
+[class*="st-key-deck_tile_"] [data-testid="stButton"] { width: 100%; height: 100%; margin: 0; }
+[class*="st-key-deck_tile_"] [data-testid="stButton"] button { width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+[class*="st-key-deck_tile_"] [data-testid="stButton"] button:hover { opacity: 0; }
+@media (max-width: 760px) {
+  .st-key-deck_picker [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-deck_picker [data-testid="stColumn"] { flex: 1 1 100%; max-width: 100%; }
+  .deck-tile { min-height: 148px; }
 }
 """
 
@@ -205,6 +297,26 @@ def _score_card_lists(game: GameState, seat_index: int) -> str:
     return f'<div class="score-card-lists">{"".join(groups)}</div>' if groups else ""
 
 
+FAMILY_ICONS = {
+    "classical": ("🎻", "🎹", "🎺", "🥁", "🎼", "🎷"),
+    "popular": ("🤘", "💀", "⚰️", "🦇", "🎸", "🔥"),
+    "news": ("📰", "📺", "🎙️", "📻", "🗞️", "📡"),
+}
+FALLBACK_ICONS = ("🎵", "🎶", "⭐", "🔔", "🎯", "🎲")
+
+
+def team_icons(deck_id: str) -> tuple[str, ...]:
+    """Return the icon choices that fit the deck's family."""
+    family = DECKS[deck_id].family if deck_id in DECKS else ""
+    return FAMILY_ICONS.get(family, FALLBACK_ICONS)
+
+
+def _seat_badge(seat) -> str:
+    """Return the markup for a seat's icon, empty when it has none."""
+    icon = getattr(seat, "icon", "") or ""
+    return f'<span class="seat-icon" aria-hidden="true">{escape(icon)}</span>' if icon else ""
+
+
 def render_team_scores(game: GameState) -> None:
     """Show every seat's accepted-card count as an ascending note sequence."""
     teams = []
@@ -215,7 +327,7 @@ def render_team_scores(game: GameState) -> None:
         badge = '<span class="score-playing">Up now</span>' if active else ""
         teams.append(
             f'<div class="score-team{" active" if active else ""}">'
-            f'<div class="score-team-header"><div class="score-name">{escape(seat.name)}{badge}</div>'
+            f'<div class="score-team-header"><div class="score-name">{_seat_badge(seat)}{escape(seat.name)}{badge}</div>'
             f'<div class="score-count">{count} <span class="score-target">/ {game.target}</span></div></div>'
             f"{_score_staff_svg(count, family)}{_score_card_lists(game, index)}</div>"
         )
@@ -262,7 +374,7 @@ def _deck_category(missed_cards: list[dict], deck) -> tuple[str, str] | None:
 def practice_suggestion(missed_cards: list[dict], deck_id: str | None = None) -> str:
     """Suggest practice from the deck's own categories, with a playful fallback."""
     if not missed_cards:
-        return "No missed cards—keep the groove going!"
+        return "No missed cards—one clean groove per deck!"
 
     deck = DECKS.get(deck_id) if deck_id else None
     if deck is not None:
@@ -306,6 +418,7 @@ def _missed_cards_markup(cards: list[dict], deck_id: str | None = None) -> str:
 
 def _render_results(game: GameState) -> None:
     st.markdown('<h2 class="game-heading">Results</h2>', unsafe_allow_html=True)
+    st.caption("One timeline **per deck**, one practice tip per seat.")
     for index, seat in enumerate(game.seats):
         attempts = [attempt for attempt in game.attempts if attempt.seat_index == index]
         missed = [attempt.card for attempt in attempts if not attempt.correct]
@@ -315,7 +428,7 @@ def _render_results(game: GameState) -> None:
         st.caption(f"{len(seat.cards)} correct {card_label} · {len(missed)} {miss_label}")
         st.markdown(
             f'<div class="practice-tip"><span class="practice-note" aria-hidden="true">♪</span> '
-            f"{escape(practice_suggestion(missed, game.deck_id))}</div>",
+            f'{escape(practice_suggestion(missed, game.deck_id)).replace("per deck", "<strong>per deck</strong>")}</div>',
             unsafe_allow_html=True,
         )
         st.markdown('<div class="result-section-label">Correct cards</div>', unsafe_allow_html=True)
@@ -334,17 +447,27 @@ def _render_results(game: GameState) -> None:
             st.caption("No missed cards.")
 
 
+INSTRUCTION_WIDE = {
+    "news": "Read the question, place the hidden card, then reveal its year — one timeline per deck.",
+    "music": "Scan the track with a separate phone, place the hidden card, then reveal its year — one timeline per deck.",
+}
+INSTRUCTION_NARROW = {
+    "news": "Read the question — one timeline per deck.",
+    "music": "Scan the track — one timeline per deck.",
+}
+
+
 def _render_game_status(game: GameState | None) -> None:
     """Render the persistent instruction/result line above the active timeline."""
+    narrow = None
     if game is None:
-        text, tone = "Choose your source, teams, and target, then start the game.", ""
+        text, tone = "Choose your source, teams, and target, then start the game. One groove per deck.", ""
     elif game.phase == "revealed" and game.last_flagged:
         text, tone = "Card flagged and removed. The same team can play again.", ""
     elif game.phase == "playing":
-        if game.active_card.get("kind") == "news":
-            text = "Read the question, place the hidden card, then reveal its year."
-        else:
-            text = "Scan the track with a separate phone, place the hidden card, then reveal its year."
+        family = "news" if game.active_card.get("kind") == "news" else "music"
+        text = INSTRUCTION_WIDE[family]
+        narrow = INSTRUCTION_NARROW[family]
         tone = ""
     elif game.phase == "revealed":
         if game.last_correct:
@@ -361,15 +484,31 @@ def _render_game_status(game: GameState | None) -> None:
         else:
             text = "Game ended by the players. No winner was declared."
         tone = " ended"
-    st.markdown(f'<div class="game-status{tone}">{escape(text)}</div>', unsafe_allow_html=True)
+    if narrow is None:
+        body = escape(text).replace("per deck", "<strong>per deck</strong>")
+    else:
+        wide = escape(text).replace("per deck", "<strong>per deck</strong>")
+        short = escape(narrow).replace("per deck", "<strong>per deck</strong>")
+        body = f'<span class="status-wide">{wide}</span><span class="status-narrow">{short}</span>'
+    badge = _seat_badge(game.active_seat) if game is not None and game.phase in {"playing", "revealed"} else ""
+    st.markdown(f'<div class="game-status{tone}">{badge}{body}</div>', unsafe_allow_html=True)
+
+
+def _render_theme_marker() -> None:
+    """Mark the page with the active deck's family so the palette can follow it."""
+    game = st.session_state.get("game_state")
+    deck_id = (getattr(game, "deck_id", None) or st.session_state.get("selected_deck_id") or DEFAULT_DECK_ID)
+    family = DECKS[deck_id].family if deck_id in DECKS else DECKS[DEFAULT_DECK_ID].family
+    st.markdown(f'<div class="deck-theme theme-{family}" aria-hidden="true"></div>', unsafe_allow_html=True)
 
 
 def render_game_view() -> None:
     st.markdown(f"<style>{GAME_STYLES}</style>", unsafe_allow_html=True)
+    _render_theme_marker()
     with st.container(key="game_view", gap="small"):
         st.markdown(
-            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game</div>'
-            '<div class="game-title" role="heading" aria-level="1">Build the timeline</div></div></div>',
+            '<div class="game-hero"><div><div class="eyebrow">Shared-screen game · one groove <strong>per deck</strong></div>'
+            '<div class="game-title" role="heading" aria-level="1">Timeline Game</div></div></div>',
             unsafe_allow_html=True,
         )
         game: GameState | None = st.session_state.get("game_state")
@@ -396,19 +535,53 @@ def render_game_view() -> None:
         _render_game_controls(game)
 
 
-def _render_setup() -> None:
-    deck_ids = tuple(DECKS)
-    deck_id = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
-    if deck_id not in DECKS:
-        deck_id = DEFAULT_DECK_ID
-    deck_id = st.selectbox(
-        "Source",
-        deck_ids,
-        index=deck_ids.index(deck_id),
-        format_func=lambda item: DECKS[item].label,
-        key="setup_deck_id",
+def _deck_tile_markup(deck_id: str, selected: bool) -> str:
+    """Return the presentational markup for one selectable deck tile."""
+    deck = DECKS[deck_id]
+    art = ""
+    if deck.tile_image:
+        asset = deck.path.parent / deck.tile_image
+        if not asset.is_file():
+            raise ValueError(f"Deck '{deck.label}' is missing its tile image: {asset}")
+        art = f'<img class="deck-tile-art" src="{image_data_url(asset)}" alt="" aria-hidden="true">'
+    badge = f'<div class="deck-tile-kind">{escape(deck.family)}</div>' if deck.family else ""
+    chip = '<div class="deck-tile-selected">Selected</div>' if selected else ""
+    return (
+        f'<div class="deck-tile kind-{escape(deck.family)}{" selected" if selected else ""}">'
+        f"{art}"
+        f'<div class="deck-tile-body">{badge}{chip}'
+        f'<div class="deck-tile-name">{escape(deck.label)}</div>'
+        f'<div class="deck-tile-desc">{escape(deck.description)}</div>'
+        f"</div></div>"
     )
-    st.caption(DECKS[deck_id].description)
+
+
+def _render_deck_picker(deck_id: str) -> str:
+    """Show every deck at once as a clickable tile and return the chosen deck."""
+    deck_ids = tuple(DECKS)
+    chosen = st.session_state.get("selected_deck_id", DEFAULT_DECK_ID)
+    if chosen not in DECKS:
+        chosen = DEFAULT_DECK_ID
+    st.markdown('<div class="deck-tile-label">Per Deck:</div>', unsafe_allow_html=True)
+    with st.container(key="deck_picker"):
+        columns = st.columns(len(deck_ids))
+        for column, candidate in zip(columns, deck_ids, strict=True):
+            with column:
+                with st.container(key=f"deck_tile_{candidate}"):
+                    st.markdown(_deck_tile_markup(candidate, candidate == chosen), unsafe_allow_html=True)
+                    if st.button(
+                        f"Play {DECKS[candidate].label}",
+                        key=f"deck_choice_{candidate}",
+                        use_container_width=True,
+                    ):
+                        st.session_state.selected_deck_id = candidate
+                        st.rerun()
+    return chosen
+
+
+def _render_setup() -> None:
+    deck_id = _render_deck_picker(st.session_state.get("selected_deck_id", DEFAULT_DECK_ID))
+    st.caption("One deck per game, **one timeline per deck** — name the seats and start the groove.")
     teams_column, target_column = st.columns(2)
     with teams_column:
         seat_count = st.selectbox(
@@ -424,28 +597,47 @@ def _render_setup() -> None:
             value=8,
             key="setup_target",
         )
+    icons = team_icons(deck_id)
     with st.form("game_setup"):
-        st.subheader("Team names")
-        names = [st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}") for index in range(seat_count)]
+        st.subheader("Team names and icons")
+        names: list[str] = []
+        chosen_icons: list[str] = []
+        for index in range(seat_count):
+            name_column, icon_column = st.columns([2, 3])
+            with name_column:
+                names.append(
+                    st.text_input(f"Seat {index + 1}", value=f"Team {index + 1}", key=f"setup_name_{index}")
+                )
+            with icon_column:
+                chosen_icons.append(
+                    st.pills(
+                        f"Seat {index + 1} icon",
+                        icons,
+                        default=icons[index % len(icons)],
+                        key=f"setup_icon_{index}",
+                        label_visibility="collapsed",
+                    )
+                    or ""
+                )
         submitted = st.form_submit_button("Start game", type="primary")
     if submitted:
         try:
             catalog = unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id)
-            game = create_game(catalog, names, target, deck_id=deck_id)
+            game = create_game(catalog, names, target, deck_id=deck_id, seat_icons=chosen_icons)
         except ValueError as error:
             st.error(str(error))
             return
         st.session_state.selected_deck_id = deck_id
         st.session_state.game_state = game
         st.session_state.pop("flag_dialog_open", None)
-        st.session_state.end_game_confirmation = False
         st.rerun()
 
 
 def _render_turn_heading(game: GameState) -> None:
     seat = game.active_seat
     st.markdown(
-        f'<div class="turn-heading"><div class="turn-title" role="heading" aria-level="2">{escape(seat.name)}’s turn</div>'
+        f'<div class="turn-heading"><div class="turn-title" role="heading" aria-level="2">'
+        f'{_seat_badge(seat)}{escape(seat.name)}’s turn</div>'
         f"<span>{len(seat.cards)} / {game.target} cards</span></div>",
         unsafe_allow_html=True,
     )
@@ -633,6 +825,7 @@ def _render_read_only_timeline(
 
 def timeline_card_payload(card: dict) -> dict:
     """Return the neutral card payload consumed by the timeline component."""
+    artwork = artwork_payload(card)
     if card.get("kind") == "news":
         return {
             "id": str(card["id"]),
@@ -648,6 +841,7 @@ def timeline_card_payload(card: dict) -> dict:
             "qr_face": "reveal",
             "qr_label": card.get("source_title", ""),
             "spotify_code": None,
+            "artwork": artwork,
         }
     return {
         "id": str(card["id"]),
@@ -663,55 +857,36 @@ def timeline_card_payload(card: dict) -> dict:
         "qr_face": "question",
         "qr_label": card.get("title", ""),
         "spotify_code": spotify_code_url(card),
+        "artwork": artwork,
     }
 
 
 def _render_game_controls(game: GameState) -> None:
-    confirmation = st.session_state.get("game_confirmation")
-    if confirmation == "end":
-        st.warning("End this game now? No winner will be declared.")
-        confirm, cancel = st.columns(2)
-        if confirm.button("Confirm end", type="primary"):
-            end_game(game)
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        if cancel.button("Keep playing"):
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        return
-
-    if confirmation == "restart":
-        st.warning("Restart this game? Collections will be cleared; seats and target will stay the same.")
-        confirm, cancel = st.columns(2)
-        if confirm.button("Confirm restart", type="primary"):
-            deck_id = game.deck_id or DEFAULT_DECK_ID
-            st.session_state.game_state = restart_game(
-                game,
-                unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id),
-            )
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        if cancel.button("Keep playing"):
-            st.session_state.pop("game_confirmation", None)
-            st.rerun()
-        return
-
+    """Show the game actions; ending a game goes straight to its results."""
     if game.phase in {"playing", "revealed"}:
         end_column, restart_column = st.columns(2)
-        if end_column.button("End Game"):
-            st.session_state.game_confirmation = "end"
+        if end_column.button("End game"):
+            end_game(game)
             st.rerun()
-        if restart_column.button("Restart Game"):
-            st.session_state.game_confirmation = "restart"
+        if restart_column.button("Restart game"):
+            _restart(game)
             st.rerun()
         return
 
     restart_column, new_game_column = st.columns(2)
-    if restart_column.button("Restart Game"):
-        st.session_state.game_confirmation = "restart"
+    if restart_column.button("Restart same game with same teams"):
+        _restart(game)
         st.rerun()
-    if new_game_column.button("New game", type="primary"):
+    if new_game_column.button("New setup", type="primary"):
         st.session_state.game_state = None
-        st.session_state.pop("game_confirmation", None)
         st.session_state.pop("setup_target", None)
         st.rerun()
+
+
+def _restart(game: GameState) -> None:
+    """Restart the current game with the same deck, seats, icons, and target."""
+    deck_id = game.deck_id or DEFAULT_DECK_ID
+    st.session_state.game_state = restart_game(
+        game,
+        unflagged_cards(list(load_deck(deck_id).iter_rows(named=True)), deck_id),
+    )

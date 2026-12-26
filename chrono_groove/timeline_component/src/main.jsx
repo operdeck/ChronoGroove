@@ -47,11 +47,17 @@ function TimelineCard({ card, isNew = false, active = false, highlight = null, s
 
     return (
       <article
-        className={`timeline-card revealed-card${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}${shiftClass}`}
+        className={`timeline-card revealed-card kind-${card.kind || "music"}${canFlip ? "" : " static-card"}${isFlipped ? " flipped" : ""}${highlightClass}${shiftClass}`}
         {...interactiveProps}
       >
         <div className="timeline-card-inner">
           <div className="timeline-card-face">
+            {card.artwork && (
+              <figure className="timeline-card-art" title={card.artwork.credit || undefined}>
+                <img src={card.artwork.image} alt={card.artwork.alt} />
+                {card.artwork.credit && <figcaption>{card.artwork.credit}</figcaption>}
+              </figure>
+            )}
             <div className="timeline-card-meta">{card.meta}</div>
             <div className="timeline-card-year">{card.year}</div>
             <div className="timeline-card-title">{card.title}</div>

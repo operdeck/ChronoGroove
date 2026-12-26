@@ -61,6 +61,22 @@ def game_with(seats: list[GameSeat], *, target: int = 8) -> GameState:
     return GameState(seats, target, [card("next", 1800)], 0, card("current", 1800))
 
 
+def test_create_game_stores_seat_icons_and_restart_keeps_them():
+    game = create_game([card("one", 1700), card("two", 1800)], ["A", "B"], seat_icons=["🎺", "🎼"], rng=Random(1))
+
+    assert [seat.icon for seat in game.seats] == ["🎺", "🎼"]
+
+    restarted = restart_game(game, [card("three", 1900)])
+
+    assert [seat.icon for seat in restarted.seats] == ["🎺", "🎼"]
+    assert restarted.deck_id == game.deck_id
+
+
+def test_create_game_rejects_a_mismatched_icon_count():
+    with pytest.raises(ValueError, match="exactly one icon"):
+        create_game([card("one", 1700)], ["A", "B"], seat_icons=["🎺"])
+
+
 def test_new_turn_starts_with_the_card_in_the_leftmost_position():
     game = game_with([GameSeat("A", [card("left", 1600)]), GameSeat("B")])
     game.active_card = card("first", 1500)
@@ -369,7 +385,7 @@ def test_practice_suggestions_use_missed_card_metadata_with_fallbacks():
     romantic = {"period": "Romantic", "genre": "Orchestral"}
     modern = {"period": "Modern/Contemporary", "genre": "Chamber"}
 
-    assert practice_suggestion([]) == "No missed cards—keep the groove going!"
+    assert practice_suggestion([]) == "No missed cards—one clean groove per deck!"
     assert practice_suggestion([romantic, romantic, modern]) == "Practice placing Romantic-era tracks."
     assert practice_suggestion([modern]) == "Practice placing Modern/Contemporary tracks."
     assert practice_suggestion([{"period": "", "genre": "Chamber"}, {"genre": "Chamber"}]) == (
@@ -397,7 +413,7 @@ def test_practice_suggestions_use_the_deck_categories_and_noun():
     assert practice_suggestion(news, deck_id=NEWS_DECK_ID) == (
         "Practice placing politiek en bestuur events."
     )
-    assert practice_suggestion([], deck_id=NEWS_DECK_ID) == "No missed cards—keep the groove going!"
+    assert practice_suggestion([], deck_id=NEWS_DECK_ID) == "No missed cards—one clean groove per deck!"
 
 
 def test_missed_card_markup_uses_the_deck_display_fields():

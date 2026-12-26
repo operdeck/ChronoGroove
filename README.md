@@ -2,6 +2,8 @@
 
 **Hear the song. Put it on the timeline.** Chrono Groove is a shared-screen timeline game with three bundled decks: two music playlists and a news collection. In a music deck you scan a track, listen, and place its hidden card in time. In the news deck you read a question about a historical event and place the hidden event card in time. Either way, you reveal the year to see whether the placement was right.
 
+One groove per deck, one timeline per deck — and, since the surname behind this repo is Perdeck, one pun per deck.
+
 <p align="center">
   <img src="docs/images/chrono-groove-game.png" alt="Six revealed classical tracks in chronological order, with a seventh unrevealed card showing its question mark and QR code" width="100%">
 </p>
@@ -31,7 +33,7 @@ Then drag `~/Applications/Chrono Groove.app` to the Dock. It serves on **http://
 
 ## How a turn works
 
-1. On the setup page, choose the **Source** (classical playlist, popular playlist, or news collection), 1 to 5 teams and a target score, then name the teams and start the game.
+1. On the setup page, click the deck tile you want (classical playlist, popular playlist, or news collection), pick 1 to 5 teams and a target score, then name the teams, give each one a themed icon, and start the game.
 2. For a music deck, scan the new card's QR code with a separate phone using [QRSong](https://www.qrsong.io/), a Spotify QR player, and listen to the track. For the news deck, read the question on the shared screen; there is no audio and no QR before reveal.
 3. Place the hidden card in the timeline, then reveal it.
 4. Correct cards stay in your collection, with the newest card highlighted in green until the next turn. An incorrectly placed card stays in that team's timeline with a red cross and outline until the next turn, without joining the collection. The first team to reach the target wins.

@@ -3,7 +3,7 @@
 :root {
   font-family: "DM Sans", sans-serif;
   color: #17221f;
-  background: #f6f1e8;
+  background: transparent;
   font-synthesis: none;
 }
 
@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  background: #f6f1e8;
+  background: transparent;
 }
 
 .timeline-scroll {
@@ -194,6 +194,60 @@ body {
   -webkit-line-clamp: 3;
 }
 
+/* Optional revealed-card illustration.
+   Music cards are packed (composer, note, recording line, Spotify Code), so their
+   artwork is a small corner thumbnail. News cards carry less text and no code, so
+   the same image is shown as a full-width banner above the meta line. */
+.timeline-card-art {
+  position: absolute;
+  top: 32px;
+  right: 8px;
+  z-index: 2;
+  overflow: hidden;
+  /* Music cards are packed, so this stays a small corner thumbnail; news cards
+     override it below with a full-width banner. */
+  width: 46px;
+  margin: 0;
+  border-radius: 5px;
+  box-shadow: 0 1px 5px rgba(66, 48, 32, 0.22);
+}
+
+.revealed-card.kind-news .timeline-card-art {
+  position: static;
+  width: auto;
+  margin: 0 0 6px;
+  box-shadow: none;
+}
+
+.timeline-card-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.revealed-card.kind-news .timeline-card-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  max-height: 130px;
+  border-radius: 6px;
+}
+
+.timeline-card-art figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: -webkit-box;
+  padding: 1px 3px;
+  overflow: hidden;
+  background: linear-gradient(to top, rgba(23, 34, 31, 0.85), rgba(23, 34, 31, 0));
+  color: #fffdf8;
+  font-size: 6px;
+  line-height: 1.15;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .timeline-card-recording {
   margin-top: 7px;
   padding-top: 7px;
@@ -360,5 +414,9 @@ body {
     width: var(--timeline-card-width, 164px);
     padding: 11px;
   }
-
+  /* A narrow card has no room for a corner thumbnail without covering the year,
+     so it stays text-only rather than crowding the details. */
+  .timeline-card-art {
+    display: none;
+  }
 }

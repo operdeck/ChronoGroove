@@ -11,13 +11,13 @@ Play a shared-screen timeline game with one of the supported decks. Each deck is
 
 ## Players and setup
 
-- The app opens on game setup. Source, seat count, target, and team names are chosen together on the setup page.
+- The app opens on game setup. Every deck is shown as its own clickable tile; seat count, target, team names, and one icon per team are chosen together on the same page. The icon choices follow the deck's theme (instruments for classical, heavier symbols for popular music, press and broadcast for news).
 - A game has 1 to 5 player seats. A seat may represent one person or a team.
 - Everyone plays together around one shared game screen. The active seat's timeline is prominent; the other seats' collections appear in their score cards.
 - Each seat starts with an empty timeline.
 - Setup defaults to 2 seats and a target of 8 cards, allows targets up to 15 cards, and fixes them for the game and its restarts.
 - The first seat is selected at random. After that, turns advance in a fixed circular order.
-- The game uses the source selected on the setup page when the game starts. The supported sources are the bundled classical playlist, the death metal playlist, and the news collection. That selection is captured in the game and stays fixed for that game and its restarts, even if the setup selection later changes.
+- The game uses the deck tile selected on the setup page when the game starts. The supported sources are the bundled classical playlist, the death metal playlist, and the news collection. That selection is captured in the game and stays fixed for that game and its restarts, even if the setup selection later changes: one deck per game, one groove per deck.
 - Music cards must have a verified year and a direct Spotify track. News cards must have a verified year and a verified review status; they need no Spotify fields. A card's curated year is the value used to judge its position in every deck. Each deck declares a family that fixes its year anchor: news cards use the event year, classical cards composition or premiere, and popular-music cards the track's first release. The loader rejects a playable card whose year basis does not match its deck.
 
 ## Turn flow
@@ -32,7 +32,7 @@ After each reveal in a multiplayer game, **Same team plays again** keeps the act
 
 The green highlight on a correctly placed card remains while its reveal is showing and clears as soon as the next turn begins. A rejected card stays in the timeline with a subtle red outline and red cross until the next turn begins. If the correct reveal wins the game, the final card keeps the highlight on the completion screen.
 
-The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
+Each team's icon marks its score tile, the turn heading, and the status line, so the active team is identifiable at a glance. The active seat's timeline is visible during placement so that the new card can be inserted between existing cards. Other seats' accepted and missed cards remain visible under their scores. Existing cards show their year and other revealed information; the new card remains hidden until reveal.
 
 Click any revealed news card on a visible timeline to flip it to the QR code of its primary source; click it again to return to the details. The revealed face of a music card shows its scannable Spotify Code instead, so it does not flip. These are display-only actions and never change the card's place or game state. A wrongly placed revealed news card can also be flipped to scan its source during that reveal.
 
@@ -40,9 +40,9 @@ After a reveal, any player who disagrees with the card can choose **Flag this ca
 
 The app records the deck, card, year, original reveal outcome, reason, and timestamp in `data/card_flags.csv`. An open flag excludes the card from new games and restarts until the flag is cleared during design-time grooming.
 
-After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, recording information where available, and the track's Spotify Code for scanning in the Spotify app. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck. Before reveal, a music card's question side shows the QRSong QR code; news cards show their question and no code.
+After reveal, show the details the deck provides. Music cards show year, composer, title, period, genre, fun note, recording information where available, and the track's Spotify Code for scanning in the Spotify app. News cards show year, event title, background, and the source references with their source type. The year should be the most visually prominent detail in every deck. Before reveal, a music card's question side shows the QRSong QR code; news cards show their question and no code. A revealed card may also carry one small optional illustration of the credited artist or composer, or of the event; it is decorative, never changes the year, placement, or scoring, and a card without artwork looks exactly as it did before.
 
-Keep the instruction and reveal result in one persistent status area above the active timeline. The instruction reads "Scan the track…" for music and "Read the question…" for news. The status and active timeline should occupy the same space so the primary action buttons do not move between playing and revealed states, including when a flagged card leaves the timeline empty. Put the flag action on the same row as the turn controls.
+Keep the instruction and reveal result in one persistent status area above the active timeline. The instruction reads "Scan the track…" for music and "Read the question…" for news, and ships in two lengths so it always sits on a single line: the short form below 768px and the full instruction above it. The status and active timeline should occupy the same space so the primary action buttons do not move between playing and revealed states, including when a flagged card leaves the timeline empty. Put the flag action on the same row as the turn controls.
 
 ## Placement and scoring
 
@@ -59,8 +59,9 @@ Keep the instruction and reveal result in one persistent status area above the a
 - No further turn is started after a winner is declared unless the winning card is flagged and the win revoked.
 - The target is fixed for the game and its restarts; it cannot change during play.
 - In a one-seat game, the same rules form a solo challenge. Reaching the target is the only success condition; there is no turn or card limit. The turn-advance control should read **Next turn** instead of **Next team**.
-- An **End Game** button is available during an active game. After confirmation, it ends the game without declaring a winner and shows the results page. This also covers a player or team choosing to abandon the game.
-- A **Restart Game** button is available during play and after the game ends. After confirmation, it starts a fresh shuffled game from the same deck with the same seats and current target, clears all collections, scores, and attempt history, and randomly selects a new starting seat.
+- An **End game** button is available during an active game. It ends the game without declaring a winner and goes straight to the results page; there is no confirmation step. This also covers a player or team choosing to abandon the game.
+- A **Restart game** button starts a fresh shuffled game immediately from the same deck with the same seats and current target, clears all collections, scores, and attempt history, and randomly selects a new starting seat.
+- On the results page two controls remain: **Restart same game with same teams** keeps deck, seats, icons, and target and reshuffles, while **New setup** returns to the deck tiles.
 
 ## Scores and results
 
@@ -77,12 +78,12 @@ Keep the instruction and reveal result in one persistent status area above the a
 
 The interface should make the current state and available action clear:
 
-1. **Setup:** choose the source, 1 to 5 seats, and a target (default 8, maximum 15), then assign team names on the setup page.
+1. **Setup:** choose a deck tile, 1 to 5 seats, and a target (default 8, maximum 15), then give each team a name and one of the themed icons.
 2. **Ready:** show the active seat and its prominent timeline, with other seats' collections in their score cards; offer the music card's QR code to scan with a separate phone, or show the news card's question.
 3. **Placement:** allow insertion of the hidden card into the timeline.
 4. **Revealed:** show the year and card details, plus an unmistakable correct or incorrect result.
 5. **Complete:** show the winning seat and the results page.
-6. **Ended:** show the results page when players choose **End Game** or the draw pile is exhausted, without naming a winner.
+6. **Ended:** show the results page when players choose **End game** or the draw pile is exhausted, without naming a winner.
 
 ## Open design questions
 

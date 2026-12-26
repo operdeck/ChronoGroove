@@ -14,6 +14,7 @@ ACTIVE_PHASES = {"playing", "revealed"}
 class GameSeat:
     name: str
     cards: list[dict] = field(default_factory=list)
+    icon: str = ""
 
 
 @dataclass
@@ -66,6 +67,7 @@ def create_game(
     target: int = 8,
     rng: Random | SystemRandom | None = None,
     deck_id: str | None = None,
+    seat_icons: list[str] | None = None,
 ) -> GameState:
     if not 1 <= len(seat_names) <= MAX_SEATS:
         raise ValueError(f"A game requires 1 to {MAX_SEATS} seats")
@@ -75,6 +77,9 @@ def create_game(
     normalized_names = [name.strip() for name in seat_names]
     if any(not name for name in normalized_names):
         raise ValueError("Every seat must have a name")
+    icons = list(seat_icons or [""] * len(normalized_names))
+    if len(icons) != len(normalized_names):
+        raise ValueError("Every seat needs exactly one icon entry")
 
     draw_pile = [dict(row) for row in catalog if card_is_playable(row)]
     if not draw_pile:
@@ -82,7 +87,7 @@ def create_game(
 
     randomizer = rng or SystemRandom()
     randomizer.shuffle(draw_pile)
-    seats = [GameSeat(name) for name in normalized_names]
+    seats = [GameSeat(name, icon=icon) for name, icon in zip(normalized_names, icons, strict=True)]
     active_seat_index = randomizer.randrange(len(seats))
     active_card = draw_pile.pop()
     return GameState(seats, target, draw_pile, active_seat_index, active_card, deck_id=deck_id)
@@ -100,6 +105,7 @@ def restart_game(
         target=game.target,
         rng=rng,
         deck_id=game.deck_id,
+        seat_icons=[seat.icon for seat in game.seats],
     )
 
 
